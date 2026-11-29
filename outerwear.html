@@ -27,13 +27,11 @@ async function load() {
         const fm=match[1];const get=k=>{const m=fm.match(new RegExp("^"+k+":\\s*(.*)$","m"));return m?m[1].replace(/^['"]|['"]$/g,""):""};
         const title=get("title"),price=Number(get("price")),image=get("image");
         
-        // Если картинка есть, убираем слэш в начале и добавляем "images/", если его нет
-        let cleanImage = "";
-        if (image) {
-            cleanImage = image.replace(/^\//, ""); 
-            if (!cleanImage.startsWith("images/") && !cleanImage.startsWith("http")) {
-                cleanImage = "images/" + cleanImage;
-            }
+        // Убираем слэш в начале, если он есть
+        let cleanImage = image ? image.replace(/^\//, "") : "";
+        // Если это не ссылка на другой сайт, добавляем папку images/
+        if (cleanImage && !cleanImage.startsWith("http") && !cleanImage.startsWith("images/")) {
+            cleanImage = "images/" + cleanImage;
         }
 
         if(title&&price)loaded.push({title,price,image:cleanImage});
@@ -41,10 +39,12 @@ async function load() {
     }
   } catch(e){console.warn(e)}
   
-  // Выводим карточки (обрати внимание на src="${p.image}")
+  // ВОТ ЗДЕСЬ МЫ ДОБАВИЛИ ТОЧКУ И СЛЭШ (./) ПЕРЕД ССЫЛКОЙ
   document.getElementById("products").innerHTML = loaded.map(p=>`
-    <article class="product-card"><div class="product-photo"><img src="${p.image}" alt="${p.title}"></div>
-    <div class="product-info"><div class="product-name">${p.title}</div><div class="price">${money(p.price)}</div></div></article>
+    <article class="product-card">
+      <div class="product-photo"><img src="./${p.image}" alt="${p.title}"></div>
+      <div class="product-info"><div class="product-name">${p.title}</div><div class="price">${money(p.price)}</div></div>
+    </article>
   `).join("") || "<p>Товаров пока нет.</p>";
 }
 load();
