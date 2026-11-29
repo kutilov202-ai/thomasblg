@@ -70,3 +70,6 @@ collections:
           - { label: "E-mail", name: "contact_email", widget: "string", required: false }
           - { label: "Телефон", name: "contact_phone", widget: "string", required: false }
           - { label: "Адрес", name: "contact_address", widget: "string", required: false }
+          # ... весь ваш код из backend.txt ...
+
+sveltia: true
