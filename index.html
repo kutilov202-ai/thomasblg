@@ -206,4 +206,34 @@ async function loadCmsProducts(){
        const match=md.match(/^---\s*\n([\s\S]*?)\n---/);
        if(!match) continue;
        const fm=match[1];
-       const get=k=>{const m=fm.match(new RegExp("^"+k+":\\s*(.*)$","m"));return m?m[1].replace(/^['"]|['"]$/g,""
+       const get=k=>{const m=fm.match(new RegExp("^"+k+":\\s*(.*)$","m"));return m?m[1].replace(/^['"]|['"]$/g,""):""};
+       const title=get("title"),price=Number(get("price")),description=get("description"),imagePath=get("image");
+       if(title&&price)loaded.push({id:`${category}-${f.name}`,title,price,category,description,image:imagePath.startsWith("http")?imagePath:"/"+imagePath.replace(/^\//, "")});
+     }
+   }catch(err){console.warn("CMS unavailable",err)}
+ }
+ if(loaded.length){products=loaded;render()}
+}
+
+async function loadSiteSettings(){
+  try {
+    const r = await fetch("https://raw.githubusercontent.com/kutilov202-ai/tomas/main/content/settings/homepage.yml");
+    if(!r.ok) return;
+    const t = await r.text();
+    const val = k => {
+      const m = t.match(new RegExp("^" + k + ":\\s*['\"]?(.*?)['\"]?$", "m"));
+      return m ? m[1] : "";
+    };
+    if(val("announcement")) document.getElementById("announcement").textContent = val("announcement");
+    if(val("hero_title")) document.getElementById("heroTitle").innerHTML = val("hero_title").replace(/\\n/g, "<br>");
+    if(val("hero_text")) document.getElementById("heroText").textContent = val("hero_text");
+    if(val("about_text")) document.getElementById("aboutText").textContent = val("about_text");
+    if(val("contact_email")) document.getElementById("contactEmail").textContent = val("contact_email");
+    if(val("contact_phone")) document.getElementById("contactPhone").textContent = val("contact_phone");
+    if(val("contact_address")) document.getElementById("contactAddress").textContent = val("contact_address");
+  } catch(e) { console.warn("Site settings unavailable", e); }
+}
+
+render();loadCmsProducts();loadSiteSettings();
+</script>
+</body></html>
