@@ -98,8 +98,24 @@
     .heart{position:absolute;right:13px;top:13px;width:34px;height:34px;border:0;border-radius:50%;background:#ffffffdb;font-size:17px;display:flex;align-items:center;justify-content:center; z-index: 2;}
     .heart.active{color:#9e4b46}.product-info{padding:14px 2px 0;display:flex;justify-content:space-between;gap:10px}
     .product-name{font-size:11px;letter-spacing:.035em}.product-category{font-size:9px;color:var(--muted);margin-top:6px}.price{font-size:11px;white-space:nowrap}
-    .add-cart{margin-top:13px;width:100%;border:1px solid var(--line);background:white;padding:11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
-    .add-cart:hover{background:#222;color:white;border-color:#222}
+    
+    /* ОБНОВЛЕННАЯ КНОПКА В КОРЗИНУ */
+    .add-cart {
+      margin-top: 15px; 
+      width: 100%; 
+      border: 1px solid var(--ink); /* Четкая черная рамка */
+      background: white; 
+      padding: 14px; /* Увеличенная высота */
+      font-size: 10px; /* Чуть больший размер шрифта */
+      font-weight: 500;
+      letter-spacing: .12em; 
+      text-transform: uppercase;
+      transition: all 0.2s ease;
+    }
+    .add-cart:hover {
+      background: var(--ink); 
+      color: white; 
+    }
     
     /* Блок о бренде */
     .editorial{display:grid;grid-template-columns:1.1fr .9fr;min-height:570px;background:#f2f0ec}
@@ -249,7 +265,7 @@
       </div>
     </section>
 
-    <section class="manifesto"><div class="section-kicker">THOMAS · EST. 2026</div><h2>Одежда — это способ говорить, не произнося ни слова.</h2><p>СОВРЕМЕННАЯ ЭСТЕТИКА · ВНЕ ВРЕМЕНИ · В ВАШЕМ РИТМЕ</p></section>
+    <section class="manifesto"><div class="section-kicker">THOMAS · EST. 2007</div><h2>Одежда — это способ говорить, не произнося ни слова.</h2><p>СОВРЕМЕННАЯ ЭСТЕТИКА · ВНЕ ВРЕМЕНИ · В ВАШЕМ РИТМЕ</p></section>
 
     <section class="section" id="contacts">
       <div class="newsletter">
@@ -308,7 +324,6 @@ function productCard(p){
   </article>`
 }
 
-// ИСПРАВЛЕННЫЙ RENDER: Если нет новинок - показываем сообщение
 function render(){
   const featured = $("#featuredProducts");
   if (products.length === 0) {
@@ -337,7 +352,6 @@ function closeDrawer(){$("#drawer").classList.remove("open");$("#backdrop").clas
 document.addEventListener("click",e=>{
   const fav=e.target.closest("[data-fav]"),add=e.target.closest("[data-add]"),remove=e.target.closest("[data-remove]");
   
-  // ЛОГИКА ПЕРЕВОРОТА КАРТОЧКИ (3D)
   const photo = e.target.closest('.product-photo');
   if (photo && !fav && !add) { 
     document.querySelectorAll('.product-photo').forEach(el => {
@@ -381,7 +395,6 @@ $("#closeDrawer").onclick=closeDrawer;
 $("#backdrop").onclick=closeDrawer;
 $("#newsletterForm").onsubmit=e=>{e.preventDefault();toast("Спасибо! Форма подписки готова к подключению.");e.target.reset()};
 
-// ИСПРАВЛЕННАЯ ЗАГРУЗКА: Ищем только те товары, где стоит галочка "Новинка"
 async function loadCmsProducts(){
  const repo="kutilov202-ai/thomasblg", branch="main";
  const categories=["outerwear","women","accessories"];
@@ -411,15 +424,12 @@ async function loadCmsProducts(){
            finalImg = `/thomasblg/images/${fileName}`;
        }
        
-       // Если стоит галочка "Новинка", добавляем товар в список
        if(title && price && isNew) {
            newArrivals.push({id:`${category}-${f.name}`,title,price,category,description,image:finalImg});
        }
      }
    }catch(err){console.warn("CMS unavailable",err)}
  }
- 
- // Передаем только новинки (или пустой массив, если их нет)
  products = newArrivals;
  render();
 }
@@ -441,7 +451,6 @@ async function loadSiteSettings(){
   } catch(e) { console.warn("Site settings unavailable", e); }
 }
 
-// Запускаем отрисовку
 render(); 
 loadCmsProducts(); 
 loadSiteSettings();
