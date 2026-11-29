@@ -11,6 +11,7 @@ public_folder: "/images"
 sveltia: true
 
 collections:
+  # 1. ВЕРХНЯЯ ОДЕЖДА
   - name: "outerwear"
     label: "Верхняя одежда"
     label_singular: "Товар"
@@ -26,10 +27,11 @@ collections:
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Изображение", name: "image", widget: "image" }
 
-  - name: "sweaters"
-    label: "Свитеры"
+  # 2. ЖЕНСКАЯ ОДЕЖДА
+  - name: "women"
+    label: "Женская одежда"
     label_singular: "Товар"
-    folder: "content/sweaters"
+    folder: "content/women"
     create: true
     slug: "{{slug}}"
     extension: "md"
@@ -41,10 +43,11 @@ collections:
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Изображение", name: "image", widget: "image" }
 
-  - name: "jeans"
-    label: "Джинсы"
+  # 3. АКСЕССУАРЫ
+  - name: "accessories"
+    label: "Аксессуары"
     label_singular: "Товар"
-    folder: "content/jeans"
+    folder: "content/accessories"
     create: true
     slug: "{{slug}}"
     extension: "md"
@@ -56,6 +59,7 @@ collections:
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Изображение", name: "image", widget: "image" }
 
+  # НАСТРОЙКИ ГЛАВНОЙ
   - name: "homepage"
     label: "Настройки главной"
     files:
@@ -65,19 +69,7 @@ collections:
         format: "yaml"
         fields:
           - { label: "Верхняя строка (бегущая)", name: "announcement", widget: "string" }
-          - { label: "Подпись над заголовком (Коллекция...)", name: "hero_eyebrow", widget: "string", required: false }
           - { label: "Заголовок баннера", name: "hero_title", widget: "text" }
           - { label: "Текст баннера", name: "hero_text", widget: "text" }
-          - { label: "Картинка баннера", name: "hero_image", widget: "image", required: false }
-          
-          - { label: "Заголовок 'О бренде'", name: "about_title", widget: "string", required: false }
-          - { label: "Текст 'О бренде'", name: "about_text", widget: "text" }
-          - { label: "Картинка 'О бренде'", name: "about_image", widget: "image", required: false }
-          
-          - { label: "Картинка категории (Одежда)", name: "cat_outerwear_img", widget: "image", required: false }
-          - { label: "Картинка категории (Свитеры)", name: "cat_sweaters_img", widget: "image", required: false }
-          - { label: "Картинка категории (Джинсы)", name: "cat_jeans_img", widget: "image", required: false }
-          
           - { label: "E-mail", name: "contact_email", widget: "string" }
           - { label: "Телефон", name: "contact_phone", widget: "string" }
-          - { label: "Адрес", name: "contact_address", widget: "string" }
