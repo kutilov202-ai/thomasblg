@@ -58,11 +58,24 @@
     .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
     .product-card{min-width:0}
     
-    /* Стили для эффекта размытия и описания */
-      .product-photo{position:relative;aspect-ratio:3/4;background:var(--warm);overflow:hidden;cursor:pointer}
-    .product-photo img{width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1), filter .4s ease}
-    .product-photo:hover img{transform:scale(1.035)}
+    /* ЭФФЕКТ 3D И РАЗМЫТИЯ */
+    .product-photo {
+      position: relative; aspect-ratio: 3/4; background: var(--warm); overflow: hidden; cursor: pointer;
+      transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+      transform-style: preserve-3d;
+    }
+    .product-photo img {
+      width: 100%; height: 100%; object-fit: cover;
+      transition: transform .65s cubic-bezier(.2,.7,.2,1), filter .4s ease;
+    }
     
+    @media (hover: hover) {
+      .product-photo:hover {
+        transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) scale(1.02);
+        box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+      }
+    }
+
     .product-desc-overlay {
       position: absolute; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
       color: white; display: flex; align-items: center; justify-content: center;
@@ -70,9 +83,18 @@
     }
     .product-desc-overlay p { font-size: 11px; line-height: 1.7; margin: 0; font-weight: 400;}
     
-    /* Класс, который добавляется при клике */
-    .product-photo.revealed img { filter: blur(5px) brightness(0.7); transform: scale(1.05); }
-    .product-photo.revealed .product-desc-overlay { opacity: 1; pointer-events: auto; }
+    .product-photo.revealed {
+      transform: perspective(1000px) rotateX(5deg) rotateY(-5deg) scale(0.98);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+    }
+    .product-photo.revealed img { 
+      filter: blur(5px) brightness(0.7); 
+      transform: scale(1.05); 
+    }
+    .product-photo.revealed .product-desc-overlay { 
+      opacity: 1; pointer-events: auto; 
+    }
+
     .heart{position:absolute;right:13px;top:13px;width:34px;height:34px;border:0;border-radius:50%;background:#ffffffdb;font-size:17px;display:flex;align-items:center;justify-content:center; z-index: 2;}
     .heart.active{color:#9e4b46}.product-info{padding:14px 2px 0;display:flex;justify-content:space-between;gap:10px}
     .product-name{font-size:11px;letter-spacing:.035em}.product-category{font-size:9px;color:var(--muted);margin-top:6px}.price{font-size:11px;white-space:nowrap}
@@ -147,7 +169,7 @@
       .footer-top{display:flex; flex-direction:column; gap:35px; text-align:center;}.footer-top>div:first-child{grid-column:1/-1}
       .footer-col a, .footer-col p { margin-bottom: 15px; }.copyright{text-align: center; margin-top: 40px; line-height: 1.6;}
       .editorial img{min-height:360px}.manifesto{padding:75px 20px}.drawer{padding: 20px;}
-      .product-desc-overlay { padding: 20px; } /* Чуть меньше отступы на телефоне */
+      .product-desc-overlay { padding: 20px; }
     }
   </style>
 </head>
@@ -273,10 +295,7 @@ function productCard(p){
   return `<article class="product-card">
     <div class="product-photo">
       <img loading="lazy" src="${p.image}" alt="${p.title}">
-      <!-- Вот наш слой с описанием -->
-      <div class="product-desc-overlay">
-        <p>${p.description || 'Изысканный дизайн и премиальные материалы.'}</p>
-      </div>
+      <div class="product-desc-overlay"><p>${p.description || 'Изысканный дизайн и премиальные материалы.'}</p></div>
       <button class="heart ${liked?"active":""}" data-fav="${p.id}" aria-label="В избранное">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
       </button>
@@ -288,7 +307,18 @@ function productCard(p){
     <button class="add-cart" data-add="${p.id}">Добавить в корзину +</button>
   </article>`
 }
-function render(){const featured=$("#featuredProducts");featured.innerHTML=products.slice(0,4).map(productCard).join("");updateCounts()}
+
+// ИСПРАВЛЕННЫЙ RENDER: Если нет новинок - показываем сообщение
+function render(){
+  const featured = $("#featuredProducts");
+  if (products.length === 0) {
+    featured.innerHTML = '<p style="grid-column: 1/-1; color: var(--muted); font-size: 12px; padding: 20px 0;">Сейчас нет новинок. Загляните в каталог!</p>';
+  } else {
+    featured.innerHTML = products.slice(0, 4).map(productCard).join("");
+  }
+  updateCounts();
+}
+
 function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});save();toast("Добавлено в корзину")}
 function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();render();if($("#drawer").classList.contains("open")&&$("#drawerTitle").textContent==="Избранное")showDrawer("favorites")}
 function showDrawer(type){
@@ -304,19 +334,17 @@ function showDrawer(type){
 }
 function closeDrawer(){$("#drawer").classList.remove("open");$("#backdrop").classList.remove("show")}
 
-// Обработка кликов
 document.addEventListener("click",e=>{
   const fav=e.target.closest("[data-fav]"),add=e.target.closest("[data-add]"),remove=e.target.closest("[data-remove]");
   
-  // ЛОГИКА ПЕРЕВОРОТА КАРТОЧКИ
+  // ЛОГИКА ПЕРЕВОРОТА КАРТОЧКИ (3D)
   const photo = e.target.closest('.product-photo');
-  if (photo && !fav && !add) { // Если кликнули по фото, но не по сердечку/кнопке
+  if (photo && !fav && !add) { 
     document.querySelectorAll('.product-photo').forEach(el => {
-      if (el !== photo) el.classList.remove('revealed'); // Закрываем другие
+      if (el !== photo) el.classList.remove('revealed'); 
     });
     photo.classList.toggle('revealed');
   } else if (!photo) {
-    // Если кликнули вне карточек, закрываем все
     document.querySelectorAll('.product-photo').forEach(el => el.classList.remove('revealed'));
   }
   
@@ -353,10 +381,10 @@ $("#closeDrawer").onclick=closeDrawer;
 $("#backdrop").onclick=closeDrawer;
 $("#newsletterForm").onsubmit=e=>{e.preventDefault();toast("Спасибо! Форма подписки готова к подключению.");e.target.reset()};
 
+// ИСПРАВЛЕННАЯ ЗАГРУЗКА: Ищем только те товары, где стоит галочка "Новинка"
 async function loadCmsProducts(){
  const repo="kutilov202-ai/thomasblg", branch="main";
  const categories=["outerwear","women","accessories"];
- const loaded=[];
  const newArrivals=[]; 
  
  for(const category of categories){
@@ -374,28 +402,26 @@ async function loadCmsProducts(){
        const fm=match[1];
        const get=k=>{const m=fm.match(new RegExp("^"+k+":\\s*(.*)$","m"));return m?m[1].replace(/^['"]|['"]$/g,""):""};
        const title=get("title"),price=Number(get("price")),description=get("description"),imagePath=get("image");
+       
        const isNew = get("is_new") === "true"; 
+       
        let finalImg = "";
        if (imagePath) {
            const fileName = imagePath.split('/').pop();
            finalImg = `/thomasblg/images/${fileName}`;
        }
-       if(title&&price) {
-           const product = {id:`${category}-${f.name}`,title,price,category,description,image:finalImg};
-           loaded.push(product);
-           if (isNew) newArrivals.push(product); 
+       
+       // Если стоит галочка "Новинка", добавляем товар в список
+       if(title && price && isNew) {
+           newArrivals.push({id:`${category}-${f.name}`,title,price,category,description,image:finalImg});
        }
      }
    }catch(err){console.warn("CMS unavailable",err)}
  }
  
- if(newArrivals.length > 0){
-   products = newArrivals;
-   render();
- } else if (loaded.length > 0) {
-   products = loaded;
-   render();
- }
+ // Передаем только новинки (или пустой массив, если их нет)
+ products = newArrivals;
+ render();
 }
 
 async function loadSiteSettings(){
@@ -415,6 +441,9 @@ async function loadSiteSettings(){
   } catch(e) { console.warn("Site settings unavailable", e); }
 }
 
-render();loadCmsProducts();loadSiteSettings();
+// Запускаем отрисовку
+render(); 
+loadCmsProducts(); 
+loadSiteSettings();
 </script>
 </body></html>
