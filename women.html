@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THOMAS — Женская одежда</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/store.css"></head><body>
+<header><div class="header-inner">
+<nav class="nav"><a href="index.html">Главная</a><a href="outerwear.html">Верхняя одежда</a><a href="accessories.html">Аксессуары</a></nav>
+<a class="brand" href="index.html">THOMAS<small>CONTEMPORARY WARDROBE</small></a>
+<div class="header-actions"><a href="index.html" style="font-size:10px;text-decoration:none;color:inherit;">Корзина</a></div>
+</div></header>
+<div class="page-title"><h1>Женская одежда</h1></div>
+<div class="products" id="products"></div>
+<script>
+const money = n => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
+const category = "women"; // Наша категория
+async function load() {
+  const repo="kutilov202-ai/tomas", branch="main"; const loaded=[];
+  try {
+    const r=await fetch(`https://api.github.com/repos/${repo}/contents/content/${category}?ref=${branch}`);
+    if(r.ok){
+      const files=await r.json();
+      for(const f of files){
+        if(!f.name.endsWith(".md"))continue;
+        const md=await (await fetch(f.download_url)).text();
+        const match=md.match(/^---\s*\n([\s\S]*?)\n---/);if(!match)continue;
+        const fm=match[1];const get=k=>{const m=fm.match(new RegExp("^"+k+":\\s*(.*)$","m"));return m?m[1].replace(/^['"]|['"]$/g,""):""};
+        const title=get("title"),price=Number(get("price")),image=get("image");
+        if(title&&price)loaded.push({title,price,image:image.startsWith("http")?image:"/"+image.replace(/^\//,"")});
+      }
+    }
+  } catch(e){console.warn(e)}
+  document.getElementById("products").innerHTML = loaded.map(p=>`
+    <article class="product-card"><div class="product-photo"><img src="${p.image}" alt="${p.title}"></div>
+    <div class="product-info"><div class="product-name">${p.title}</div><div class="price">${money(p.price)}</div></div></article>
+  `).join("") || "<p>Товаров пока нет.</p>";
+}
+load();
+</script></body></html>
