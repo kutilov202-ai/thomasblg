@@ -11,7 +11,6 @@ public_folder: "/images"
 sveltia: true
 
 collections:
-  # --- ТОВАРЫ: ВЕРХНЯЯ ОДЕЖДА ---
   - name: "outerwear"
     label: "Верхняя одежда"
     label_singular: "Товар"
@@ -27,7 +26,6 @@ collections:
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Изображение", name: "image", widget: "image" }
 
-  # --- ТОВАРЫ: СВИТЕРЫ ---
   - name: "sweaters"
     label: "Свитеры"
     label_singular: "Товар"
@@ -43,7 +41,6 @@ collections:
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Изображение", name: "image", widget: "image" }
 
-  # --- ТОВАРЫ: ДЖИНСЫ ---
   - name: "jeans"
     label: "Джинсы"
     label_singular: "Товар"
@@ -59,11 +56,10 @@ collections:
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Изображение", name: "image", widget: "image" }
 
-  # --- ГЛАВНАЯ СТРАНИЦА (ВСЕ ТЕКСТЫ) ---
   - name: "homepage"
     label: "Настройки главной"
     files:
-      - label: "Тексты, баннеры и контакты"
+      - label: "Тексты и баннеры"
         name: "homepage"
         file: "content/settings/homepage.yml"
         format: "yaml"
