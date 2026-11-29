@@ -91,21 +91,25 @@
 
   <main>
     <section class="hero">
-      <img class="hero-image" src="https://images.unsplash.com/photo-1539109136881-3be0616acf4b?auto=format&fit=crop&w=2200&q=88" alt="Модная editorial-съёмка">
+      <!-- Жестко зашитая картинка баннера -->
+      <img class="hero-image" src="https://i.pinimg.com/originals/7e/89/92/7e89921bea9e309e2764d00aab4ef220.jpg" alt="Модная editorial-съёмка">
       <div class="hero-copy"><div class="eyebrow" id="heroEyebrow">Коллекция осень — зима 2026</div>
         <h1 id="heroTitle">Стиль,<br>который остаётся.</h1>
-        <p id="heroText">Продуманные силуэты, выразительные детали и вещи, к которым хочется возвращаться.</p>
+        <!-- Новый продающий текст -->
+        <p id="heroText">THOMAS — это больше, чем одежда. Это забота о вашей уверенности и красоте в каждом дне. Откройте для себя гардероб, который подчеркивает вашу уникальность.</p>
         <a class="button-light" href="#bestsellers" id="heroButton">Открыть коллекцию&nbsp; ↗</a>
       </div>
     </section>
 
+    <!-- Изменено на Новинки -->
     <section class="section" id="bestsellers">
-      <div class="section-head"><div><div class="section-kicker">Выбор THOMAS</div><h2>Избранное сезона</h2></div><a class="text-link" href="#categories">Смотреть каталог&nbsp; ↗</a></div>
+      <div class="section-head"><div><div class="section-kicker">Выбор THOMAS</div><h2>Новинки</h2></div><a class="text-link" href="#categories">Смотреть каталог&nbsp; ↗</a></div>
       <div class="product-grid" id="featuredProducts"></div>
     </section>
 
     <section class="editorial" id="about">
-      <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&w=1300&q=85" alt="Модная городская съёмка">
+      <!-- Жестко зашитая картинка о бренде -->
+      <img src="https://avatars.mds.yandex.net/i?id=200c11bec5129f0e8c17963efc2e128a_l-5130570-images-thumbs&n=13" alt="Модная городская съёмка">
       <div class="editorial-copy"><div class="section-kicker">Философия бренда</div><h2 id="aboutTitle">Меньше,<br>но лучше.</h2><p id="aboutText">THOMAS — это современный взгляд на гардероб. Мы выбираем чистые линии, тактильные материалы и универсальные вещи, которые становятся частью вашей личной истории.</p><a class="text-link" href="#contacts">Узнать больше&nbsp; ↗</a></div>
     </section>
 
@@ -186,11 +190,12 @@ $("#cartButton").onclick=()=>showDrawer("cart");$("#favoritesButton").onclick=()
 $("#mobileMenu").onclick=()=>{$("#catalogDropdown").classList.toggle("open");$("#catalogDropdown").style.position="fixed";$("#catalogDropdown").style.top="94px";$("#catalogDropdown").style.left="12px"};
 $("#newsletterForm").onsubmit=e=>{e.preventDefault();toast("Спасибо! Форма подписки готова к подключению.");e.target.reset()};
 
-// Загрузка товаров из админки для главной страницы (блок "Избранное")
+// Загрузка товаров из админки для главной страницы
 async function loadCmsProducts(){
- const repo="kutilov202-ai/tomasblg", branch="main";
+ const repo="kutilov202-ai/thomasblg", branch="main";
  const categories=["outerwear","women","accessories"];
  const loaded=[];
+ const newArrivals=[]; // Массив для новинок
  
  for(const category of categories){
    try{
@@ -207,13 +212,34 @@ async function loadCmsProducts(){
        if(!match) continue;
        const fm=match[1];
        const get=k=>{const m=fm.match(new RegExp("^"+k+":\\s*(.*)$","m"));return m?m[1].replace(/^['"]|['"]$/g,""):""};
+       
        const title=get("title"),price=Number(get("price")),description=get("description"),imagePath=get("image");
-       // ИСПРАВЛЕНО: убрали слеш в начале
-       if(title&&price)loaded.push({id:`${category}-${f.name}`,title,price,category,description,image:imagePath.startsWith("http")?imagePath:imagePath.replace(/^\//, "")});
+       const isNew = get("is_new") === "true"; // Проверяем галочку
+       
+       // Берем только имя файла и принудительно ставим правильный путь
+       let finalImg = "";
+       if (imagePath) {
+           const fileName = imagePath.split('/').pop();
+           finalImg = `/thomasblg/images/${fileName}`;
+       }
+
+       if(title&&price) {
+           const product = {id:`${category}-${f.name}`,title,price,category,description,image:finalImg};
+           loaded.push(product);
+           if (isNew) newArrivals.push(product); // Если стоит галочка, добавляем в новинки
+       }
      }
    }catch(err){console.warn("CMS unavailable",err)}
  }
- if(loaded.length){products=loaded;render()}
+ 
+ // Если есть товары с галочкой "Новинка", показываем их. Если нет - показываем первые 4 товара из всех.
+ if(newArrivals.length > 0){
+   products = newArrivals;
+   render();
+ } else if (loaded.length > 0) {
+   products = loaded;
+   render();
+ }
 }
 
 async function loadSiteSettings(){
@@ -225,9 +251,11 @@ async function loadSiteSettings(){
       const m = t.match(new RegExp("^" + k + ":\\s*['\"]?(.*?)['\"]?$", "m"));
       return m ? m[1] : "";
     };
+    // Мы закомментировали обновление hero_title и hero_text, чтобы они не перезаписывали наш новый продающий текст
+    // if(val("hero_title")) document.getElementById("heroTitle").innerHTML = val("hero_title").replace(/\\n/g, "<br>");
+    // if(val("hero_text")) document.getElementById("heroText").textContent = val("hero_text");
+    
     if(val("announcement")) document.getElementById("announcement").textContent = val("announcement");
-    if(val("hero_title")) document.getElementById("heroTitle").innerHTML = val("hero_title").replace(/\\n/g, "<br>");
-    if(val("hero_text")) document.getElementById("heroText").textContent = val("hero_text");
     if(val("about_text")) document.getElementById("aboutText").textContent = val("about_text");
     if(val("contact_email")) document.getElementById("contactEmail").textContent = val("contact_email");
     if(val("contact_phone")) document.getElementById("contactPhone").textContent = val("contact_phone");
