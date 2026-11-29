@@ -15,7 +15,7 @@
 const money = n => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
 const category = "outerwear";
 async function load() {
-  const repo="kutilov202-ai/tomas", branch="main"; const loaded=[];
+  const repo="kutilov202-ai/tomasblg", branch="main"; const loaded=[];
   try {
     const r=await fetch(`https://api.github.com/repos/${repo}/contents/content/${category}?ref=${branch}`);
     if(r.ok){
