@@ -289,7 +289,7 @@
       <div><div class="footer-brand">THOMAS</div><p style="font-size:9px;color:#777;letter-spacing:.15em;margin-top:12px">CONTEMPORARY WARDROBE</p></div>
       <div class="footer-col"><strong>Навигация</strong><a href="#bestsellers">Новинки</a><a href="#categories">Каталог</a><a href="#about">О бренде</a></div>
       <div class="footer-col"><strong>Помощь</strong><a href="#">Доставка и оплата</a><a href="#">Возврат и обмен</a><a href="#">Политика конфиденциальности</a></div>
-      <div class="footer-col"><strong>Контакты</strong><a href="mailto:hello@thomas-store.example" id="contactEmail">oksia_2007@mail.ru</a><a href="tel:+79145380112" id="contactPhone">+7 (914) 538-01-12</a><p id="contactAddress">г. Благовещенск, 50 лет октября, 15</p></div>
+      <div class="footer-col"><strong>Контакты</strong><a href="mailto:oksia_2007@mail.ru" id="contactEmail">oksia_2007@mail.ru</a><a href="tel:+79145380112" id="contactPhone">+7 (914) 538-01-12</a><p id="contactAddress">г. Благовещенск, ул. 50 лет октября, 15</p></div>
     </div>
     <div class="copyright">© 2026 THOMAS. ALL RIGHTS RESERVED.</div>
   </footer>
@@ -444,12 +444,27 @@ async function loadSiteSettings(){
     };
     if(val("announcement")) document.getElementById("announcement").textContent = val("announcement");
     if(val("about_text")) document.getElementById("aboutText").textContent = val("about_text");
-    if(val("contact_email")) document.getElementById("contactEmail").textContent = val("contact_email");
-    if(val("contact_phone")) document.getElementById("contactPhone").textContent = val("contact_phone");
+    
+    // ИСПРАВЛЕНО: Теперь меняется и текст, и ссылка для почты
+    if(val("contact_email")) {
+      const email = val("contact_email");
+      const el = document.getElementById("contactEmail");
+      el.textContent = email;
+      el.href = "mailto:" + email;
+    }
+    
+    // ИСПРАВЛЕНО: Теперь меняется и текст, и ссылка для телефона
+    if(val("contact_phone")) {
+      const phone = val("contact_phone");
+      const el = document.getElementById("contactPhone");
+      el.textContent = phone;
+      el.href = "tel:" + phone.replace(/[^+\d]/g, ''); // Очищаем от скобок и пробелов для ссылки
+    }
+    
     if(val("contact_address")) document.getElementById("contactAddress").textContent = val("contact_address");
   } catch(e) { console.warn("Site settings unavailable", e); }
 }
-
+  
 render(); 
 loadCmsProducts(); 
 loadSiteSettings();
