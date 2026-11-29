@@ -12,6 +12,10 @@
     :root{--ink:#171715;--muted:#77756f;--line:#e9e7e2;--paper:#fff;--warm:#f5f3ef;--serif:"Playfair Display",Georgia,serif;--sans:"Manrope",Arial,sans-serif}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300}button,a{font:inherit;color:inherit}button{cursor:pointer}a{text-decoration:none}
     
+    /* SVG иконки */
+    .icon-arrow { width: 11px; height: 11px; margin-left: 6px; margin-bottom: 1px; }
+    .icon-chevron { width: 10px; height: 10px; margin-left: 6px; transition: transform 0.3s; }
+    
     /* Шапка */
     .announcement{height:30px;background:#1d1d1b;color:#fff;display:flex;align-items:center;justify-content:center;font-size:9px;letter-spacing:.18em;text-transform:uppercase;text-align:center;padding:0 10px}
     header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
@@ -20,9 +24,12 @@
     .nav button:hover,.nav a:hover,.header-actions button:hover{opacity:.55}
     .brand{font-family:var(--serif);font-size:31px;letter-spacing:.23em;font-weight:400;padding-left:.23em;line-height:1;text-align:center}
     .brand small{display:block;text-align:center;font-family:var(--sans);font-size:7px;letter-spacing:.34em;margin-top:8px}
-    .header-actions{display:flex;justify-content:flex-end;gap:22px;align-items:center}
-    .icon-btn{position:relative}
-    .count{position:absolute;top:-5px;right:-8px;font-size:9px;min-width:15px;height:15px;border-radius:50%;background:#222;color:#fff;display:inline-flex;align-items:center;justify-content:center}
+    
+    /* Иконки на десктопе */
+    .header-actions{display:flex;justify-content:flex-end;gap:24px;align-items:center}
+    .header-actions .icon-btn svg { width: 28px; height: 28px; }
+    .icon-btn{position:relative; padding: 0 !important;}
+    .count{position:absolute;top:-6px;right:-10px;font-size:9px;min-width:16px;height:16px;border-radius:50%;background:#222;color:#fff;display:inline-flex;align-items:center;justify-content:center; border: 1px solid white;}
     
     /* Меню каталога (Дропдаун) */
     .menu-wrap{position:relative}.dropdown{display:none;position:absolute;top:42px;left:-18px;background:white;border:1px solid var(--line);min-width:220px;padding:18px 22px;box-shadow:0 14px 35px #0000000c;z-index:30}
@@ -42,7 +49,7 @@
     /* Секции */
     .section{padding:105px 5.2%;max-width:1600px;margin:auto}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:38px}
     .section-kicker{font-size:9px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}.section h2{font-family:var(--serif);font-size:clamp(31px,4vw,48px);font-weight:400;margin:12px 0 0}
-    .text-link{font-size:9px;letter-spacing:.13em;text-transform:uppercase;border-bottom:1px solid #999;padding-bottom:7px}
+    .text-link{font-size:9px;letter-spacing:.13em;text-transform:uppercase;border-bottom:1px solid #999;padding-bottom:7px; display: inline-flex; align-items: center;}
     
     /* Товары */
     .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
@@ -72,7 +79,7 @@
     .manifesto{text-align:center;background:#f7f6f3;padding:100px 20px}.manifesto h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,48px);margin:18px auto;max-width:700px}.manifesto p{font-size:10px;letter-spacing:.08em;color:var(--muted);line-height:2}
     .newsletter{display:flex;justify-content:space-between;align-items:center;gap:35px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:48px 0}
     .newsletter h3{font-family:var(--serif);font-weight:400;font-size:29px;margin:0 0 8px}.newsletter p{font-size:10px;color:var(--muted);margin:0}
-    .newsletter form{display:flex;max-width:440px;width:100%;border-bottom:1px solid #777}.newsletter input{flex:1;min-width:0;border:0;padding:13px 0;outline:0;font:10px var(--sans)}.newsletter button{border:0;background:none;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
+    .newsletter form{display:flex;max-width:440px;width:100%;border-bottom:1px solid #777}.newsletter input{flex:1;min-width:0;border:0;padding:13px 0;outline:0;font:10px var(--sans)}.newsletter button{border:0;background:none;font-size:9px;letter-spacing:.12em;text-transform:uppercase; display: flex; align-items: center;}
     
     /* Футер */
     footer{background:#f8f7f4;padding:60px 5.2% 25px}.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:35px;max-width:1500px;margin:auto}
@@ -95,18 +102,36 @@
       .nav{display:none} /* Прячем десктопное меню */
       .mobile-menu{display:block} /* Показываем бургер */
       .brand{font-size:26px}
+      
+      /* Уменьшаем иконки для мобильных */
+      .header-actions .icon-btn svg { width: 22px; height: 22px; }
+      
       .product-grid{grid-template-columns:repeat(2,1fr);row-gap:30px}
       .section{padding:75px 4%}
       .editorial{grid-template-columns:1fr}.editorial img{min-height:430px;max-height:560px}.editorial-copy{padding:55px 8%}
       .hero{height:70vh;min-height:540px}
       
-      /* Мобильное меню */
+      /* Мобильное меню (Аккордеон) */
       .nav.mobile-open {
-        display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: white; padding: 25px; border-bottom: 1px solid var(--line); box-shadow: 0 10px 20px rgba(0,0,0,0.05); z-index: 100;
+        display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: white; padding: 20px 25px; border-bottom: 1px solid var(--line); box-shadow: 0 10px 20px rgba(0,0,0,0.05); z-index: 100; align-items: flex-start;
       }
-      .nav.mobile-open a, .nav.mobile-open button { padding: 10px 0; font-size: 14px; width: 100%; justify-content: flex-start; }
-      .nav.mobile-open .dropdown { position: static; display: block !important; box-shadow: none; border: none; padding: 10px 0 0 15px; }
-      .nav.mobile-open .dropdown a { font-size: 12px; color: var(--muted); }
+      .nav.mobile-open .menu-wrap { width: 100%; display: flex; flex-direction: column; align-items: flex-start; }
+      
+      /* Кнопки в мобильном меню */
+      .nav.mobile-open .nav a, .nav.mobile-open .nav button { 
+        padding: 15px 0; font-size: 14px; width: 100%; display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); 
+      }
+      
+      /* Выпадающий каталог на мобильном - по умолчанию скрыт */
+      .nav.mobile-open .dropdown { 
+        position: static; display: none; box-shadow: none; border: none; padding: 10px 0 10px 15px; width: 100%; 
+      }
+      /* Если нажали на каталог - открывается */
+      .nav.mobile-open .dropdown.open { display: flex; flex-direction: column; gap: 12px; }
+      .nav.mobile-open .dropdown a { font-size: 12px; color: var(--muted); border-bottom: none; padding: 5px 0; }
+      
+      /* Анимация стрелочки при открытии */
+      .nav.mobile-open #catalogToggle[aria-expanded="true"] .icon-chevron { transform: rotate(180deg); }
     }
 
     @media(max-width: 560px){
@@ -123,16 +148,13 @@
       .section-head{align-items:flex-start; flex-direction:column; gap:15px;}
       .section h2{font-size:34px}
       
-      /* Карточки товаров на мобильном */
-      .product-grid{grid-template-columns:1fr; gap:30px;} /* В одну колонку для лучшего вида */
-      .product-photo{aspect-ratio: 1/1.2;} /* Чуть шире, чтобы лучше влезало */
+      .product-grid{grid-template-columns:1fr; gap:30px;}
+      .product-photo{aspect-ratio: 1/1.2;}
       
-      /* Категории на мобильном */
       .category-grid{grid-template-columns:1fr; gap:10px}
       .category-tile{aspect-ratio:16/9}
       .category-tile span{font-size:24px; left:20px; bottom:20px}
 
-      /* Рассылка и Футер */
       .newsletter{display:block}
       .newsletter form{margin-top:25px}
       .footer-top{display:flex; flex-direction:column; gap:35px; text-align:center;}
@@ -142,8 +164,6 @@
       
       .editorial img{min-height:360px}
       .manifesto{padding:75px 20px}
-      
-      /* Корзина на мобильном */
       .drawer{padding: 20px;}
     }
   </style>
@@ -152,34 +172,36 @@
   <div class="announcement" id="announcement">Новая коллекция · уже доступна</div>
   <header>
     <div class="header-inner">
-      <!-- Заменили смайлик на SVG-иконку -->
+      
       <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
       
       <nav class="nav" aria-label="Главное меню">
         <div class="menu-wrap">
-          <button id="catalogToggle">Каталог&nbsp;⌄</button>
+          <button id="catalogToggle" aria-expanded="false">
+            Каталог 
+            <svg class="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+          </button>
           <div class="dropdown" id="catalogDropdown">
             <a href="outerwear.html">Верхняя одежда</a>
             <a href="women.html">Женская одежда</a>
             <a href="accessories.html">Аксессуары</a>
           </div>
         </div>
-        <a href="#about">О бренде</a><a href="#contacts">Контакты</a>
+        <a href="#about">О бренде</a>
+        <a href="#contacts">Контакты</a>
       </nav>
       
       <a class="brand" href="index.html" aria-label="THOMAS — главная">THOMAS<small>CONTEMPORARY WARDROBE</small></a>
       
       <div class="header-actions">
-        <!-- Заменили смайлик на SVG -->
         <button class="icon-btn" id="favoritesButton" aria-label="Избранное">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
           <span class="count" id="favCount">0</span>
         </button>
-        <!-- Заменили слово "Сумка" на SVG -->
         <button class="icon-btn" id="cartButton" aria-label="Корзина">
-          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
           <span class="count" id="cartCount">0</span>
         </button>
       </div>
@@ -192,18 +214,35 @@
       <div class="hero-copy"><div class="eyebrow" id="heroEyebrow">Коллекция осень — зима 2026</div>
         <h1 id="heroTitle">Стиль,<br>который остаётся.</h1>
         <p id="heroText">THOMAS — это больше, чем одежда. Это забота о вашей уверенности и красоте в каждом дне. Откройте для себя гардероб, который подчеркивает вашу уникальность.</p>
-        <a class="button-light" href="#bestsellers" id="heroButton">Открыть коллекцию&nbsp; ↗</a>
+        <a class="button-light" href="#bestsellers" id="heroButton">
+          Открыть коллекцию 
+          <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </a>
       </div>
     </section>
 
     <section class="section" id="bestsellers">
-      <div class="section-head"><div><div class="section-kicker">Выбор THOMAS</div><h2>Новинки</h2></div><a class="text-link" href="#categories">Смотреть каталог&nbsp; ↗</a></div>
+      <div class="section-head">
+        <div><div class="section-kicker">Выбор THOMAS</div><h2>Новинки</h2></div>
+        <a class="text-link" href="#categories">
+          Смотреть каталог 
+          <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </a>
+      </div>
       <div class="product-grid" id="featuredProducts"></div>
     </section>
 
     <section class="editorial" id="about">
       <img src="https://avatars.mds.yandex.net/i?id=200c11bec5129f0e8c17963efc2e128a_l-5130570-images-thumbs&n=13" alt="Модная городская съёмка">
-      <div class="editorial-copy"><div class="section-kicker">Философия бренда</div><h2 id="aboutTitle">Меньше,<br>но лучше.</h2><p id="aboutText">THOMAS — это современный взгляд на гардероб. Мы выбираем чистые линии, тактильные материалы и универсальные вещи, которые становятся частью вашей личной истории.</p><a class="text-link" href="#contacts">Узнать больше&nbsp; ↗</a></div>
+      <div class="editorial-copy">
+        <div class="section-kicker">Философия бренда</div>
+        <h2 id="aboutTitle">Меньше,<br>но лучше.</h2>
+        <p id="aboutText">THOMAS — это современный взгляд на гардероб. Мы выбираем чистые линии, тактильные материалы и универсальные вещи, которые становятся частью вашей личной истории.</p>
+        <a class="text-link" href="#contacts">
+          Узнать больше 
+          <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+        </a>
+      </div>
     </section>
 
     <section class="section" id="categories">
@@ -227,7 +266,16 @@
     <section class="manifesto"><div class="section-kicker">THOMAS · EST. 2026</div><h2>Одежда — это способ говорить, не произнося ни слова.</h2><p>СОВРЕМЕННАЯ ЭСТЕТИКА · ВНЕ ВРЕМЕНИ · В ВАШЕМ РИТМЕ</p></section>
 
     <section class="section" id="contacts">
-      <div class="newsletter"><div><h3>Оставайтесь на связи</h3><p>Новости коллекций, вдохновение и специальные предложения.</p></div><form id="newsletterForm"><input type="email" placeholder="Ваш e-mail" aria-label="Ваш e-mail" required><button type="submit">Подписаться&nbsp; ↗</button></form></div>
+      <div class="newsletter">
+        <div><h3>Оставайтесь на связи</h3><p>Новости коллекций, вдохновение и специальные предложения.</p></div>
+        <form id="newsletterForm">
+          <input type="email" placeholder="Ваш e-mail" aria-label="Ваш e-mail" required>
+          <button type="submit">
+            Подписаться
+            <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
+          </button>
+        </form>
+      </div>
     </section>
   </main>
 
@@ -293,7 +341,7 @@ function productCard(p){
       <div><div class="product-name">${p.title}</div><div class="product-category">${({outerwear:"Верхняя одежда",women:"Женская одежда",accessories:"Аксессуары"})[p.category]||"THOMAS"}</div></div>
       <div class="price">${money(Number(p.price)||0)}</div>
     </div>
-    <button class="add-cart" data-add="${p.id}">Добавить в корзину&nbsp; +</button>
+    <button class="add-cart" data-add="${p.id}">Добавить в корзину +</button>
   </article>`
 }
 function render(){const featured=$("#featuredProducts");featured.innerHTML=products.slice(0,4).map(productCard).join("");updateCounts()}
@@ -314,15 +362,25 @@ function closeDrawer(){$("#drawer").classList.remove("open");$("#backdrop").clas
 document.addEventListener("click",e=>{const fav=e.target.closest("[data-fav]"),add=e.target.closest("[data-add]"),remove=e.target.closest("[data-remove]");if(fav)toggleFavorite(fav.dataset.fav);if(add)addToCart(add.dataset.add);if(remove){const id=remove.dataset.remove;if(remove.dataset.type==="cart")cart=cart.filter(x=>x.id!==id);else favorites=favorites.filter(x=>x!==id);save();showDrawer(remove.dataset.type)}});
 
 // РАБОТА МОБИЛЬНОГО МЕНЮ И ДЕСКТОПНОГО ДРОПДАУНА
-$("#catalogToggle").addEventListener("click",()=>$("#catalogDropdown").classList.toggle("open"));
-document.addEventListener("click",e=>{
-  if(!e.target.closest(".menu-wrap"))$("#catalogDropdown").classList.remove("open");
+$("#catalogToggle").addEventListener("click", function(e) {
+  e.preventDefault();
+  const isOpen = $("#catalogDropdown").classList.toggle("open");
+  this.setAttribute("aria-expanded", isOpen);
 });
+
+document.addEventListener("click",e=>{
+  if(!e.target.closest(".menu-wrap")){
+    $("#catalogDropdown").classList.remove("open");
+    $("#catalogToggle").setAttribute("aria-expanded", "false");
+  }
+});
+
 $("#mobileMenu").onclick = () => {
-  $(".nav").classList.toggle("mobile-open");
-  // Сброс дропдауна при закрытии
-  if(!$(".nav").classList.contains("mobile-open")) {
+  const nav = $(".nav");
+  nav.classList.toggle("mobile-open");
+  if(!nav.classList.contains("mobile-open")) {
       $("#catalogDropdown").classList.remove("open");
+      $("#catalogToggle").setAttribute("aria-expanded", "false");
   }
 };
 
