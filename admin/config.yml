@@ -4,9 +4,10 @@ backend:
   branch: main
   base_url: https://api.sveltia.com
   auth_endpoint: /auth
+  client_id: ВOv23lixemJx9Zfv8fRVS
 
 media_folder: "images"
-public_folder: "/images"
+public_folder: "images"
 
 sveltia: true
 
