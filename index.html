@@ -218,7 +218,7 @@ async function loadCmsProducts(){
 
 async function loadSiteSettings(){
   try {
-    const r = await fetch("https://raw.githubusercontent.com/kutilov202-ai/tomas/main/content/settings/homepage.yml");
+    const r = await fetch("https://raw.githubusercontent.com/kutilov202-ai/thomasblg/main/content/settings/homepage.yml");
     if(!r.ok) return;
     const t = await r.text();
     const val = k => {
