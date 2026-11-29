@@ -1,0 +1,72 @@
+backend:
+  name: github
+  repo: kutilov202-ai/tomas
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+publish_mode: editorial_workflow
+
+collections:
+  - name: "outerwear"
+    label: "Верхняя одежда"
+    label_singular: "Товар"
+    folder: "content/outerwear"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    summary: "{{title}} — {{price}} ₽"
+    fields:
+      - { label: "Название", name: "title", widget: "string" }
+      - { label: "Цена", name: "price", widget: "number", value_type: "int", min: 0 }
+      - { label: "Описание", name: "description", widget: "text", required: false }
+      - { label: "Изображение", name: "image", widget: "image" }
+
+  - name: "sweaters"
+    label: "Свитеры"
+    label_singular: "Товар"
+    folder: "content/sweaters"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    summary: "{{title}} — {{price}} ₽"
+    fields:
+      - { label: "Название", name: "title", widget: "string" }
+      - { label: "Цена", name: "price", widget: "number", value_type: "int", min: 0 }
+      - { label: "Описание", name: "description", widget: "text", required: false }
+      - { label: "Изображение", name: "image", widget: "image" }
+
+  - name: "jeans"
+    label: "Джинсы"
+    label_singular: "Товар"
+    folder: "content/jeans"
+    create: true
+    slug: "{{slug}}"
+    extension: "md"
+    format: "frontmatter"
+    summary: "{{title}} — {{price}} ₽"
+    fields:
+      - { label: "Название", name: "title", widget: "string" }
+      - { label: "Цена", name: "price", widget: "number", value_type: "int", min: 0 }
+      - { label: "Описание", name: "description", widget: "text", required: false }
+      - { label: "Изображение", name: "image", widget: "image" }
+
+  - name: "homepage"
+    label: "Главная страница"
+    files:
+      - label: "Тексты и контакты"
+        name: "homepage"
+        file: "content/settings/homepage.yml"
+        format: "yaml"
+        fields:
+          - { label: "Верхняя строка сайта", name: "announcement", widget: "string", required: false }
+          - { label: "Подпись над заголовком", name: "hero_eyebrow", widget: "string", required: false }
+          - { label: "Заголовок главного экрана", name: "hero_title", widget: "string", required: false }
+          - { label: "Текст главного экрана", name: "hero_text", widget: "text", required: false }
+          - { label: "Текст о бренде", name: "about_text", widget: "text", required: false }
+          - { label: "E-mail", name: "contact_email", widget: "string", required: false }
+          - { label: "Телефон", name: "contact_phone", widget: "string", required: false }
+          - { label: "Адрес", name: "contact_address", widget: "string", required: false }
