@@ -1,12 +1,72 @@
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>THOMAS — CMS</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THOMAS — Администрирование</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Onest:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #171715; --muted: #77756f; --line: #e9e7e2; --paper: #fff; --warm: #f5f3ef;
+      --serif: "Playfair Display", Georgia, serif; --sans: "Onest", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-weight: 300; display: flex; flex-direction: column; min-height: 100vh; }
+    
+    .top { height: 30px; background: #1d1d1b; color: white; display: grid; place-items: center; font-size: 9px; letter-spacing: .18em; text-transform: uppercase; }
+    header { height: 82px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
+    .logo { font: 400 30px var(--serif); letter-spacing: .23em; text-align: center; text-decoration: none; color: inherit; }
+    .logo small { display: block; font: 7px var(--sans); letter-spacing: .34em; margin-top: 8px; }
+    
+    main { flex: 1; max-width: 1120px; margin: 0 auto; padding: 75px 5% 100px; width: 100%; }
+    .eyebrow { font-size: 9px; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; }
+    h1 { font: 400 clamp(38px, 5vw, 58px) var(--serif); margin: 14px 0; }
+    p { font-size: 11px; color: var(--muted); line-height: 1.9; max-width: 550px; }
+    
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 42px; }
+    .card { border: 1px solid var(--line); padding: 27px; min-height: 180px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s; }
+    .card:hover { border-color: #171715; }
+    .card h2 { font: 400 25px var(--serif); margin: 0 0 10px; }
+    .card p { margin: 0; }
+    
+    .link { display: inline-block; align-self: flex-start; margin-top: 24px; background: #1d1d1b; color: white; padding: 14px 21px; text-decoration: none; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; border: 1px solid #1d1d1b; transition: all 0.2s; }
+    .link:hover { background: white; color: #1d1d1b; }
+    
+    .note { margin-top: 35px; border-top: 1px solid var(--line); padding-top: 20px; font-size: 10px; color: var(--muted); }
+    @media (max-width: 600px) { header { height: 70px; } .logo { font-size: 25px; } .grid { grid-template-columns: 1fr; } main { padding-top: 50px; } }
+  </style>
 </head>
 <body>
-  <!-- Подключаем Sveltia CMS -->
-  <script src="https://unpkg.com/@sveltia/cms/dist/sveltia-cms.js"></script>
+  <div class="top">THOMAS · ADMINISTRATION</div>
+  <header>
+    <a class="logo" href="/">THOMAS<small>CONTEMPORARY WARDROBE</small></a>
+  </header>
+  <main>
+    <div class="eyebrow">Личный кабинет бренда</div>
+    <h1>Управление магазином</h1>
+    <p>Здесь вы можете перейти к редактору каталога и содержимого главной страницы. Интерфейс кабинета оформлен в визуальном стиле THOMAS.</p>
+    
+    <div class="grid">
+      <section class="card">
+        <div>
+          <h2>Каталог товаров</h2>
+          <p>Добавление, редактирование и удаление товаров в категориях.</p>
+        </div>
+        <a class="link" href="./cms.html">Открыть редактор ↗</a>
+      </section>
+
+      <section class="card">
+        <div>
+          <h2>Главная страница</h2>
+          <p>Изменение рекламных текстов, описания бренда и контактных данных.</p>
+        </div>
+        <a class="link" href="./cms.html">Редактировать ↗</a>
+      </section>
+    </div>
+    
+    <div class="note">Редактор CMS открывается отдельной страницей. Его стандартная внутренняя панель не поддерживает полную замену оформления без разработки отдельного административного приложения.</div>
+  </main>
 </body>
 </html>
