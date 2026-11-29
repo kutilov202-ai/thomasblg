@@ -21,16 +21,20 @@
   .product-card{min-width:0}
   
   /* ЭФФЕКТ РАЗМЫТИЯ И ОПИСАНИЯ */
-  .product-photo{position:relative;aspect-ratio:3/4;background:var(--warm);overflow:hidden;cursor:pointer}
-  .product-photo img{width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1), filter .4s ease}
-  .product-desc-overlay {
-    position: absolute; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
-    color: white; display: flex; align-items: center; justify-content: center;
-    padding: 30px; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
-  }
-  .product-desc-overlay p { font-size: 11px; line-height: 1.7; margin: 0; font-weight: 400;}
-  .product-photo.revealed img { filter: blur(5px) brightness(0.7); transform: scale(1.05); }
-  .product-photo.revealed .product-desc-overlay { opacity: 1; pointer-events: auto; }
+    .product-photo{position:relative;aspect-ratio:3/4;background:var(--warm);overflow:hidden;cursor:pointer}
+    .product-photo img{width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1), filter .4s ease}
+    .product-photo:hover img{transform:scale(1.035)}
+    
+    .product-desc-overlay {
+      position: absolute; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
+      color: white; display: flex; align-items: center; justify-content: center;
+      padding: 30px; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+    }
+    .product-desc-overlay p { font-size: 11px; line-height: 1.7; margin: 0; font-weight: 400;}
+    
+    /* Класс, который добавляется при клике */
+    .product-photo.revealed img { filter: blur(5px) brightness(0.7); transform: scale(1.05); }
+    .product-photo.revealed .product-desc-overlay { opacity: 1; pointer-events: auto; }
 
   .product-info{padding:14px 2px 0;display:flex;justify-content:space-between;gap:10px}
   .product-name{font-size:11px;letter-spacing:.035em}.price{font-size:11px;white-space:nowrap}
