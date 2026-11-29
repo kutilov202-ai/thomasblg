@@ -2,6 +2,9 @@ backend:
   name: github
   repo: kutilov202-ai/tomas
   branch: main
+  client_id: ВСТАВЬТЕ_СЮДА_ВАШ_CLIENT_ID
+  base_url: https://api.sveltia.com  # <--- Важно! Sveltia использует свой бесплатный прокси
+  auth_endpoint: /auth
 
 media_folder: "images"
 public_folder: "/images"
