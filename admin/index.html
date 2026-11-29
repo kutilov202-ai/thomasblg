@@ -15,19 +15,18 @@
     header { height: 82px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: center; }
     .logo { font: 400 30px var(--serif); letter-spacing: .23em; text-align: center; text-decoration: none; color: inherit; }
     .logo small { display: block; font: 7px var(--sans); letter-spacing: .34em; margin-top: 8px; }
-    main { flex: 1; max-width: 1120px; margin: 0 auto; padding: 75px 5% 100px; width: 100%; }
+    
+    main { flex: 1; max-width: 1120px; margin: 0 auto; padding: 75px 5% 100px; width: 100%; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; }
     .eyebrow { font-size: 9px; letter-spacing: .2em; color: var(--muted); text-transform: uppercase; }
     h1 { font: 400 clamp(38px, 5vw, 58px) var(--serif); margin: 14px 0; }
-    p { font-size: 11px; color: var(--muted); line-height: 1.9; max-width: 550px; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 42px; }
-    .card { border: 1px solid var(--line); padding: 27px; min-height: 180px; display: flex; flex-direction: column; justify-content: space-between; transition: border-color 0.2s; }
-    .card:hover { border-color: #171715; }
-    .card h2 { font: 400 25px var(--serif); margin: 0 0 10px; }
-    .card p { margin: 0; }
-    .link { display: inline-block; align-self: flex-start; margin-top: 24px; background: #1d1d1b; color: white; padding: 14px 21px; text-decoration: none; font-size: 9px; letter-spacing: .14em; text-transform: uppercase; border: 1px solid #1d1d1b; transition: all 0.2s; }
+    p { font-size: 11px; color: var(--muted); line-height: 1.9; max-width: 550px; margin-bottom: 40px; }
+    
+    /* Стили для единственной большой кнопки */
+    .link { display: inline-block; background: #1d1d1b; color: white; padding: 20px 35px; text-decoration: none; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; border: 1px solid #1d1d1b; transition: all 0.2s; }
     .link:hover { background: white; color: #1d1d1b; }
-    .note { margin-top: 35px; border-top: 1px solid var(--line); padding-top: 20px; font-size: 10px; color: var(--muted); }
-    @media (max-width: 600px) { header { height: 70px; } .logo { font-size: 25px; } .grid { grid-template-columns: 1fr; } main { padding-top: 50px; } }
+    
+    .note { margin-top: 60px; border-top: 1px solid var(--line); padding-top: 20px; font-size: 10px; color: var(--muted); max-width: 600px; }
+    @media (max-width: 600px) { header { height: 70px; } .logo { font-size: 25px; } main { padding-top: 50px; } }
   </style>
 </head>
 <body>
@@ -38,29 +37,12 @@
   <main>
     <div class="eyebrow">Личный кабинет бренда</div>
     <h1>Управление магазином</h1>
-    <p>Здесь вы можете перейти к редактору каталога и содержимого главной страницы. Интерфейс кабинета оформлен в визуальном стиле THOMAS.</p>
+    <p>Нажмите на кнопку ниже, чтобы перейти в редактор. В редакторе слева вы сможете выбрать нужный раздел: добавить товары в каталог или изменить тексты и картинки на главной странице.</p>
     
-    <div class="grid">
-      <section class="card">
-        <div>
-          <h2>Каталог товаров</h2>
-          <p>Добавление, редактирование и удаление товаров в категориях.</p>
-        </div>
-        <!-- Ведет на список товаров -->
-        <a class="link" href="./cms.html#/collections/outerwear">Открыть каталог ↗</a>
-      </section>
-
-      <section class="card">
-        <div>
-          <h2>Главная страница</h2>
-          <p>Изменение рекламных текстов, описания бренда и контактных данных.</p>
-        </div>
-        <!-- Ведет сразу на настройки главной -->
-        <a class="link" href="./cms.html#/collections/homepage">Редактировать ↗</a>
-      </section>
-    </div>
+    <!-- Ссылка ведет сразу в редактор, но с якорем на настройки главной страницы, чтобы вам сразу открылись тексты -->
+    <a class="link" href="./cms.html#/collections/homepage/files/homepage">Редактировать сайт ↗</a>
     
-    <div class="note">Редактор CMS открывается отдельной страницей. Его стандартная внутренняя панель не поддерживает полную замену оформления без разработки отдельного административного приложения.</div>
+    <div class="note">Внимание: изменения, которые вы вносите в редакторе, необходимо подтверждать кнопкой «Publish» (Сохранить) в правом верхнем углу. После сохранения подождите 1-2 минуты, чтобы сайт обновился.</div>
   </main>
 </body>
 </html>
