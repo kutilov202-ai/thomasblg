@@ -56,10 +56,25 @@
     
     /* Товары */
     .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
-    .product-card{min-width:0}.product-photo{position:relative;aspect-ratio:3/4;background:var(--warm);overflow:hidden}
-    .product-photo img{width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1)}
-    .product-card:hover .product-photo img{transform:scale(1.035)}
-    .heart{position:absolute;right:13px;top:13px;width:34px;height:34px;border:0;border-radius:50%;background:#ffffffdb;font-size:17px;display:flex;align-items:center;justify-content:center}
+    .product-card{min-width:0}
+    
+    /* Стили для эффекта размытия и описания */
+    .product-photo{position:relative;aspect-ratio:3/4;background:var(--warm);overflow:hidden;cursor:pointer}
+    .product-photo img{width:100%;height:100%;object-fit:cover;transition:transform .65s cubic-bezier(.2,.7,.2,1), filter .4s ease}
+    .product-photo:hover img{transform:scale(1.035)}
+    
+    .product-desc-overlay {
+      position: absolute; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
+      color: white; display: flex; align-items: center; justify-content: center;
+      padding: 30px; text-align: center; opacity: 0; pointer-events: none; transition: opacity 0.4s ease;
+    }
+    .product-desc-overlay p { font-size: 11px; line-height: 1.7; margin: 0; font-weight: 400;}
+    
+    /* Класс, который добавляется при клике */
+    .product-photo.revealed img { filter: blur(5px) brightness(0.7); transform: scale(1.05); }
+    .product-photo.revealed .product-desc-overlay { opacity: 1; pointer-events: auto; }
+
+    .heart{position:absolute;right:13px;top:13px;width:34px;height:34px;border:0;border-radius:50%;background:#ffffffdb;font-size:17px;display:flex;align-items:center;justify-content:center; z-index: 2;}
     .heart.active{color:#9e4b46}.product-info{padding:14px 2px 0;display:flex;justify-content:space-between;gap:10px}
     .product-name{font-size:11px;letter-spacing:.035em}.product-category{font-size:9px;color:var(--muted);margin-top:6px}.price{font-size:11px;white-space:nowrap}
     .add-cart{margin-top:13px;width:100%;border:1px solid var(--line);background:white;padding:11px;font-size:9px;letter-spacing:.12em;text-transform:uppercase}
@@ -102,74 +117,38 @@
     /* АДАПТИВ ДЛЯ ПЛАНШЕТОВ И ТЕЛЕФОНОВ */
     @media(max-width: 850px){
       .header-inner{height:70px;padding:0 4%;grid-template-columns:auto 1fr auto}
-      .nav{display:none}
-      .mobile-menu{display:block}
-      .brand{font-size:26px}
-      
+      .nav{display:none}.mobile-menu{display:block}.brand{font-size:26px}
       .header-actions .icon-btn svg { width: 22px; height: 22px; }
-      
       .product-grid{grid-template-columns:repeat(2,1fr);row-gap:30px}
       .section{padding:75px 4%}
       .editorial{grid-template-columns:1fr}.editorial img{min-height:430px;max-height:560px}.editorial-copy{padding:55px 8%}
       .hero{height:70vh;min-height:540px}
-      
-      /* СДВИГАЕМ ТЕКСТ ВВЕРХ НА ПЛАНШЕТАХ */
       .hero-copy { top: 15%; transform: none; } 
 
-      /* Мобильное меню (Аккордеон) */
-      .nav.mobile-open {
-        display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: white; padding: 20px 25px; border-bottom: 1px solid var(--line); box-shadow: 0 10px 20px rgba(0,0,0,0.05); z-index: 100; align-items: flex-start;
-      }
+      .nav.mobile-open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: white; padding: 20px 25px; border-bottom: 1px solid var(--line); box-shadow: 0 10px 20px rgba(0,0,0,0.05); z-index: 100; align-items: flex-start; }
       .nav.mobile-open .menu-wrap { width: 100%; display: flex; flex-direction: column; align-items: flex-start; }
-      
-      .nav.mobile-open .nav a, .nav.mobile-open .nav button { 
-        padding: 15px 0; font-size: 14px; width: 100%; display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); 
-      }
-      
-      .nav.mobile-open .dropdown { 
-        position: static; display: none; box-shadow: none; border: none; padding: 10px 0 10px 15px; width: 100%; 
-      }
+      .nav.mobile-open .nav a, .nav.mobile-open .nav button { padding: 15px 0; font-size: 14px; width: 100%; display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); }
+      .nav.mobile-open .dropdown { position: static; display: none; box-shadow: none; border: none; padding: 10px 0 10px 15px; width: 100%; }
       .nav.mobile-open .dropdown.open { display: flex; flex-direction: column; gap: 12px; }
       .nav.mobile-open .dropdown a { font-size: 12px; color: var(--muted); border-bottom: none; padding: 5px 0; }
-      
       .nav.mobile-open #catalogToggle[aria-expanded="true"] .icon-chevron { transform: rotate(180deg); }
     }
 
     @media(max-width: 560px){
       .announcement{font-size:8px; height:auto; padding: 8px 10px;}
       .header-inner{height:64px;grid-template-columns:40px 1fr 80px}
-      .brand{font-size:22px}
-      .brand small{font-size:6px}
-      .header-actions{gap:15px}
-      
+      .brand{font-size:22px}.brand small{font-size:6px}.header-actions{gap:15px}
       .hero{height:80vh; min-height: 600px}
-      
-      /* СДВИГАЕМ ТЕКСТ ВВЕРХ НА ТЕЛЕФОНАХ */
       .hero-copy{left:6%; right:6%; top: 12%; transform: none;}
-      
-      .hero h1{font-size:42px; margin: 15px 0;}
-      .hero p{font-size:11px; margin-bottom: 20px;}
-      .section{padding:65px 5%}
-      .section-head{align-items:flex-start; flex-direction:column; gap:15px;}
-      .section h2{font-size:34px}
-      
-      .product-grid{grid-template-columns:1fr; gap:30px;}
-      .product-photo{aspect-ratio: 1/1.2;}
-      
-      .category-grid{grid-template-columns:1fr; gap:10px}
-      .category-tile{aspect-ratio:16/9}
-      .category-tile span{font-size:24px; left:20px; bottom:20px}
-
-      .newsletter{display:block}
-      .newsletter form{margin-top:25px}
-      .footer-top{display:flex; flex-direction:column; gap:35px; text-align:center;}
-      .footer-top>div:first-child{grid-column:1/-1}
-      .footer-col a, .footer-col p { margin-bottom: 15px; }
-      .copyright{text-align: center; margin-top: 40px; line-height: 1.6;}
-      
-      .editorial img{min-height:360px}
-      .manifesto{padding:75px 20px}
-      .drawer{padding: 20px;}
+      .hero h1{font-size:42px; margin: 15px 0;}.hero p{font-size:11px; margin-bottom: 20px;}
+      .section{padding:65px 5%}.section-head{align-items:flex-start; flex-direction:column; gap:15px;}.section h2{font-size:34px}
+      .product-grid{grid-template-columns:1fr; gap:30px;}.product-photo{aspect-ratio: 1/1.2;}
+      .category-grid{grid-template-columns:1fr; gap:10px}.category-tile{aspect-ratio:16/9}.category-tile span{font-size:24px; left:20px; bottom:20px}
+      .newsletter{display:block}.newsletter form{margin-top:25px}
+      .footer-top{display:flex; flex-direction:column; gap:35px; text-align:center;}.footer-top>div:first-child{grid-column:1/-1}
+      .footer-col a, .footer-col p { margin-bottom: 15px; }.copyright{text-align: center; margin-top: 40px; line-height: 1.6;}
+      .editorial img{min-height:360px}.manifesto{padding:75px 20px}.drawer{padding: 20px;}
+      .product-desc-overlay { padding: 20px; } /* Чуть меньше отступы на телефоне */
     }
   </style>
 </head>
@@ -177,16 +156,13 @@
   <div class="announcement" id="announcement">Новая коллекция · уже доступна</div>
   <header>
     <div class="header-inner">
-      
       <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
-      
       <nav class="nav" aria-label="Главное меню">
         <div class="menu-wrap">
           <button id="catalogToggle" aria-expanded="false">
-            Каталог 
-            <svg class="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
+            Каталог <svg class="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
           </button>
           <div class="dropdown" id="catalogDropdown">
             <a href="outerwear.html">Верхняя одежда</a>
@@ -194,12 +170,9 @@
             <a href="accessories.html">Аксессуары</a>
           </div>
         </div>
-        <a href="#about">О бренде</a>
-        <a href="#contacts">Контакты</a>
+        <a href="#about">О бренде</a><a href="#contacts">Контакты</a>
       </nav>
-      
       <a class="brand" href="index.html" aria-label="THOMAS — главная">THOMAS<small>CONTEMPORARY WARDROBE</small></a>
-      
       <div class="header-actions">
         <button class="icon-btn" id="favoritesButton" aria-label="Избранное">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
@@ -219,20 +192,14 @@
       <div class="hero-copy"><div class="eyebrow" id="heroEyebrow">Коллекция осень — зима 2026</div>
         <h1 id="heroTitle">Стиль,<br>который остаётся.</h1>
         <p id="heroText">THOMAS — это больше, чем одежда. Это забота о вашей уверенности и красоте в каждом дне. Откройте для себя гардероб, который подчеркивает вашу уникальность.</p>
-        <a class="button-light" href="#bestsellers" id="heroButton">
-          Открыть коллекцию 
-          <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-        </a>
+        <a class="button-light" href="#bestsellers" id="heroButton">Открыть коллекцию <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
       </div>
     </section>
 
     <section class="section" id="bestsellers">
       <div class="section-head">
         <div><div class="section-kicker">Выбор THOMAS</div><h2>Новинки</h2></div>
-        <a class="text-link" href="#categories">
-          Смотреть каталог 
-          <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-        </a>
+        <a class="text-link" href="#categories">Смотреть каталог <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
       </div>
       <div class="product-grid" id="featuredProducts"></div>
     </section>
@@ -240,13 +207,9 @@
     <section class="editorial" id="about">
       <img src="https://avatars.mds.yandex.net/i?id=200c11bec5129f0e8c17963efc2e128a_l-5130570-images-thumbs&n=13" alt="Модная городская съёмка">
       <div class="editorial-copy">
-        <div class="section-kicker">Философия бренда</div>
-        <h2 id="aboutTitle">Меньше,<br>но лучше.</h2>
+        <div class="section-kicker">Философия бренда</div><h2 id="aboutTitle">Меньше,<br>но лучше.</h2>
         <p id="aboutText">THOMAS — это современный взгляд на гардероб. Мы выбираем чистые линии, тактильные материалы и универсальные вещи, которые становятся частью вашей личной истории.</p>
-        <a class="text-link" href="#contacts">
-          Узнать больше 
-          <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-        </a>
+        <a class="text-link" href="#contacts">Узнать больше <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
       </div>
     </section>
 
@@ -254,16 +217,13 @@
       <div class="section-head"><div><div class="section-kicker">Найдите своё</div><h2>Категории</h2></div></div>
       <div class="category-grid">
         <a class="category-tile" href="outerwear.html">
-          <img src="https://i.pinimg.com/736x/6a/12/e2/6a12e2f2533c89fc1973886a6cd6bfcb.jpg" alt="Верхняя одежда">
-          <span>Верхняя одежда</span>
+          <img src="https://i.pinimg.com/736x/6a/12/e2/6a12e2f2533c89fc1973886a6cd6bfcb.jpg" alt="Верхняя одежда"><span>Верхняя одежда</span>
         </a>
         <a class="category-tile" href="women.html">
-          <img src="https://i.pinimg.com/originals/3b/e8/ef/3be8efb8b3b74c525cc7221c59a0e495.jpg" alt="Женская одежда">
-          <span>Женская одежда</span>
+          <img src="https://i.pinimg.com/originals/3b/e8/ef/3be8efb8b3b74c525cc7221c59a0e495.jpg" alt="Женская одежда"><span>Женская одежда</span>
         </a>
         <a class="category-tile" href="accessories.html">
-          <img src="https://i.pinimg.com/originals/4e/b9/7d/4eb97d3aa1cd59fe5655a0aceecf4a65.jpg" alt="Аксессуары">
-          <span>Аксессуары</span>
+          <img src="https://i.pinimg.com/originals/4e/b9/7d/4eb97d3aa1cd59fe5655a0aceecf4a65.jpg" alt="Аксессуары"><span>Аксессуары</span>
         </a>
       </div>
     </section>
@@ -273,41 +233,17 @@
     <section class="section" id="contacts">
       <div class="newsletter">
         <div><h3>Оставайтесь на связи</h3><p>Новости коллекций, вдохновение и специальные предложения.</p></div>
-        <form id="newsletterForm">
-          <input type="email" placeholder="Ваш e-mail" aria-label="Ваш e-mail" required>
-          <button type="submit">
-            Подписаться
-            <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg>
-          </button>
-        </form>
+        <form id="newsletterForm"><input type="email" placeholder="Ваш e-mail" aria-label="Ваш e-mail" required><button type="submit">Подписаться <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></button></form>
       </div>
     </section>
   </main>
 
   <footer>
     <div class="footer-top">
-      <div>
-        <div class="footer-brand">THOMAS</div>
-        <p style="font-size:9px;color:#777;letter-spacing:.15em;margin-top:12px">CONTEMPORARY WARDROBE</p>
-      </div>
-      <div class="footer-col">
-        <strong>Навигация</strong>
-        <a href="#bestsellers">Новинки</a>
-        <a href="#categories">Каталог</a>
-        <a href="#about">О бренде</a>
-      </div>
-      <div class="footer-col">
-        <strong>Помощь</strong>
-        <a href="#">Доставка и оплата</a>
-        <a href="#">Возврат и обмен</a>
-        <a href="#">Политика конфиденциальности</a>
-      </div>
-      <div class="footer-col">
-        <strong>Контакты</strong>
-        <a href="mailto:hello@thomas-store.example" id="contactEmail">hello@thomas-store.example</a>
-        <a href="tel:+79145380112" id="contactPhone">+7 (914) 538-01-12</a>
-        <p id="contactAddress">г. Благовещенск, 50 лет октября, 15</p>
-      </div>
+      <div><div class="footer-brand">THOMAS</div><p style="font-size:9px;color:#777;letter-spacing:.15em;margin-top:12px">CONTEMPORARY WARDROBE</p></div>
+      <div class="footer-col"><strong>Навигация</strong><a href="#bestsellers">Новинки</a><a href="#categories">Каталог</a><a href="#about">О бренде</a></div>
+      <div class="footer-col"><strong>Помощь</strong><a href="#">Доставка и оплата</a><a href="#">Возврат и обмен</a><a href="#">Политика конфиденциальности</a></div>
+      <div class="footer-col"><strong>Контакты</strong><a href="mailto:hello@thomas-store.example" id="contactEmail">hello@thomas-store.example</a><a href="tel:+79145380112" id="contactPhone">+7 (914) 538-01-12</a><p id="contactAddress">г. Благовещенск, 50 лет октября, 15</p></div>
     </div>
     <div class="copyright">© 2026 THOMAS. ALL RIGHTS RESERVED.</div>
   </footer>
@@ -338,6 +274,10 @@ function productCard(p){
   return `<article class="product-card">
     <div class="product-photo">
       <img loading="lazy" src="${p.image}" alt="${p.title}">
+      <!-- Вот наш слой с описанием -->
+      <div class="product-desc-overlay">
+        <p>${p.description || 'Изысканный дизайн и премиальные материалы.'}</p>
+      </div>
       <button class="heart ${liked?"active":""}" data-fav="${p.id}" aria-label="В избранное">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
       </button>
@@ -364,9 +304,28 @@ function showDrawer(type){
   $("#backdrop").classList.add("show");
 }
 function closeDrawer(){$("#drawer").classList.remove("open");$("#backdrop").classList.remove("show")}
-document.addEventListener("click",e=>{const fav=e.target.closest("[data-fav]"),add=e.target.closest("[data-add]"),remove=e.target.closest("[data-remove]");if(fav)toggleFavorite(fav.dataset.fav);if(add)addToCart(add.dataset.add);if(remove){const id=remove.dataset.remove;if(remove.dataset.type==="cart")cart=cart.filter(x=>x.id!==id);else favorites=favorites.filter(x=>x!==id);save();showDrawer(remove.dataset.type)}});
 
-// РАБОТА МОБИЛЬНОГО МЕНЮ И ДЕСКТОПНОГО ДРОПДАУНА
+// Обработка кликов
+document.addEventListener("click",e=>{
+  const fav=e.target.closest("[data-fav]"),add=e.target.closest("[data-add]"),remove=e.target.closest("[data-remove]");
+  
+  // ЛОГИКА ПЕРЕВОРОТА КАРТОЧКИ
+  const photo = e.target.closest('.product-photo');
+  if (photo && !fav && !add) { // Если кликнули по фото, но не по сердечку/кнопке
+    document.querySelectorAll('.product-photo').forEach(el => {
+      if (el !== photo) el.classList.remove('revealed'); // Закрываем другие
+    });
+    photo.classList.toggle('revealed');
+  } else if (!photo) {
+    // Если кликнули вне карточек, закрываем все
+    document.querySelectorAll('.product-photo').forEach(el => el.classList.remove('revealed'));
+  }
+  
+  if(fav)toggleFavorite(fav.dataset.fav);
+  if(add)addToCart(add.dataset.add);
+  if(remove){const id=remove.dataset.remove;if(remove.dataset.type==="cart")cart=cart.filter(x=>x.id!==id);else favorites=favorites.filter(x=>x!==id);save();showDrawer(remove.dataset.type)}
+});
+
 $("#catalogToggle").addEventListener("click", function(e) {
   e.preventDefault();
   const isOpen = $("#catalogDropdown").classList.toggle("open");
