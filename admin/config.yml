@@ -16,6 +16,7 @@ collections:
       - { label: "Цена", name: "price", widget: "number" }
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Изображение", name: "image", widget: "image" }
+      - { label: "Добавить в Новинки", name: "is_new", widget: "boolean", default: false }
 
   - name: "women"
     label: "Женская одежда"
@@ -26,6 +27,7 @@ collections:
       - { label: "Цена", name: "price", widget: "number" }
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Изображение", name: "image", widget: "image" }
+      - { label: "Добавить в Новинки", name: "is_new", widget: "boolean", default: false }
 
   - name: "accessories"
     label: "Аксессуары"
@@ -36,3 +38,4 @@ collections:
       - { label: "Цена", name: "price", widget: "number" }
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Изображение", name: "image", widget: "image" }
+      - { label: "Добавить в Новинки", name: "is_new", widget: "boolean", default: false }
