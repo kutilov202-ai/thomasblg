@@ -75,11 +75,13 @@
       <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">☰</button>
       <nav class="nav" aria-label="Главное меню">
         <div class="menu-wrap"><button id="catalogToggle">Каталог&nbsp;⌄</button><div class="dropdown" id="catalogDropdown">
-          <a href="#outerwear">Верхняя одежда</a><a href="#sweaters">Свитеры</a><a href="#jeans">Джинсы</a><a href="#bestsellers">Все товары</a>
+          <a href="outerwear.html">Верхняя одежда</a>
+          <a href="women.html">Женская одежда</a>
+          <a href="accessories.html">Аксессуары</a>
         </div></div>
         <a href="#about">О бренде</a><a href="#contacts">Контакты</a>
       </nav>
-      <a class="brand" href="#" aria-label="THOMAS — главная">THOMAS<small>CONTEMPORARY WARDROBE</small></a>
+      <a class="brand" href="index.html" aria-label="THOMAS — главная">THOMAS<small>CONTEMPORARY WARDROBE</small></a>
       <div class="header-actions">
         <button class="icon-btn" id="favoritesButton" aria-label="Избранное">♡ <span class="count" id="favCount">0</span></button>
         <button class="icon-btn" id="cartButton" aria-label="Корзина">Сумка <span class="count" id="cartCount">0</span></button>
@@ -110,15 +112,20 @@
     <section class="section" id="categories">
       <div class="section-head"><div><div class="section-kicker">Найдите своё</div><h2>Категории</h2></div></div>
       <div class="category-grid">
-        <a class="category-tile" href="#outerwear"><img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&q=85" alt="Верхняя одежда"><span>Верхняя одежда</span></a>
-        <a class="category-tile" href="#sweaters"><img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85" alt="Свитеры"><span>Свитеры</span></a>
-        <a class="category-tile" href="#jeans"><img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85" alt="Джинсы"><span>Джинсы</span></a>
+        <a class="category-tile" href="outerwear.html">
+          <img src="https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=900&q=85" alt="Верхняя одежда">
+          <span>Верхняя одежда</span>
+        </a>
+        <a class="category-tile" href="women.html">
+          <img src="https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85" alt="Женская одежда">
+          <span>Женская одежда</span>
+        </a>
+        <a class="category-tile" href="accessories.html">
+          <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85" alt="Аксессуары">
+          <span>Аксессуары</span>
+        </a>
       </div>
     </section>
-
-    <section class="section" id="outerwear"><div class="section-head"><div><div class="section-kicker">Силуэт и характер</div><h2>Верхняя одежда</h2></div></div><div class="product-grid" data-category="outerwear"></div></section>
-    <section class="section" id="sweaters"><div class="section-head"><div><div class="section-kicker">Мягкость каждый день</div><h2>Свитеры</h2></div></div><div class="product-grid" data-category="sweaters"></div></section>
-    <section class="section" id="jeans"><div class="section-head"><div><div class="section-kicker">Основа гардероба</div><h2>Джинсы</h2></div></div><div class="product-grid" data-category="jeans"></div></section>
 
     <section class="manifesto"><div class="section-kicker">THOMAS · EST. 2026</div><h2>Одежда — это способ говорить, не произнося ни слова.</h2><p>СОВРЕМЕННАЯ ЭСТЕТИКА · ВНЕ ВРЕМЕНИ · В ВАШЕМ РИТМЕ</p></section>
 
@@ -146,13 +153,13 @@ const demoProducts = [
  {id:"jacket-02",title:"Жакет свободного кроя",price:21900,category:"outerwear",image:"https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=900&q=85",description:"Современная классика на каждый день."},
  {id:"coat-03",title:"Тренч в оттенке stone",price:24900,category:"outerwear",image:"https://images.unsplash.com/photo-1548624149-f5b3e4b5c1e8?auto=format&fit=crop&w=900&q=85",description:"Чистый силуэт и универсальный оттенок."},
  {id:"jacket-04",title:"Куртка минималистичного кроя",price:19900,category:"outerwear",image:"https://images.unsplash.com/photo-1551028719-00167b16eac5?auto=format&fit=crop&w=900&q=85",description:"Акцентная вещь для городского гардероба."},
- {id:"knit-01",title:"Свитер из мягкого трикотажа",price:12900,category:"sweaters",image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85",description:"Мягкая фактура и комфортная посадка."},
- {id:"knit-02",title:"Джемпер с высоким воротом",price:14900,category:"sweaters",image:"https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=900&q=85",description:"Тёплая база для прохладного сезона."},
- {id:"knit-03",title:"Кардиган soft touch",price:15900,category:"sweaters",image:"https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&q=85",description:"Объёмная фактура в спокойной палитре."},
- {id:"knit-04",title:"Тонкий кашемировый джемпер",price:18900,category:"sweaters",image:"https://images.unsplash.com/photo-1618354691229-88d47f285158?auto=format&fit=crop&w=900&q=85",description:"Невесомый слой для капсульного гардероба."},
- {id:"denim-01",title:"Прямые джинсы classic",price:11900,category:"jeans",image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85",description:"Прямая посадка и чистая линия."},
- {id:"denim-02",title:"Джинсы relaxed fit",price:12900,category:"jeans",image:"https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85",description:"Свободный силуэт для повседневных образов."},
- {id:"denim-03",title:"Джинсы wide leg",price:13900,category:"jeans",image:"https://images.unsplash.com/photo-1582418702059-97eb?auto=format&fit=crop&w=900&q=85",description:"Выразительный силуэт и комфорт."}
+ {id:"knit-01",title:"Свитер из мягкого трикотажа",price:12900,category:"women",image:"https://images.unsplash.com/photo-1576566588028-4147f3842f27?auto=format&fit=crop&w=900&q=85",description:"Мягкая фактура и комфортная посадка."},
+ {id:"knit-02",title:"Джемпер с высоким воротом",price:14900,category:"women",image:"https://images.unsplash.com/photo-1618354691373-d851c5c3a990?auto=format&fit=crop&w=900&q=85",description:"Тёплая база для прохладного сезона."},
+ {id:"knit-03",title:"Кардиган soft touch",price:15900,category:"women",image:"https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?auto=format&fit=crop&w=900&q=85",description:"Объёмная фактура в спокойной палитре."},
+ {id:"knit-04",title:"Тонкий кашемировый джемпер",price:18900,category:"women",image:"https://images.unsplash.com/photo-1618354691229-88d47f285158?auto=format&fit=crop&w=900&q=85",description:"Невесомый слой для капсульного гардероба."},
+ {id:"denim-01",title:"Прямые джинсы classic",price:11900,category:"accessories",image:"https://images.unsplash.com/photo-1541099649105-f69ad21f3246?auto=format&fit=crop&w=900&q=85",description:"Прямая посадка и чистая линия."},
+ {id:"denim-02",title:"Джинсы relaxed fit",price:12900,category:"accessories",image:"https://images.unsplash.com/photo-1542272604-787c3835535d?auto=format&fit=crop&w=900&q=85",description:"Свободный силуэт для повседневных образов."},
+ {id:"denim-03",title:"Джинсы wide leg",price:13900,category:"accessories",image:"https://images.unsplash.com/photo-1582418702059-97eb?auto=format&fit=crop&w=900&q=85",description:"Выразительный силуэт и комфорт."}
 ];
 const money = n => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
 let products = [...demoProducts];
@@ -162,8 +169,8 @@ const $ = s => document.querySelector(s);
 const save = () => {localStorage.setItem("thomas-cart",JSON.stringify(cart));localStorage.setItem("thomas-favorites",JSON.stringify(favorites));updateCounts()};
 function toast(message){const t=$("#toast");t.textContent=message;t.classList.add("show");setTimeout(()=>t.classList.remove("show"),2100)}
 function updateCounts(){$("#cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0);$("#favCount").textContent=favorites.length}
-function productCard(p){const liked=favorites.includes(p.id);return `<article class="product-card"><div class="product-photo"><img loading="lazy" src="${p.image}" alt="${p.title}"><button class="heart ${liked?"active":""}" data-fav="${p.id}" aria-label="В избранное">${liked?"♥":"♡"}</button></div><div class="product-info"><div><div class="product-name">${p.title}</div><div class="product-category">${({outerwear:"Верхняя одежда",sweaters:"Свитеры",jeans:"Джинсы"})[p.category]||"THOMAS"}</div></div><div class="price">${money(Number(p.price)||0)}</div></div><button class="add-cart" data-add="${p.id}">Добавить в корзину&nbsp; +</button></article>`}
-function render(){const featured=$("#featuredProducts");featured.innerHTML=products.slice(0,4).map(productCard).join("");document.querySelectorAll("[data-category]").forEach(el=>{el.innerHTML=products.filter(p=>p.category===el.dataset.category).map(productCard).join("")||'<p class="empty">Скоро здесь появятся товары.</p>'});updateCounts()}
+function productCard(p){const liked=favorites.includes(p.id);return `<article class="product-card"><div class="product-photo"><img loading="lazy" src="${p.image}" alt="${p.title}"><button class="heart ${liked?"active":""}" data-fav="${p.id}" aria-label="В избранное">${liked?"♥":"♡"}</button></div><div class="product-info"><div><div class="product-name">${p.title}</div><div class="product-category">${({outerwear:"Верхняя одежда",women:"Женская одежда",accessories:"Аксессуары"})[p.category]||"THOMAS"}</div></div><div class="price">${money(Number(p.price)||0)}</div></div><button class="add-cart" data-add="${p.id}">Добавить в корзину&nbsp; +</button></article>`}
+function render(){const featured=$("#featuredProducts");featured.innerHTML=products.slice(0,4).map(productCard).join("");updateCounts()}
 function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});save();toast("Добавлено в корзину")}
 function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();render();if($("#drawer").classList.contains("open")&&$("#drawerTitle").textContent==="Избранное")showDrawer("favorites")}
 function showDrawer(type){$("#drawerTitle").textContent=type==="cart"?"Корзина":"Избранное";const items=type==="cart"?cart.map(x=>({...products.find(p=>p.id===x.id),qty:x.qty})).filter(x=>x.id):favorites.map(id=>products.find(p=>p.id===id)).filter(Boolean);let content="";
@@ -179,8 +186,24 @@ $("#cartButton").onclick=()=>showDrawer("cart");$("#favoritesButton").onclick=()
 $("#mobileMenu").onclick=()=>{$("#catalogDropdown").classList.toggle("open");$("#catalogDropdown").style.position="fixed";$("#catalogDropdown").style.top="94px";$("#catalogDropdown").style.left="12px"};
 $("#newsletterForm").onsubmit=e=>{e.preventDefault();toast("Спасибо! Форма подписки готова к подключению.");e.target.reset()};
 
-// Decap CMS stores products as Markdown files in the GitHub repository.
-// On a public GitHub Pages site, fetch those files; demo products remain as fallback.
+// Загрузка товаров из админки для главной страницы (блок "Избранное")
 async function loadCmsProducts(){
  const repo="kutilov202-ai/tomas", branch="main";
- const categories=["outerwear","
+ const categories=["outerwear","women","accessories"];
+ const loaded=[];
+ 
+ for(const category of categories){
+   try{
+     const r=await fetch(`https://api.github.com/repos/${repo}/contents/content/${category}?ref=${branch}`);
+     if(!r.ok) continue;
+     const files=await r.json();
+     
+     for(const f of files){
+       if(!f.name.endsWith(".md")) continue;
+       const raw=await fetch(f.download_url);
+       if(!raw.ok) continue;
+       const md=await raw.text();
+       const match=md.match(/^---\s*\n([\s\S]*?)\n---/);
+       if(!match) continue;
+       const fm=match[1];
+       const get=k=>{const m=fm.match(new RegExp("^"+k+":\\s*(.*)$","m"));return m?m[1].replace(/^['"]|['"]$/g,""
