@@ -8,10 +8,10 @@ backend:
 media_folder: "images"
 public_folder: "/images"
 
-sveltia: true # Включаем современный интерфейс Sveltia
+sveltia: true # Включает современный, быстрый интерфейс Sveltia CMS
 
 collections:
-  # --- ТОВАРЫ ---
+  # --- ТОВАРЫ: ВЕРХНЯЯ ОДЕЖДА ---
   - name: "outerwear"
     label: "Верхняя одежда"
     label_singular: "Товар"
@@ -23,10 +23,11 @@ collections:
     summary: "{{title}} — {{price}} ₽"
     fields:
       - { label: "Название", name: "title", widget: "string" }
-      - { label: "Цена", name: "price", widget: "number", value_type: "int", min: 0 }
+      - { label: "Цена (в рублях)", name: "price", widget: "number", value_type: "int", min: 0 }
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Изображение", name: "image", widget: "image" }
 
+  # --- ТОВАРЫ: СВИТЕРЫ ---
   - name: "sweaters"
     label: "Свитеры"
     label_singular: "Товар"
@@ -38,10 +39,11 @@ collections:
     summary: "{{title}} — {{price}} ₽"
     fields:
       - { label: "Название", name: "title", widget: "string" }
-      - { label: "Цена", name: "price", widget: "number", value_type: "int", min: 0 }
+      - { label: "Цена (в рублях)", name: "price", widget: "number", value_type: "int", min: 0 }
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Изображение", name: "image", widget: "image" }
 
+  # --- ТОВАРЫ: ДЖИНСЫ ---
   - name: "jeans"
     label: "Джинсы"
     label_singular: "Товар"
@@ -53,15 +55,15 @@ collections:
     summary: "{{title}} — {{price}} ₽"
     fields:
       - { label: "Название", name: "title", widget: "string" }
-      - { label: "Цена", name: "price", widget: "number", value_type: "int", min: 0 }
+      - { label: "Цена (в рублях)", name: "price", widget: "number", value_type: "int", min: 0 }
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Изображение", name: "image", widget: "image" }
 
-  # --- ГЛАВНАЯ СТРАНИЦА ---
+  # --- ГЛАВНАЯ СТРАНИЦА (ТЕКСТЫ И КАРТИНКИ) ---
   - name: "homepage"
     label: "Настройки главной"
     files:
-      - label: "Тексты и баннеры"
+      - label: "Тексты, баннеры и контакты"
         name: "homepage"
         file: "content/settings/homepage.yml"
         format: "yaml"
