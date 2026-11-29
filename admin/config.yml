@@ -3,9 +3,7 @@ backend:
   repo: kutilov202-ai/tomas
   branch: main
 
-# Указываем папку, куда сохранять
 media_folder: "images"
-# Указываем путь, откуда брать картинки на сайте (со слешем)
 public_folder: "/images"
 
 collections:
