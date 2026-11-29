@@ -2,70 +2,37 @@ backend:
   name: github
   repo: kutilov202-ai/tomas
   branch: main
-  # Здесь больше нет base_url и auth_endpoint
 
 media_folder: "images"
 public_folder: "images"
 
-sveltia: true
-
 collections:
-  # ... остальные коллекции (outerwear, women и т.д.) оставьте как были
   - name: "outerwear"
     label: "Верхняя одежда"
-    label_singular: "Товар"
     folder: "content/outerwear"
     create: true
-    slug: "{{slug}}"
-    extension: "md"
-    format: "frontmatter"
-    summary: "{{title}} — {{price}} ₽"
     fields:
       - { label: "Название", name: "title", widget: "string" }
-      - { label: "Цена", name: "price", widget: "number", value_type: "int", min: 0 }
+      - { label: "Цена", name: "price", widget: "number" }
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Изображение", name: "image", widget: "image" }
 
   - name: "women"
     label: "Женская одежда"
-    label_singular: "Товар"
     folder: "content/women"
     create: true
-    slug: "{{slug}}"
-    extension: "md"
-    format: "frontmatter"
-    summary: "{{title}} — {{price}} ₽"
     fields:
       - { label: "Название", name: "title", widget: "string" }
-      - { label: "Цена", name: "price", widget: "number", value_type: "int", min: 0 }
+      - { label: "Цена", name: "price", widget: "number" }
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Изображение", name: "image", widget: "image" }
 
   - name: "accessories"
     label: "Аксессуары"
-    label_singular: "Товар"
     folder: "content/accessories"
     create: true
-    slug: "{{slug}}"
-    extension: "md"
-    format: "frontmatter"
-    summary: "{{title}} — {{price}} ₽"
     fields:
       - { label: "Название", name: "title", widget: "string" }
-      - { label: "Цена", name: "price", widget: "number", value_type: "int", min: 0 }
+      - { label: "Цена", name: "price", widget: "number" }
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Изображение", name: "image", widget: "image" }
-
-  - name: "homepage"
-    label: "Настройки главной"
-    files:
-      - label: "Тексты и баннеры"
-        name: "homepage"
-        file: "content/settings/homepage.yml"
-        format: "yaml"
-        fields:
-          - { label: "Верхняя строка (бегущая)", name: "announcement", widget: "string" }
-          - { label: "Заголовок баннера", name: "hero_title", widget: "text" }
-          - { label: "Текст баннера", name: "hero_text", widget: "text" }
-          - { label: "E-mail", name: "contact_email", widget: "string" }
-          - { label: "Телефон", name: "contact_phone", widget: "string" }
