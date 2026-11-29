@@ -2,16 +2,16 @@ backend:
   name: github
   repo: kutilov202-ai/tomas
   branch: main
-  client_id: ВСТАВЬТЕ_СЮДА_ВАШ_CLIENT_ID
-  base_url: https://api.sveltia.com  # <--- Важно! Sveltia использует свой бесплатный прокси
+  base_url: https://api.sveltia.com
   auth_endpoint: /auth
 
 media_folder: "images"
 public_folder: "/images"
 
-publish_mode: editorial_workflow
+sveltia: true # Включаем современный интерфейс Sveltia
 
 collections:
+  # --- ТОВАРЫ ---
   - name: "outerwear"
     label: "Верхняя одежда"
     label_singular: "Товар"
@@ -57,22 +57,28 @@ collections:
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Изображение", name: "image", widget: "image" }
 
+  # --- ГЛАВНАЯ СТРАНИЦА ---
   - name: "homepage"
-    label: "Главная страница"
+    label: "Настройки главной"
     files:
-      - label: "Тексты и контакты"
+      - label: "Тексты и баннеры"
         name: "homepage"
         file: "content/settings/homepage.yml"
         format: "yaml"
         fields:
-          - { label: "Верхняя строка сайта", name: "announcement", widget: "string", required: false }
-          - { label: "Подпись над заголовком", name: "hero_eyebrow", widget: "string", required: false }
-          - { label: "Заголовок главного экрана", name: "hero_title", widget: "string", required: false }
-          - { label: "Текст главного экрана", name: "hero_text", widget: "text", required: false }
-          - { label: "Текст о бренде", name: "about_text", widget: "text", required: false }
-          - { label: "E-mail", name: "contact_email", widget: "string", required: false }
-          - { label: "Телефон", name: "contact_phone", widget: "string", required: false }
-          - { label: "Адрес", name: "contact_address", widget: "string", required: false }
-          # ... весь ваш код из backend.txt ...
-
-sveltia: true
+          - { label: "Верхняя строка (бегущая)", name: "announcement", widget: "string" }
+          - { label: "Заголовок баннера", name: "hero_title", widget: "text" }
+          - { label: "Текст баннера", name: "hero_text", widget: "text" }
+          - { label: "Картинка баннера", name: "hero_image", widget: "image", required: false }
+          
+          - { label: "Заголовок 'О бренде'", name: "about_title", widget: "string", required: false }
+          - { label: "Текст 'О бренде'", name: "about_text", widget: "text" }
+          - { label: "Картинка 'О бренде'", name: "about_image", widget: "image", required: false }
+          
+          - { label: "Картинка категории (Одежда)", name: "cat_outerwear_img", widget: "image", required: false }
+          - { label: "Картинка категории (Свитеры)", name: "cat_sweaters_img", widget: "image", required: false }
+          - { label: "Картинка категории (Джинсы)", name: "cat_jeans_img", widget: "image", required: false }
+          
+          - { label: "E-mail", name: "contact_email", widget: "string" }
+          - { label: "Телефон", name: "contact_phone", widget: "string" }
+          - { label: "Адрес", name: "contact_address", widget: "string" }
