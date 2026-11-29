@@ -2,9 +2,7 @@ backend:
   name: github
   repo: kutilov202-ai/tomas
   branch: main
-  base_url: https://api.sveltia.com
-  auth_endpoint: /auth
-  client_id: ВOv23lixemJx9Zfv8fRVS
+  # Здесь больше нет base_url и auth_endpoint
 
 media_folder: "images"
 public_folder: "images"
@@ -12,6 +10,7 @@ public_folder: "images"
 sveltia: true
 
 collections:
+  # ... остальные коллекции (outerwear, women и т.д.) оставьте как были
   - name: "outerwear"
     label: "Верхняя одежда"
     label_singular: "Товар"
