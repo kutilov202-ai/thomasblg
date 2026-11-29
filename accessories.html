@@ -26,7 +26,7 @@ async function load() {
         const match=md.match(/^---\s*\n([\s\S]*?)\n---/);if(!match)continue;
         const fm=match[1];const get=k=>{const m=fm.match(new RegExp("^"+k+":\\s*(.*)$","m"));return m?m[1].replace(/^['"]|['"]$/g,""):""};
         const title=get("title"),price=Number(get("price")),image=get("image");
-        if(title&&price)loaded.push({title,price,image:image.startsWith("http")?image:"/"+image.replace(/^\//,"")});
+        if(title&&price)loaded.push({title,price,image:image.startsWith("http")?image:image.replace(/^\//,"")});
       }
     }
   } catch(e){console.warn(e)}
