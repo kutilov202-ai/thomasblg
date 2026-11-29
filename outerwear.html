@@ -15,7 +15,7 @@
 const money = n => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
 const category = "outerwear";
 async function load() {
-  const repo="kutilov202-ai/tomasblg", branch="main"; const loaded=[];
+  const repo="kutilov202-ai/thomasblg", branch="main"; const loaded=[];
   try {
     const r=await fetch(`https://api.github.com/repos/${repo}/contents/content/${category}?ref=${branch}`);
     if(r.ok){
@@ -27,18 +27,21 @@ async function load() {
         const fm=match[1];const get=k=>{const m=fm.match(new RegExp("^"+k+":\\s*(.*)$","m"));return m?m[1].replace(/^['"]|['"]$/g,""):""};
         const title=get("title"),price=Number(get("price")),image=get("image");
         
-        // БЕРЕМ ТОЛЬКО ИМЯ ФАЙЛА. Нам плевать, что там написала Sveltia.
-        const imageName = image ? image.split('/').pop() : "";
+        // Берем только имя файла и принудительно ставим правильный путь
+        let finalImg = "";
+        if (image) {
+            const fileName = image.split('/').pop();
+            finalImg = `/thomasblg/images/${fileName}`;
+        }
 
-        if(title&&price)loaded.push({title,price,image:imageName});
+        if(title&&price)loaded.push({title,price,image:finalImg});
       }
     }
   } catch(e){console.warn(e)}
   
-  // ЖЕСТКО УКАЗЫВАЕМ ПАПКУ images/ ПЕРЕД ИМЕНЕМ
   document.getElementById("products").innerHTML = loaded.map(p=>`
     <article class="product-card">
-      <div class="product-photo"><img src="images/${p.image}" alt="${p.title}"></div>
+      <div class="product-photo"><img src="${p.image}" alt="${p.title}"></div>
       <div class="product-info"><div class="product-name">${p.title}</div><div class="price">${money(p.price)}</div></div>
     </article>
   `).join("") || "<p>Товаров пока нет.</p>";
