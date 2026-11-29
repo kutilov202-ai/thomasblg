@@ -3,15 +3,9 @@ backend:
   repo: kutilov202-ai/tomas
   branch: main
 
-# Принудительно задаем сообщение для коммита (лечит баг с загрузкой файлов)
-commit_messages:
-  create: "Create {{collection}} “{{slug}}”"
-  update: "Update {{collection}} “{{slug}}”"
-  delete: "Delete {{collection}} “{{slug}}”"
-  uploadMedia: "Upload “{{path}}”"
-  deleteMedia: "Delete “{{path}}”"
-
+# Указываем папку, куда сохранять
 media_folder: "images"
+# Указываем путь, откуда брать картинки на сайте (со слешем)
 public_folder: "/images"
 
 collections:
