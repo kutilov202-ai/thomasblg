@@ -31,7 +31,7 @@ async function load() {
     }
   } catch(e){console.warn(e)}
   document.getElementById("products").innerHTML = loaded.map(p=>`
-    <article class="product-card"><div class="product-photo"><img src="${p.image}" alt="${p.title}"></div>
+    <article class="product-card"><div class="product-photo"><img src=".${p.image}" alt="${p.title}"></div>
     <div class="product-info"><div class="product-name">${p.title}</div><div class="price">${money(p.price)}</div></div></article>
   `).join("") || "<p>Товаров пока нет.</p>";
 }
