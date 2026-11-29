@@ -40,7 +40,10 @@
     .hero{position:relative;min-height:min(690px,76vw);height:calc(100vh - 112px);max-height:790px;background:#dedbd4;overflow:hidden}
     .hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:brightness(.83)}
     .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0005,transparent 70%)}
+    
+    /* Текст на баннере (Десктоп) */
     .hero-copy{position:absolute;z-index:1;left:9%;top:50%;transform:translateY(-42%);color:white;max-width:490px}
+    
     .eyebrow{font-size:9px;letter-spacing:.25em;text-transform:uppercase}.hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(42px,6.2vw,86px);line-height:1.04;margin:22px 0}
     .hero p{font-size:12px;line-height:1.9;max-width:330px;margin:0 0 30px}
     .button-light,.button-dark{display:inline-flex;align-items:center;justify-content:center;padding:15px 26px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;border:1px solid white;transition:.25s;text-align:center}
@@ -99,11 +102,10 @@
     /* АДАПТИВ ДЛЯ ПЛАНШЕТОВ И ТЕЛЕФОНОВ */
     @media(max-width: 850px){
       .header-inner{height:70px;padding:0 4%;grid-template-columns:auto 1fr auto}
-      .nav{display:none} /* Прячем десктопное меню */
-      .mobile-menu{display:block} /* Показываем бургер */
+      .nav{display:none}
+      .mobile-menu{display:block}
       .brand{font-size:26px}
       
-      /* Уменьшаем иконки для мобильных */
       .header-actions .icon-btn svg { width: 22px; height: 22px; }
       
       .product-grid{grid-template-columns:repeat(2,1fr);row-gap:30px}
@@ -111,26 +113,25 @@
       .editorial{grid-template-columns:1fr}.editorial img{min-height:430px;max-height:560px}.editorial-copy{padding:55px 8%}
       .hero{height:70vh;min-height:540px}
       
+      /* СДВИГАЕМ ТЕКСТ ВВЕРХ НА ПЛАНШЕТАХ */
+      .hero-copy { top: 15%; transform: none; } 
+
       /* Мобильное меню (Аккордеон) */
       .nav.mobile-open {
         display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: white; padding: 20px 25px; border-bottom: 1px solid var(--line); box-shadow: 0 10px 20px rgba(0,0,0,0.05); z-index: 100; align-items: flex-start;
       }
       .nav.mobile-open .menu-wrap { width: 100%; display: flex; flex-direction: column; align-items: flex-start; }
       
-      /* Кнопки в мобильном меню */
       .nav.mobile-open .nav a, .nav.mobile-open .nav button { 
         padding: 15px 0; font-size: 14px; width: 100%; display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); 
       }
       
-      /* Выпадающий каталог на мобильном - по умолчанию скрыт */
       .nav.mobile-open .dropdown { 
         position: static; display: none; box-shadow: none; border: none; padding: 10px 0 10px 15px; width: 100%; 
       }
-      /* Если нажали на каталог - открывается */
       .nav.mobile-open .dropdown.open { display: flex; flex-direction: column; gap: 12px; }
       .nav.mobile-open .dropdown a { font-size: 12px; color: var(--muted); border-bottom: none; padding: 5px 0; }
       
-      /* Анимация стрелочки при открытии */
       .nav.mobile-open #catalogToggle[aria-expanded="true"] .icon-chevron { transform: rotate(180deg); }
     }
 
@@ -140,8 +141,12 @@
       .brand{font-size:22px}
       .brand small{font-size:6px}
       .header-actions{gap:15px}
+      
       .hero{height:80vh; min-height: 600px}
-      .hero-copy{left:6%;right:6%;top:50%}
+      
+      /* СДВИГАЕМ ТЕКСТ ВВЕРХ НА ТЕЛЕФОНАХ */
+      .hero-copy{left:6%; right:6%; top: 12%; transform: none;}
+      
       .hero h1{font-size:42px; margin: 15px 0;}
       .hero p{font-size:11px; margin-bottom: 20px;}
       .section{padding:65px 5%}
