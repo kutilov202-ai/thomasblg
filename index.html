@@ -208,7 +208,8 @@ async function loadCmsProducts(){
        const fm=match[1];
        const get=k=>{const m=fm.match(new RegExp("^"+k+":\\s*(.*)$","m"));return m?m[1].replace(/^['"]|['"]$/g,""):""};
        const title=get("title"),price=Number(get("price")),description=get("description"),imagePath=get("image");
-       if(title&&price)loaded.push({id:`${category}-${f.name}`,title,price,category,description,image:imagePath.startsWith("http")?imagePath:"/"+imagePath.replace(/^\//, "")});
+       // ИСПРАВЛЕНО: убрали слеш в начале
+       if(title&&price)loaded.push({id:`${category}-${f.name}`,title,price,category,description,image:imagePath.startsWith("http")?imagePath:imagePath.replace(/^\//, "")});
      }
    }catch(err){console.warn("CMS unavailable",err)}
  }
