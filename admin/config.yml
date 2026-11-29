@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: kutilov202-ai/tomas
+  repo: kutilov202-ai/thomasblg
   branch: main
 
 media_folder: "images"
