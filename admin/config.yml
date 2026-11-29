@@ -15,7 +15,8 @@ collections:
       - { label: "Название", name: "title", widget: "string" }
       - { label: "Цена", name: "price", widget: "number" }
       - { label: "Описание", name: "description", widget: "text", required: false }
-      - { label: "Изображение", name: "image", widget: "image" }
+      # ИСПОЛЬЗУЕМ WIDGET: FILE ДЛЯ ЗАГРУЗКИ КАРТИНОК
+      - { label: "Изображение", name: "image", widget: "file", media_library: { config: { images_only: true } } }
 
   - name: "women"
     label: "Женская одежда"
@@ -25,7 +26,7 @@ collections:
       - { label: "Название", name: "title", widget: "string" }
       - { label: "Цена", name: "price", widget: "number" }
       - { label: "Описание", name: "description", widget: "text", required: false }
-      - { label: "Изображение", name: "image", widget: "image" }
+      - { label: "Изображение", name: "image", widget: "file", media_library: { config: { images_only: true } } }
 
   - name: "accessories"
     label: "Аксессуары"
@@ -35,4 +36,18 @@ collections:
       - { label: "Название", name: "title", widget: "string" }
       - { label: "Цена", name: "price", widget: "number" }
       - { label: "Описание", name: "description", widget: "text", required: false }
-      - { label: "Изображение", name: "image", widget: "image" }
+      - { label: "Изображение", name: "image", widget: "file", media_library: { config: { images_only: true } } }
+
+  - name: "homepage"
+    label: "Настройки главной"
+    files:
+      - label: "Тексты"
+        name: "homepage"
+        file: "content/settings/homepage.yml"
+        fields:
+          - { label: "Верхняя строка", name: "announcement", widget: "string" }
+          - { label: "Заголовок", name: "hero_title", widget: "text" }
+          - { label: "Текст", name: "hero_text", widget: "text" }
+          - { label: "О бренде", name: "about_text", widget: "text" }
+          - { label: "E-mail", name: "contact_email", widget: "string" }
+          - { label: "Телефон", name: "contact_phone", widget: "string" }
