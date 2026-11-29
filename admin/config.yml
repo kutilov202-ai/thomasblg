@@ -8,10 +8,9 @@ backend:
 media_folder: "images"
 public_folder: "/images"
 
-sveltia: true # Включает современный, быстрый интерфейс Sveltia CMS
+sveltia: true
 
 collections:
-  # --- ТОВАРЫ: ВЕРХНЯЯ ОДЕЖДА ---
   - name: "outerwear"
     label: "Верхняя одежда"
     label_singular: "Товар"
@@ -23,11 +22,10 @@ collections:
     summary: "{{title}} — {{price}} ₽"
     fields:
       - { label: "Название", name: "title", widget: "string" }
-      - { label: "Цена (в рублях)", name: "price", widget: "number", value_type: "int", min: 0 }
+      - { label: "Цена", name: "price", widget: "number", value_type: "int", min: 0 }
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Изображение", name: "image", widget: "image" }
 
-  # --- ТОВАРЫ: СВИТЕРЫ ---
   - name: "sweaters"
     label: "Свитеры"
     label_singular: "Товар"
@@ -39,11 +37,10 @@ collections:
     summary: "{{title}} — {{price}} ₽"
     fields:
       - { label: "Название", name: "title", widget: "string" }
-      - { label: "Цена (в рублях)", name: "price", widget: "number", value_type: "int", min: 0 }
+      - { label: "Цена", name: "price", widget: "number", value_type: "int", min: 0 }
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Изображение", name: "image", widget: "image" }
 
-  # --- ТОВАРЫ: ДЖИНСЫ ---
   - name: "jeans"
     label: "Джинсы"
     label_singular: "Товар"
@@ -55,15 +52,14 @@ collections:
     summary: "{{title}} — {{price}} ₽"
     fields:
       - { label: "Название", name: "title", widget: "string" }
-      - { label: "Цена (в рублях)", name: "price", widget: "number", value_type: "int", min: 0 }
+      - { label: "Цена", name: "price", widget: "number", value_type: "int", min: 0 }
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Изображение", name: "image", widget: "image" }
 
-  # --- ГЛАВНАЯ СТРАНИЦА (ТЕКСТЫ И КАРТИНКИ) ---
   - name: "homepage"
     label: "Настройки главной"
     files:
-      - label: "Тексты, баннеры и контакты"
+      - label: "Тексты и баннеры"
         name: "homepage"
         file: "content/settings/homepage.yml"
         format: "yaml"
@@ -72,15 +68,12 @@ collections:
           - { label: "Заголовок баннера", name: "hero_title", widget: "text" }
           - { label: "Текст баннера", name: "hero_text", widget: "text" }
           - { label: "Картинка баннера", name: "hero_image", widget: "image", required: false }
-          
           - { label: "Заголовок 'О бренде'", name: "about_title", widget: "string", required: false }
           - { label: "Текст 'О бренде'", name: "about_text", widget: "text" }
           - { label: "Картинка 'О бренде'", name: "about_image", widget: "image", required: false }
-          
           - { label: "Картинка категории (Одежда)", name: "cat_outerwear_img", widget: "image", required: false }
           - { label: "Картинка категории (Свитеры)", name: "cat_sweaters_img", widget: "image", required: false }
           - { label: "Картинка категории (Джинсы)", name: "cat_jeans_img", widget: "image", required: false }
-          
           - { label: "E-mail", name: "contact_email", widget: "string" }
           - { label: "Телефон", name: "contact_phone", widget: "string" }
           - { label: "Адрес", name: "contact_address", widget: "string" }
