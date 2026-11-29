@@ -13,7 +13,7 @@
 <div class="products" id="products"></div>
 <script>
 const money = n => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
-const category = "accessories";
+const category = "outerwear";
 async function load() {
   const repo="kutilov202-ai/tomas", branch="main"; const loaded=[];
   try {
@@ -26,12 +26,24 @@ async function load() {
         const match=md.match(/^---\s*\n([\s\S]*?)\n---/);if(!match)continue;
         const fm=match[1];const get=k=>{const m=fm.match(new RegExp("^"+k+":\\s*(.*)$","m"));return m?m[1].replace(/^['"]|['"]$/g,""):""};
         const title=get("title"),price=Number(get("price")),image=get("image");
-        if(title&&price)loaded.push({title,price,image:image.startsWith("http")?image:image.replace(/^\//,"")});
+        
+        // Если картинка есть, убираем слэш в начале и добавляем "images/", если его нет
+        let cleanImage = "";
+        if (image) {
+            cleanImage = image.replace(/^\//, ""); 
+            if (!cleanImage.startsWith("images/") && !cleanImage.startsWith("http")) {
+                cleanImage = "images/" + cleanImage;
+            }
+        }
+
+        if(title&&price)loaded.push({title,price,image:cleanImage});
       }
     }
   } catch(e){console.warn(e)}
+  
+  // Выводим карточки (обрати внимание на src="${p.image}")
   document.getElementById("products").innerHTML = loaded.map(p=>`
-    <article class="product-card"><div class="product-photo"><img src=".${p.image}" alt="${p.title}"></div>
+    <article class="product-card"><div class="product-photo"><img src="${p.image}" alt="${p.title}"></div>
     <div class="product-info"><div class="product-name">${p.title}</div><div class="price">${money(p.price)}</div></div></article>
   `).join("") || "<p>Товаров пока нет.</p>";
 }
