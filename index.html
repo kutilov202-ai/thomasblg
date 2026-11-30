@@ -56,20 +56,18 @@
     .product-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
     .product-card{min-width:0}
     
-    /* ФОТО (Убран наклон влево, добавлен объем) */
     .product-photo {
       position: relative; aspect-ratio: 3/4; background: var(--warm); overflow: hidden; cursor: pointer;
       transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
-      -webkit-tap-highlight-color: transparent; /* Убирает синюю рамку при тапе */
+      -webkit-tap-highlight-color: transparent;
       user-select: none;
     }
     .product-photo img {
       width: 100%; height: 100%; object-fit: cover;
       transition: transform .65s cubic-bezier(.2,.7,.2,1), filter .4s ease;
-      pointer-events: none; /* Отключает сжатие при долгом нажатии */
+      pointer-events: none;
     }
     
-    /* Эффект наведения ТОЛЬКО для ПК (мышь) */
     @media (hover: hover) and (pointer: fine) {
       .product-photo:hover {
         transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) scale(1.02);
@@ -77,7 +75,6 @@
       }
     }
 
-    /* Описание при клике */
     .product-desc-overlay {
       position: absolute; inset: 0; background: rgba(0,0,0,0.4); backdrop-filter: blur(4px);
       color: white; display: flex; align-items: center; justify-content: center;
@@ -85,10 +82,9 @@
     }
     .product-desc-overlay p { font-size: 11px; line-height: 1.7; margin: 0; font-weight: 400;}
     
-    /* СОСТОЯНИЕ КЛИКА: Только увеличение и тень (без наклона влево) */
     .product-photo.revealed {
-      transform: scale(1.03) translateY(-5px); /* Плавно приподнимается */
-      box-shadow: 0 25px 50px rgba(0,0,0,0.25); /* Глубокая тень создает 3D-объем */
+      transform: scale(1.03) translateY(-5px);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.25);
       z-index: 10;
     }
     .product-photo.revealed img { 
@@ -99,7 +95,6 @@
       opacity: 1; pointer-events: auto; 
     }
 
-    /* Сердечко (Принудительно черное) */
     .heart{
       position:absolute; right:13px; top:13px; width:34px; height:34px;
       border:0; border-radius:50%; background:#fff; color:#171715 !important;
@@ -114,7 +109,6 @@
     .product-info{padding:14px 2px 0;display:flex;justify-content:space-between;gap:10px}
     .product-name{font-size:11px;letter-spacing:.035em}.product-category{font-size:9px;color:var(--muted);margin-top:6px}.price{font-size:11px;white-space:nowrap}
     
-    /* Кнопка в корзину (Принудительно черная, без синего) */
     .add-cart{
       margin-top:15px; width:100%; border:1px solid #171715 !important; 
       background:var(--paper); color:#171715 !important; 
@@ -126,31 +120,26 @@
     }
     .add-cart:hover{background:#171715; color:white !important; -webkit-text-fill-color: white;}
     
-    /* Блок о бренде */
     .editorial{display:grid;grid-template-columns:1.1fr .9fr;min-height:570px;background:#f2f0ec}
     .editorial img{width:100%;height:100%;min-height:570px;object-fit:cover}
     .editorial-copy{padding:12%;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
     .editorial-copy h2{font-family:var(--serif);font-size:clamp(34px,4vw,58px);font-weight:400;line-height:1.1;margin:20px 0}
     .editorial-copy p{font-size:11px;line-height:2;color:#666;max-width:350px;margin:0 0 28px}
     
-    /* Категории */
     .category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
     .category-tile{position:relative;aspect-ratio:4/5;overflow:hidden;background:#eee}
     .category-tile img{width:100%;height:100%;object-fit:cover;transition:transform .7s}
     .category-tile:hover img{transform:scale(1.04)}.category-tile span{position:absolute;bottom:25px;left:25px;color:white;font-family:var(--serif);font-size:29px;text-shadow:0 1px 12px #0005}
     
-    /* Манифест и рассылка */
     .manifesto{text-align:center;background:#f7f6f3;padding:100px 20px}.manifesto h2{font-family:var(--serif);font-weight:400;font-size:clamp(30px,4vw,48px);margin:18px auto;max-width:700px}.manifesto p{font-size:10px;letter-spacing:.08em;color:var(--muted);line-height:2}
     .newsletter{display:flex;justify-content:space-between;align-items:center;gap:35px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:48px 0}
     .newsletter h3{font-family:var(--serif);font-weight:400;font-size:29px;margin:0 0 8px}.newsletter p{font-size:10px;color:var(--muted);margin:0}
     .newsletter form{display:flex;max-width:440px;width:100%;border-bottom:1px solid #777}.newsletter input{flex:1;min-width:0;border:0;padding:13px 0;outline:0;font:10px var(--sans)}.newsletter button{border:0;background:none;font-size:9px;letter-spacing:.12em;text-transform:uppercase; display: flex; align-items: center; color: #171715 !important;}
     
-    /* Футер */
     footer{background:#f8f7f4;padding:60px 5.2% 25px}.footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:35px;max-width:1500px;margin:auto}
     .footer-brand{font-family:var(--serif);font-size:28px;letter-spacing:.2em}.footer-col strong{display:block;font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:18px}
     .footer-col a,.footer-col p{display:block;font-size:10px;color:#686761;margin:0 0 12px}.copyright{max-width:1500px;margin:55px auto 0;border-top:1px solid var(--line);padding-top:20px;font-size:8px;color:#888;letter-spacing:.1em}
     
-    /* Корзина */
     .drawer-backdrop{position:fixed;inset:0;background:#0006;z-index:40;opacity:0;visibility:hidden;transition:.25s}.drawer-backdrop.show{opacity:1;visibility:visible}
     .drawer{position:fixed;z-index:41;right:0;top:0;height:100%;width:min(440px,100%);background:#fff;transform:translateX(100%);transition:.3s;padding:28px;overflow:auto}.drawer.open{transform:translateX(0)}
     .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px}.drawer-head h3{font-family:var(--serif);font-size:27px;font-weight:400;margin:0}.close{border:0;background:none;font-size:23px; color: #171715 !important; outline: none;}
@@ -160,7 +149,6 @@
     
     .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#222;color:white;padding:13px 20px;font-size:10px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:.25s;z-index:60}.toast.show{opacity:1;transform:translate(-50%,0)}
 
-    /* Адаптив */
     @media(max-width: 850px){
       .header-inner{height:70px;padding:0 4%;grid-template-columns:auto 1fr auto}
       .nav{display:none}.mobile-menu{display:block}.brand{font-size:26px}
@@ -322,151 +310,4 @@ function productCard(p){
       </button>
     </div>
     <div class="product-info">
-      <div><div class="product-name">${p.title}</div><div class="product-category">${({outerwear:"Верхняя одежда",women:"Женская одежда",accessories:"Аксессуары"})[p.category]||"THOMAS"}</div></div>
-      <div class="price">${money(Number(p.price)||0)}</div>
-    </div>
-    <button class="add-cart" data-add="${p.id}">Добавить в корзину +</button>
-  </article>`
-}
-
-function render(){
-  const featured = $("#featuredProducts");
-  if (products.length === 0) {
-    featured.innerHTML = '<p style="grid-column: 1/-1; color: var(--muted); font-size: 12px; padding: 20px 0;">Сейчас нет новинок. Загляните в каталог!</p>';
-  } else {
-    featured.innerHTML = products.slice(0, 4).map(productCard).join("");
-  }
-  updateCounts();
-}
-
-function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});save();toast("Добавлено в корзину")}
-function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();render();if($("#drawer").classList.contains("open")&&$("#drawerTitle").textContent==="Избранное")showDrawer("favorites")}
-function showDrawer(type){
-  $("#drawerTitle").textContent=type==="cart"?"Корзина":"Избранное";
-  const items=type==="cart"?cart.map(x=>({...products.find(p=>p.id===x.id),qty:x.qty})).filter(x=>x.id):favorites.map(id=>products.find(p=>p.id===id)).filter(Boolean);
-  let content="";
-  if(!items.length)content='<div class="empty">'+(type==="cart"?"Ваша корзина пока пуста.":"В избранном пока ничего нет.")+'</div>';
-  else content=items.map(p=>`<div class="drawer-item"><img src="${p.image}" alt=""><div><strong>${p.title}</strong><small>${money(p.price)}${type==="cart"?" · Количество: "+p.qty:""}</small>${type==="favorites"?`<small><button class="remove" data-add="${p.id}">В корзину +</button></small>`:""}</div><button class="remove" data-remove="${p.id}" data-type="${type}">Удалить</button></div>`).join("");
-  if(type==="cart"&&items.length){const total=items.reduce((s,p)=>s+p.price*p.qty,0);content+=`<div class="drawer-total"><span>Итого</span><strong>${money(total)}</strong></div><button class="button-dark" style="width:100%" onclick="toast('Подключите платёжную систему для оформления заказа')">Перейти к оформлению</button><p class="drawer-note">Демонстрационная корзина.</p>`}
-  $("#drawerContent").innerHTML=content;
-  $("#drawer").classList.add("open");
-  $("#backdrop").classList.add("show");
-}
-function closeDrawer(){$("#drawer").classList.remove("open");$("#backdrop").classList.remove("show")}
-
-document.addEventListener("click",e=>{
-  const fav=e.target.closest("[data-fav]"),add=e.target.closest("[data-add]"),remove=e.target.closest("[data-remove]");
-  
-  const photo = e.target.closest('.product-photo');
-  if (photo && !fav && !add && !remove) { 
-    document.querySelectorAll('.product-photo').forEach(el => {
-      if (el !== photo) el.classList.remove('revealed'); 
-    });
-    photo.classList.toggle('revealed');
-  } else if (!photo) {
-    document.querySelectorAll('.product-photo').forEach(el => el.classList.remove('revealed'));
-  }
-  
-  if(fav)toggleFavorite(fav.dataset.fav);
-  if(add)addToCart(add.dataset.add);
-  if(remove){const id=remove.dataset.remove;if(remove.dataset.type==="cart")cart=cart.filter(x=>x.id!==id);else favorites=favorites.filter(x=>x!==id);save();showDrawer(remove.dataset.type)}
-});
-
-$("#catalogToggle").addEventListener("click", function(e) {
-  e.preventDefault();
-  const isOpen = $("#catalogDropdown").classList.toggle("open");
-  this.setAttribute("aria-expanded", isOpen);
-});
-
-document.addEventListener("click",e=>{
-  if(!e.target.closest(".menu-wrap")){
-    $("#catalogDropdown").classList.remove("open");
-    $("#catalogToggle").setAttribute("aria-expanded", "false");
-  }
-});
-
-$("#mobileMenu").onclick = () => {
-  const nav = $(".nav");
-  nav.classList.toggle("mobile-open");
-  if(!nav.classList.contains("mobile-open")) {
-      $("#catalogDropdown").classList.remove("open");
-      $("#catalogToggle").setAttribute("aria-expanded", "false");
-  }
-};
-
-$("#cartButton").onclick=()=>showDrawer("cart");
-$("#favoritesButton").onclick=()=>showDrawer("favorites");
-$("#closeDrawer").onclick=closeDrawer;
-$("#backdrop").onclick=closeDrawer;
-$("#newsletterForm").onsubmit=e=>{e.preventDefault();toast("Спасибо! Форма подписки готова к подключению.");e.target.reset()};
-
-async function loadCmsProducts(){
- const repo="kutilov202-ai/thomasblg", branch="main";
- const categories=["outerwear","women","accessories"];
- const newArrivals=[]; 
- 
- for(const category of categories){
-   try{
-     const r=await fetch(`https://api.github.com/repos/${repo}/contents/content/${category}?ref=${branch}`);
-     if(!r.ok) continue;
-     const files=await r.json();
-     for(const f of files){
-       if(!f.name.endsWith(".md")) continue;
-       const raw=await fetch(f.download_url);
-       if(!raw.ok) continue;
-       const md=await raw.text();
-       const match=md.match(/^---\s*\n([\s\S]*?)\n---/);
-       if(!match) continue;
-       const fm=match[1];
-       const get=k=>{const m=fm.match(new RegExp("^"+k+":\\s*(.*)$","m"));return m?m[1].replace(/^['"]|['"]$/g,""):""};
-       const title=get("title"),price=Number(get("price")),description=get("description"),imagePath=get("image");
-       const isNew = get("is_new") === "true"; 
-       let finalImg = "";
-       if (imagePath) { const fileName = imagePath.split('/').pop(); finalImg = `/thomasblg/images/${fileName}`; }
-       if(title && price && isNew) {
-           newArrivals.push({id:`${category}-${f.name}`,title,price,category,description,image:finalImg});
-       }
-     }
-   }catch(err){console.warn("CMS unavailable",err)}
- }
- products = newArrivals;
- render();
-}
-
-async function loadSiteSettings(){
-  try {
-    const r = await fetch("https://raw.githubusercontent.com/kutilov202-ai/thomasblg/main/content/settings/homepage.yml");
-    if(!r.ok) return;
-    const t = await r.text();
-    const val = k => {
-      const m = t.match(new RegExp("^" + k + ":\\s*['\"]?(.*?)['\"]?$", "m"));
-      return m ? m[1] : "";
-    };
-    if(val("announcement")) document.getElementById("announcement").textContent = val("announcement");
-    if(val("about_text")) document.getElementById("aboutText").textContent = val("about_text");
-    
-    // ИСПРАВЛЕНО: Теперь меняется и текст, и ссылка для почты
-    if(val("contact_email")) {
-      const email = val("contact_email");
-      const el = document.getElementById("contactEmail");
-      el.textContent = email;
-      el.href = "mailto:" + email;
-    }
-    
-    // ИСПРАВЛЕНО: Теперь меняется и текст, и ссылка для телефона
-    if(val("contact_phone")) {
-      const phone = val("contact_phone");
-      const el = document.getElementById("contactPhone");
-      el.textContent = phone;
-      el.href = "tel:" + phone.replace(/[^+\d]/g, ''); // Очищаем от скобок и пробелов для ссылки
-    }
-    
-    if(val("contact_address")) document.getElementById("contactAddress").textContent = val("contact_address");
-  } catch(e) { console.warn("Site settings unavailable", e); }
-}
-  
-render(); 
-loadCmsProducts(); 
-loadSiteSettings();
-</script>
-</body></html>
+      <div><div class="product-name">${p.title}</div><div class="product-category">${({outerwear:"Верхняя одежда",women:"Женская одежда",accessories:"Аксессуары"})[p
