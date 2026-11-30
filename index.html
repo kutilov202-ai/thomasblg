@@ -385,16 +385,17 @@ async function submitOrder(total, itemsString) {
   const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz0ds7dHVmqPbbFqIOkDwUP6sqmOxNGdGHuLhS4EYgdoOQ81ZFqRolpKkDBFSIDnATABg/exec"; 
 
   try {
+    // Формируем данные в формате формы (URL-encoded)
+    const formData = new URLSearchParams();
+    formData.append('orderId', orderId);
+    formData.append('name', name);
+    formData.append('phone', phone);
+    formData.append('items', itemsString);
+    formData.append('total', total);
+
     const response = await fetch(GOOGLE_SCRIPT_URL, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        orderId: orderId,
-        name: name,
-        phone: phone,
-        items: itemsString,
-        total: total
-      })
+      body: formData
     });
 
     const result = await response.json();
