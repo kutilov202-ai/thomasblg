@@ -78,6 +78,23 @@
     .products{grid-template-columns:1fr; gap:30px;}.page-title h1{font-size:34px}
     .product-photo{aspect-ratio: 1/1.2;}.product-desc-overlay { padding: 20px; }
   }
+  /* Боковая шторка каталога */
+  .catalog-sidebar-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; opacity: 0; visibility: hidden; transition: 0.3s; }
+  .catalog-sidebar-backdrop.show { opacity: 1; visibility: visible; }
+  .catalog-sidebar { position: fixed; left: -100%; top: 0; height: 100%; width: min(320px, 85%); background: #fff; z-index: 101; transition: 0.3s ease-in-out; display: flex; flex-direction: column; box-shadow: 5px 0 20px rgba(0,0,0,0.1); }
+  .catalog-sidebar.open { left: 0; }
+  .sidebar-head { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--line); }
+  .sidebar-head h3 { font-family: var(--serif); font-size: 24px; margin: 0; font-weight: 400; }
+  .close-btn { border: 0; background: none; font-size: 26px; cursor: pointer; color: #171715; outline: none; }
+  .sidebar-content { padding: 20px; overflow-y: auto; flex: 1; }
+  
+  .sidebar-group { border-bottom: 1px solid var(--line); margin-bottom: 5px; }
+  .group-toggle { width: 100%; text-align: left; background: none; border: none; padding: 15px 0; font-size: 13px; font-weight: 500; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-family: inherit; color: inherit; outline: none; }
+  .group-toggle span { font-size: 18px; font-weight: 300; transition: transform 0.3s; }
+  .group-toggle.active span { transform: rotate(45deg); }
+  .group-links { display: none; flex-direction: column; padding-bottom: 15px; gap: 10px; }
+  .group-links a { font-size: 11px; color: #666; text-decoration: none; padding-left: 15px; }
+  .group-links a:hover { color: #000; }
 </style>
 </head><body>
 
@@ -87,41 +104,13 @@
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#171715" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
     
-    <nav class="nav" aria-label="Главное меню">
-      <div class="menu-wrap">
-        <button id="catalogToggle" aria-expanded="false">
+     <nav class="nav" aria-label="Главное меню">
+        <button id="openCatalogBtn" style="border:0; background:none; font-size:10px; letter-spacing:.12em; text-transform:uppercase; cursor:pointer; display:flex; align-items:center; gap:6px; color:#171715;">
           Каталог <svg class="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="#171715" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
         </button>
-        <div class="dropdown" id="catalogDropdown">
-          <div class="cat-header">Одежда</div>
-          <a href="catalog.html?category=women_everyday">Одежда на каждый день</a>
-          <a href="catalog.html?category=women_weekend">Одежда выходного дня</a>
-          <a href="catalog.html?category=women_pants">Брюки</a>
-          <a href="catalog.html?category=women_jeans">Джинсы</a>
-          <a href="catalog.html?category=women_sport">Спорт</a>
-          
-          <div class="cat-header">Верхняя одежда</div>
-          <a href="catalog.html?category=outerwear_jackets">Куртки</a>
-          <a href="catalog.html?category=outerwear_coats">Шубы</a>
-
-          <div class="cat-header">Обувь</div>
-          <a href="catalog.html?category=shoes_winter">Зима</a>
-          <a href="catalog.html?category=shoes_spring">Весна</a>
-          <a href="catalog.html?category=shoes_summer">Лето</a>
-          <a href="catalog.html?category=shoes_autumn">Осень</a>
-
-          <div class="cat-header">Сумки</div>
-          <a href="catalog.html?category=bags_leather">Натуральная кожа</a>
-          <a href="catalog.html?category=bags_textile">Текстиль</a>
-          <a href="catalog.html?category=bags_suitcases">Чемоданы</a>
-
-          <div class="cat-header">Аксессуары</div>
-          <a href="catalog.html?category=accessories">Все аксессуары</a>
-        </div>
-      </div>
-      <a href="index.html#about">О бренде</a>
-      <a href="index.html#contacts">Контакты</a>
-    </nav>
+        <a href="index.html#about">О бренде</a>
+        <a href="index.html#contacts">Контакты</a>
+      </nav>
 
     <a class="brand" href="index.html">THOMAS<small>CONTEMPORARY WARDROBE</small></a>
     
@@ -309,5 +298,97 @@ $("#mobileMenu").onclick = () => {
   }
 };
 
+// Логика бокового меню
+const sidebar = document.getElementById('catalogSidebar');
+const backdrop = document.getElementById('catalogSidebarBackdrop');
+
+document.getElementById('openCatalogBtn').onclick = () => {
+  sidebar.classList.add('open');
+  backdrop.classList.add('show');
+};
+
+document.getElementById('closeCatalogBtn').onclick = () => {
+  sidebar.classList.remove('open');
+  backdrop.classList.remove('show');
+};
+
+backdrop.onclick = () => {
+  sidebar.classList.remove('open');
+  backdrop.classList.remove('show');
+};
+
+// Логика раскрытия кластеров
+document.querySelectorAll('.group-toggle').forEach(btn => {
+  btn.onclick = function() {
+    this.classList.toggle('active');
+    const links = this.nextElementSibling;
+    if (links.style.display === 'flex') {
+      links.style.display = 'none';
+    } else {
+      links.style.display = 'flex';
+    }
+  };
+});
 load();
+<!-- Боковая шторка каталога -->
+<div class="catalog-sidebar-backdrop" id="catalogSidebarBackdrop"></div>
+<aside class="catalog-sidebar" id="catalogSidebar">
+  <div class="sidebar-head">
+    <h3>Каталог</h3>
+    <button id="closeCatalogBtn" class="close-btn">×</button>
+  </div>
+  <div class="sidebar-content">
+    
+    <!-- Категория 1 -->
+    <div class="sidebar-group">
+      <button class="group-toggle">Одежда <span>+</span></button>
+      <div class="group-links">
+        <a href="catalog.html?category=women_everyday">Одежда на каждый день</a>
+        <a href="catalog.html?category=women_weekend">Одежда выходного дня</a>
+        <a href="catalog.html?category=women_pants">Брюки</a>
+        <a href="catalog.html?category=women_jeans">Джинсы</a>
+        <a href="catalog.html?category=women_sport">Спорт</a>
+      </div>
+    </div>
+
+    <!-- Категория 2 -->
+    <div class="sidebar-group">
+      <button class="group-toggle">Верхняя одежда <span>+</span></button>
+      <div class="group-links">
+        <a href="catalog.html?category=outerwear_jackets">Куртки</a>
+        <a href="catalog.html?category=outerwear_coats">Шубы</a>
+      </div>
+    </div>
+
+    <!-- Категория 3 -->
+    <div class="sidebar-group">
+      <button class="group-toggle">Обувь <span>+</span></button>
+      <div class="group-links">
+        <a href="catalog.html?category=shoes_winter">Зимняя обувь</a>
+        <a href="catalog.html?category=shoes_spring">Весна</a>
+        <a href="catalog.html?category=shoes_summer">Лето</a>
+        <a href="catalog.html?category=shoes_autumn">Осень</a>
+      </div>
+    </div>
+
+    <!-- Категория 4 -->
+    <div class="sidebar-group">
+      <button class="group-toggle">Сумки <span>+</span></button>
+      <div class="group-links">
+        <a href="catalog.html?category=bags_leather">Сумки из натуральной кожи</a>
+        <a href="catalog.html?category=bags_textile">Текстиль</a>
+        <a href="catalog.html?category=bags_suitcases">Чемоданы</a>
+      </div>
+    </div>
+
+    <!-- Категория 5 -->
+    <div class="sidebar-group">
+      <button class="group-toggle">Аксессуары <span>+</span></button>
+      <div class="group-links">
+        <a href="catalog.html?category=accessories">Все аксессуары</a>
+      </div>
+    </div>
+
+  </div>
+</aside>
 </script></body></html>
