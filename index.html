@@ -30,25 +30,22 @@
     
     .mobile-menu{display:none;border:0;background:none;padding:0; color: #171715 !important; cursor: pointer;}
     
-    /* ГЛАВНЫЙ БАННЕР */
     .hero{position:relative;min-height:min(690px,76vw);height:calc(100vh - 112px);max-height:790px;background:#dedbd4;overflow:hidden}
     .hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:brightness(.83)}
     .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0005,transparent 70%)}
     
-    /* Блок с текстом (позиционируем его по центру экрана) */
+    /* Позиционируем блок слева, как было изначально */
     .hero-copy {
       position: absolute;
       z-index: 1;
-      left: 50%;
+      left: 9%;
       top: 50%;
-      transform: translate(-50%, -50%);
+      transform: translateY(-42%);
       color: white;
-      width: 100%;
-      max-width: 600px;
-      text-align: center; /* Центрируем весь текст */
+      max-width: 490px;
       display: flex;
       flex-direction: column;
-      align-items: center; /* Центрируем элементы по горизонтали */
+      align-items: flex-start; /* Выравнивание по левому краю */
     }
 
     .eyebrow{font-size:9px;letter-spacing:.25em;text-transform:uppercase}
@@ -58,21 +55,20 @@
       font-weight: 400;
       font-size: clamp(42px, 6.2vw, 86px);
       line-height: 1.04;
-      margin: 22px 0 30px 0; /* Отступ снизу до кнопки */
+      margin: 22px 0 25px 0; /* Отступ снизу до кнопки */
     }
     
     .hero p {
       font-size: 12px;
       line-height: 1.9;
       max-width: 330px;
-      margin: 30px auto 0 auto; /* Отступ сверху от кнопки */
-      text-align: center;
+      margin: 25px 0 0 0; /* Отступ сверху от кнопки */
     }
     
-    /* --- АНИМИРОВАННАЯ КНОПКА (ВАРИАНТ 5) --- */
+    /* --- АНИМИРОВАННАЯ КНОПКА --- */
     .hero-btn-animated {
       position: relative;
-      display: inline-flex; /* Чтобы центрировать через margin auto */
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       padding: 20px 40px;
@@ -87,14 +83,12 @@
       backdrop-filter: blur(5px);
       font-weight: 500;
       transition: border-color 0.3s, background 0.3s;
-      margin: 0 auto; /* ЦЕНТРИРУЕМ КНОПКУ */
     }
     .hero-btn-animated:hover {
       background: rgba(255,255,255,0.05);
       border-color: rgba(255,255,255,0.6);
     }
     
-    /* Постоянная анимация бегающей линии */
     .hero-btn-animated::after {
       content: '';
       position: absolute;
@@ -117,7 +111,6 @@
     .section-kicker{font-size:9px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}.section h2{font-family:var(--serif);font-size:clamp(31px,4vw,48px);font-weight:400;margin:12px 0 0}
     .text-link{font-size:9px;letter-spacing:.13em;text-transform:uppercase;border-bottom:1px solid #999;padding-bottom:7px; display: inline-flex; align-items: center; color: #171715 !important;}
     
-    /* КАРУСЕЛЬ ДЛЯ НОВИНОК */
     .product-carousel { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 10px; }
     .product-carousel::-webkit-scrollbar { display: none; }
     .product-carousel .product-card { flex: 0 0 calc(25% - 13.5px); scroll-snap-align: start; }
@@ -143,7 +136,6 @@
     .editorial-copy h2{font-family:var(--serif);font-size:clamp(34px,4vw,58px);font-weight:400;line-height:1.1;margin:20px 0}
     .editorial-copy p{font-size:11px;line-height:2;color:#666;max-width:350px;margin:0 0 28px}
     
-    /* Карусель Категорий */
     .carousel-container { position: relative; max-width: 1600px; margin: auto; }
     .category-carousel { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 10px; }
     .category-carousel::-webkit-scrollbar { display: none; }
@@ -165,7 +157,6 @@
     .footer-brand{font-family:var(--serif);font-size:28px;letter-spacing:.2em}.footer-col strong{display:block;font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:18px}
     .footer-col a,.footer-col p{display:block;font-size:10px;color:#686761;margin:0 0 12px}.copyright{max-width:1500px;margin:55px auto 0;border-top:1px solid var(--line);padding-top:20px;font-size:8px;color:#888;letter-spacing:.1em}
     
-    /* Корзина и Избранное */
     .drawer-backdrop{position:fixed;inset:0;background:#0006;z-index:40;opacity:0;visibility:hidden;transition:.25s}.drawer-backdrop.show{opacity:1;visibility:visible}
     .drawer{position:fixed;z-index:41;right:0;top:0;height:100%;width:min(440px,100%);background:#fff;transform:translateX(100%);transition:.3s;padding:28px;overflow:auto}.drawer.open{transform:translateX(0)}
     .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px}.drawer-head h3{font-family:var(--serif);font-size:27px;font-weight:400;margin:0}.close{border:0;background:none;font-size:23px; color: #171715 !important; outline: none;}
@@ -183,7 +174,6 @@
     
     .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#222;color:white;padding:13px 20px;font-size:10px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:.25s;z-index:60}.toast.show{opacity:1;transform:translate(-50%,0)}
 
-    /* Боковая шторка каталога */
     .catalog-sidebar-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; opacity: 0; visibility: hidden; transition: 0.3s; }
     .catalog-sidebar-backdrop.show { opacity: 1; visibility: visible; }
     
@@ -216,8 +206,7 @@
       .editorial{grid-template-columns:1fr}.editorial img{min-height:430px;max-height:560px}.editorial-copy{padding:55px 8%}
       .hero{height:70vh;min-height:540px}
       
-      /* Центровка в мобильной версии */
-      .hero-copy { width: 90%; top: 45%; } 
+      .hero-copy { left: 6%; top: 45%; transform: none; } 
       
       .product-carousel .product-card { flex: 0 0 85%; aspect-ratio: 3/4; }
       .carousel-btn { display: none; } 
@@ -230,7 +219,7 @@
       .brand{font-size:22px}.brand small{font-size:6px}.header-actions{gap:15px}
       .hero{height:80vh; min-height: 600px}
       
-      .hero h1{font-size:38px; margin: 15px 0 25px 0;}
+      .hero h1{font-size:38px; margin: 15px 0 20px 0;}
       .hero p{font-size:11px; margin-top: 20px;}
       
       .section{padding:65px 5%}.section-head{align-items:flex-start; flex-direction:column; gap:15px;}.section h2{font-size:34px}
@@ -242,11 +231,9 @@
       .editorial img{min-height:360px}.manifesto{padding:75px 20px}.drawer{padding: 20px;}
       
       .hero-btn-animated {
-        padding: 16px 20px;
-        font-size: 9px;
-        width: 100%;
-        text-align: center;
-        margin: 10px auto 0 auto;
+        padding: 16px 25px;
+        font-size: 10px;
+        margin: 10px 0 0 0; /* Оставляем слева */
       }
     }
   </style>
@@ -279,7 +266,6 @@
     </div>
   </header>
 
-  <!-- Боковая шторка каталога -->
   <div class="catalog-sidebar-backdrop" id="catalogSidebarBackdrop"></div>
   <aside class="catalog-sidebar" id="catalogSidebar">
     <div class="sidebar-head">
@@ -335,7 +321,6 @@
     <section class="hero">
       <img class="hero-image" src="https://i.pinimg.com/originals/7e/89/92/7e89921bea9e309e2764d00aab4ef220.jpg" alt="Модная editorial-съёмка">
       
-      <!-- ОБНОВЛЕННЫЙ БЛОК -->
       <div class="hero-copy">
         <div class="eyebrow" id="heroEyebrow">Коллекция осень — зима 2026</div>
         
