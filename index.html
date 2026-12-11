@@ -72,7 +72,7 @@
     .editorial-copy h2{font-family:var(--serif);font-size:clamp(34px,4vw,58px);font-weight:400;line-height:1.1;margin:20px 0}
     .editorial-copy p{font-size:11px;line-height:2;color:#666;max-width:350px;margin:0 0 28px}
     
-    /* Карусель */
+    /* Карусель на главной */
     .carousel-container { position: relative; max-width: 1600px; margin: auto; }
     .category-carousel { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; padding-bottom: 10px; }
     .category-carousel::-webkit-scrollbar { display: none; }
@@ -94,10 +94,40 @@
     .footer-brand{font-family:var(--serif);font-size:28px;letter-spacing:.2em}.footer-col strong{display:block;font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:18px}
     .footer-col a,.footer-col p{display:block;font-size:10px;color:#686761;margin:0 0 12px}.copyright{max-width:1500px;margin:55px auto 0;border-top:1px solid var(--line);padding-top:20px;font-size:8px;color:#888;letter-spacing:.1em}
     
+    /* Корзина и Избранное (Карусель) */
     .drawer-backdrop{position:fixed;inset:0;background:#0006;z-index:40;opacity:0;visibility:hidden;transition:.25s}.drawer-backdrop.show{opacity:1;visibility:visible}
     .drawer{position:fixed;z-index:41;right:0;top:0;height:100%;width:min(440px,100%);background:#fff;transform:translateX(100%);transition:.3s;padding:28px;overflow:auto}.drawer.open{transform:translateX(0)}
     .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px}.drawer-head h3{font-family:var(--serif);font-size:27px;font-weight:400;margin:0}.close{border:0;background:none;font-size:23px; color: #171715 !important; outline: none;}
-    .drawer-item{display:grid;grid-template-columns:86px 1fr auto;gap:13px;padding:18px 0;border-bottom:1px solid var(--line);align-items:center}.drawer-item img{width:86px;height:108px;object-fit:cover;background:var(--warm)}.drawer-item strong{font-size:10px;font-weight:500}.drawer-item small{display:block;color:var(--muted);font-size:9px;margin-top:7px}.remove{border:0;background:none;color:#888;font-size:10px; outline: none;}
+    
+    /* НОВАЯ КАРУСЕЛЬ ВНУТРИ КОРЗИНЫ */
+    .drawer-carousel {
+      display: flex;
+      gap: 15px;
+      overflow-x: auto; 
+      scroll-snap-type: x mandatory;
+      -webkit-overflow-scrolling: touch; 
+      padding-bottom: 10px;
+      scrollbar-width: none; 
+      -ms-overflow-style: none;
+      margin-top: 15px;
+    }
+    .drawer-carousel::-webkit-scrollbar { display: none; }
+    
+    .drawer-item {
+      display: flex;
+      flex-direction: column;
+      min-width: 140px; 
+      max-width: 140px;
+      border-bottom: none; 
+      padding: 10px;
+      background: #f9f9f9;
+      scroll-snap-align: start;
+    }
+    .drawer-item img { width: 100%; height: 160px; object-fit: cover; margin-bottom: 10px; background: var(--warm);}
+    .drawer-item strong { font-size: 11px; display: block; margin-bottom: 5px; font-weight: 500;}
+    .drawer-item small { font-size: 9px; color: var(--muted); display: block; margin-bottom: 5px;}
+    .drawer-item .remove { margin-top: auto; border:0; background:none; color:#888; font-size:10px; text-align: left; padding: 5px 0; cursor:pointer; outline: none;}
+    
     .drawer-total{display:flex;justify-content:space-between;margin:24px 0;font-size:12px}.drawer-note{font-size:10px;color:var(--muted);line-height:1.8}
     .empty{padding:40px 0;color:var(--muted);font-size:11px;text-align:center}
     
@@ -205,7 +235,7 @@
         <div class="group-links">
           <a href="catalog.html?category=outerwear_jackets">Куртки</a>
           <a href="catalog.html?category=outerwear_coats">Шубы</a>
-          <a href="catalog.html?category=outerwear_down">Пуховики</a> <!-- НОВЫЙ КЛАСТЕР -->
+          <a href="catalog.html?category=outerwear_down">Пуховики</a>
         </div>
       </div>
       <div class="sidebar-group">
@@ -276,7 +306,6 @@
       <div class="carousel-container">
         <button class="carousel-btn prev" id="carouselPrev">&#10094;</button>
         <div class="category-carousel" id="categoryCarousel">
-          <!-- Ссылки обновлены -->
           <a class="category-tile" href="catalog.html?category=women_everyday">
             <img src="https://i.pinimg.com/originals/3b/e8/ef/3be8efb8b3b74c525cc7221c59a0e495.jpg" alt="Одежда на каждый день"><span>Одежда на каждый день</span>
           </a>
@@ -284,7 +313,7 @@
             <img src="https://i.pinimg.com/originals/52/8e/b9/528eb9a13594ade848f38726901421aa.jpg" alt="Одежда выходного дня"><span>Одежда выходного дня</span>
           </a>
           <a class="category-tile" href="catalog.html?category=women_pants">
-            <img src="https://i.pinimg.com/736x/94/95/6e/94956e9f30084977bfcbbd14d0a37e46.jpg" alt="Брюки"><span>Брюки</span>
+            <img src="https://i.pinimg.com/736x/5c/3c/36/5c3c36cdc8d93e31d262ce332662b349.jpg" alt="Брюки"><span>Брюки</span>
           </a>
           <a class="category-tile" href="catalog.html?category=women_jeans">
             <img src="https://lepirate.ru/upload/shop/photo-2026-08-21-11-07-49.jpg" alt="Джинсы"><span>Джинсы</span>
@@ -293,7 +322,7 @@
             <img src="https://i.pinimg.com/originals/34/1f/e2/341fe237c2c0538497d7db232266723b.jpg?nii=t" alt="Спорт"><span>Спорт</span>
           </a>
           <a class="category-tile" href="catalog.html?category=outerwear_jackets">
-            <img src="https://img.giglio.com/images/prodZoom/325256.002_2.jpg" alt="Куртки"><span>Куртки</span>
+            <img src="https://i.pinimg.com/originals/07/62/59/076259ac47b7a18fab03be7c79e29994.jpg" alt="Куртки"><span>Куртки</span>
           </a>
           <a class="category-tile" href="catalog.html?category=outerwear_coats">
             <img src="https://i.pinimg.com/736x/6a/12/e2/6a12e2f2533c89fc1973886a6cd6bfcb.jpg" alt="Шубы"><span>Шубы</span>
@@ -378,22 +407,33 @@ function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;const it
 function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();render();if($("#drawer").classList.contains("open")&&$("#drawerTitle").textContent==="Избранное")showDrawer("favorites")}
 
 function showDrawer(type){
-  $("#drawerTitle").textContent=type==="cart"?"Корзина":"Избранное";
+  $("#drawerTitle").textContent = type==="cart" ? "Корзина" : "Избранное";
   
-  // ФИЛЬТРАЦИЯ БИТЫХ ID
   const validCart = cart.filter(x => products.find(p => p.id === x.id));
   const validFavorites = favorites.filter(id => products.find(p => p.id === id));
   if (validCart.length !== cart.length || validFavorites.length !== favorites.length) {
     cart = validCart;
     favorites = validFavorites;
-    save();
+    save(); 
   }
 
   const items = type==="cart" ? cart.map(x=>({...products.find(p=>p.id===x.id), qty:x.qty})) : favorites.map(id=>products.find(p=>p.id===id));
   
-  let content="";
-  if(!items.length)content='<div class="empty">'+(type==="cart"?"Ваша корзина пока пуста.":"В избранном пока ничего нет.")+'</div>';
-  else content=items.map(p=>`<div class="drawer-item"><img src="${p.image}" alt=""><div><strong>${p.title}</strong><small>${money(p.price)}${type==="cart"?" · Количество: "+p.qty:""}</small>${type==="favorites"?`<small><button class="remove" data-add="${p.id}">В корзину +</button></small>`:""}</div><button class="remove" data-remove="${p.id}" data-type="${type}">Удалить</button></div>`).join("");
+  let content = "";
+  if(!items.length) {
+    content = '<div class="empty">' + (type==="cart" ? "Ваша корзина пока пуста." : "В избранном пока ничего нет.") + '</div>';
+  } else {
+    content = `<div class="drawer-carousel">` + items.map(p=>`
+      <div class="drawer-item">
+        <img src="${p.image}" alt="">
+        <div style="flex: 1;">
+          <strong>${p.title}</strong>
+          <small>${money(p.price)}${type==="cart" ? " · Количество: " + p.qty : ""}</small>
+          ${type==="favorites" ? `<small><button class="remove" data-add="${p.id}">В корзину +</button></small>` : ""}
+        </div>
+        <button class="remove" data-remove="${p.id}" data-type="${type}">Удалить</button>
+      </div>`).join("") + `</div>`;
+  }
   
   if(type==="cart" && items.length){ 
     const total = items.reduce((s,p)=>s+p.price*p.qty,0); 
@@ -412,8 +452,8 @@ function showDrawer(type){
     `; 
   }
   
-  $("#drawerContent").innerHTML=content;
-  $("#drawer").classList.add("open");
+  $("#drawerContent").innerHTML = content; 
+  $("#drawer").classList.add("open"); 
   $("#backdrop").classList.add("show");
 }
 function closeDrawer(){$("#drawer").classList.remove("open");$("#backdrop").classList.remove("show")}
