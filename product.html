@@ -11,7 +11,6 @@
     :root{--ink:#171715;--muted:#77756f;--line:#e9e7e2;--paper:#fff;--warm:#f5f3ef;--serif:"Playfair Display",Georgia,serif;--sans:"Manrope",Arial,sans-serif}
     *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300}
     
-    /* Шапка */
     header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
     .header-inner{height:82px;max-width:1600px;margin:auto;padding:0 5.2%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
     .nav{display:flex;gap:27px;align-items:center}.nav a{text-decoration:none;color:#171715 !important;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
@@ -22,72 +21,36 @@
     .header-actions .icon-btn svg { width: 28px; height: 28px; pointer-events: none; stroke: #171715 !important;}
     .count{position:absolute;top:-6px;right:-10px;font-size:9px;min-width:16px;height:16px;border-radius:50%;background:#222;color:#fff;display:inline-flex;align-items:center;justify-content:center; border: 1px solid white; pointer-events: none;}
 
-    /* Карточка товара */
     .product-page { display: grid; grid-template-columns: 1.1fr 1fr; max-width: 1300px; margin: 50px auto; padding: 0 5%; gap: 50px; }
     
-    /* Карусель фото */
     .product-gallery { display: flex; flex-direction: column; }
     .gallery-wrapper { position: relative; }
     .gallery-carousel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 0; background: var(--warm); aspect-ratio: 3/4; }
     .gallery-carousel::-webkit-scrollbar { display: none; }
     .gallery-carousel img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
 
-    /* Стрелки для карусели в карточке */
     .gallery-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; background: rgba(255,255,255,0.8); border: 1px solid #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: 0.2s; font-size: 16px; color: #171715; }
     .gallery-nav:hover { background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
     .gallery-nav.prev { left: 15px; }
     .gallery-nav.next { right: 15px; }
 
-    /* Информация */
     .product-details { display: flex; flex-direction: column; }
     .product-details h1 { font-family: var(--serif); font-size: 36px; font-weight: 400; margin: 0 0 10px; line-height: 1.2; }
     .product-price { font-size: 22px; font-weight: 500; margin-bottom: 25px; }
     
-    /* АККОРДЕОН ОПИСАНИЯ */
-    .accordion-btn {
-      width: 100%;
-      text-align: left;
-      background: none;
-      border: none;
-      border-top: 1px solid var(--line);
-      border-bottom: 1px solid var(--line);
-      padding: 15px 0;
-      font-family: inherit;
-      font-size: 13px;
-      font-weight: 500;
-      cursor: pointer;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      outline: none;
-      margin-bottom: 20px;
-      color: var(--ink);
-    }
+    .accordion-btn { width: 100%; text-align: left; background: none; border: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 15px 0; font-family: inherit; font-size: 13px; font-weight: 500; cursor: pointer; display: flex; justify-content: space-between; align-items: center; outline: none; margin-bottom: 20px; color: var(--ink); }
     .accordion-btn span { font-size: 18px; font-weight: 300; transition: transform 0.3s; }
     .accordion-btn.active span { transform: rotate(45deg); }
     
-    .accordion-content {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.3s ease-out, margin-bottom 0.3s ease;
-      font-size: 13px;
-      line-height: 1.8;
-      color: #555;
-      margin-bottom: 0;
-    }
-    .accordion-content.open {
-      max-height: 500px;
-      margin-bottom: 25px;
-    }
+    .accordion-content { max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out, margin-bottom 0.3s ease; font-size: 13px; line-height: 1.8; color: #555; margin-bottom: 0; }
+    .accordion-content.open { max-height: 500px; margin-bottom: 25px; }
     
-    /* Таблица характеристик */
     .specs-table { width: 100%; border-collapse: collapse; margin-bottom: 30px; font-size: 12px; }
     .specs-table tr { border-bottom: 1px dashed #ddd; }
     .specs-table td { padding: 10px 0; }
     .specs-table td:first-child { color: var(--muted); width: 40%; }
     .specs-table td:last-child { font-weight: 500; text-align: right; }
 
-    /* Размеры и кнопка */
     .size-selector { margin-bottom: 25px; }
     .size-label { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; color: var(--muted); }
     .size-options { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -99,13 +62,30 @@
     .add-cart-big:disabled { background: #ccc; border-color: #ccc; cursor: not-allowed; color: #777; }
     .add-cart-big:not(:disabled):hover { background: #fff; color: #1e1e1c; }
 
+    /* Стили корзины (дублируем для шторки) */
+    .drawer-backdrop{position:fixed;inset:0;background:#0006;z-index:40;opacity:0;visibility:hidden;transition:.25s}.drawer-backdrop.show{opacity:1;visibility:visible}
+    .drawer{position:fixed;z-index:41;right:0;top:0;height:100%;width:min(440px,100%);background:#fff;transform:translateX(100%);transition:.3s;padding:28px;overflow:auto}.drawer.open{transform:translateX(0)}
+    .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px}.drawer-head h3{font-family:var(--serif);font-size:27px;font-weight:400;margin:0}.close{border:0;background:none;font-size:23px; color: #171715 !important; outline: none;}
+    .drawer-carousel { display: flex; gap: 15px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 10px; scrollbar-width: none; -ms-overflow-style: none; margin-top: 15px; }
+    .drawer-carousel::-webkit-scrollbar { display: none; }
+    .drawer-item { display: flex; flex-direction: column; min-width: 140px; max-width: 140px; border-bottom: none; padding: 10px; background: #f9f9f9; scroll-snap-align: start; }
+    .drawer-item img { width: 100%; height: 160px; object-fit: cover; margin-bottom: 10px; background: var(--warm);}
+    .drawer-item strong { font-size: 11px; display: block; margin-bottom: 5px; font-weight: 500;}
+    .drawer-item small { font-size: 9px; color: var(--muted); display: block; margin-bottom: 5px;}
+    .drawer-item .remove { margin-top: auto; border:0; background:none; color:#888; font-size:10px; text-align: left; padding: 5px 0; cursor:pointer; outline: none;}
+    .drawer-total{display:flex;justify-content:space-between;margin:24px 0;font-size:12px}.drawer-note{font-size:10px;color:var(--muted);line-height:1.8}
+    .empty{padding:40px 0;color:var(--muted);font-size:11px;text-align:center}
+    .button-dark{display:inline-flex;align-items:center;justify-content:center;padding:15px 26px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;border:1px solid #1e1e1c;background:#1e1e1c;color:white;cursor:pointer;transition:.25s}
+    .button-dark:hover{background:#fff;color:#1e1e1c}
+    .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#222;color:white;padding:13px 20px;font-size:10px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:.25s;z-index:60}.toast.show{opacity:1;transform:translate(-50%,0)}
+
     @media(max-width: 850px) {
       .header-inner{height:70px;padding:0 4%; grid-template-columns: auto 1fr auto;}
       .nav{display:none}.brand{font-size:26px}.header-actions .icon-btn svg { width: 22px; height: 22px; }
       .product-page { grid-template-columns: 1fr; gap: 30px; margin: 20px auto; padding: 0 4%; }
       .gallery-carousel { aspect-ratio: 1/1.2; }
       .product-details h1 { font-size: 28px; }
-      .gallery-nav { display: none; } /* Скрываем на мобильных, там свайп */
+      .gallery-nav { display: none; }
     }
   </style>
 </head>
@@ -126,15 +106,24 @@
   </header>
 
   <main class="product-page" id="productPage">
-    <!-- Сюда скрипт вставит данные -->
+    <!-- Данные вставит скрипт -->
   </main>
+
+  <!-- Корзина (скрытая) -->
+  <div class="drawer-backdrop" id="backdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Панель покупок">
+    <div class="drawer-head"><h3 id="drawerTitle">Корзина</h3><button class="close" id="closeDrawer" aria-label="Закрыть">×</button></div>
+    <div id="drawerContent"></div>
+  </aside>
+  <div class="toast" id="toast"></div>
 
   <script>
     const money = n => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
     const urlParams = new URLSearchParams(window.location.search);
     const productId = urlParams.get('id');
     let selectedSize = null;
-    
+
+    // Загрузка данных товара
     async function loadProduct() {
       if (!productId) {
         document.getElementById('productPage').innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:50px;">Товар не найден.</p>';
@@ -147,7 +136,6 @@
       try {
         const indexRes = await fetch(`https://raw.githubusercontent.com/${repo}/${branch}/content/index.json?t=${Date.now()}`);
         const allFiles = await indexRes.json();
-        
         const filePath = allFiles.find(f => f === productId || f.endsWith(productId));
         if (!filePath) throw new Error("Товар не найден в списке");
 
@@ -197,12 +185,8 @@
         let descHtml = "";
         if (description) {
           descHtml = `
-            <button class="accordion-btn" onclick="toggleAccordion(this)">
-              Описание товара <span>+</span>
-            </button>
-            <div class="accordion-content">
-              ${description}
-            </div>
+            <button class="accordion-btn" onclick="toggleAccordion(this)">Описание товара <span>+</span></button>
+            <div class="accordion-content">${description}</div>
           `;
         }
 
@@ -218,36 +202,28 @@
           <div class="product-details">
             <h1>${title}</h1>
             <div class="product-price">${money(price)}</div>
-            
             ${descHtml}
             ${specsHtml}
             ${sizesHtml}
-            
-            <button class="add-cart-big" id="addToCartBtn" disabled onclick="addToCart('${productId}', '${title.replace(/'/g, "\\'")}', ${price}, '${img1}')">
-              Добавить в корзину
-            </button>
+            <button class="add-cart-big" id="addToCartBtn" disabled onclick="addToCart('${productId}', '${title.replace(/'/g, "\\'")}', ${price}, '${img1}')">Добавить в корзину</button>
           </div>
         `;
-
         updateHeaderCounts();
-
       } catch (e) {
         console.error(e);
-        document.getElementById('productPage').innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:50px;">Ошибка загрузки. Возможно, товар удален.</p>';
+        document.getElementById('productPage').innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:50px;">Ошибка загрузки.</p>';
       }
     }
 
     function toggleAccordion(btn) {
       btn.classList.toggle('active');
-      const content = btn.nextElementSibling;
-      content.classList.toggle('open');
+      btn.nextElementSibling.classList.toggle('open');
     }
 
     function scrollGallery(dir) {
       const carousel = document.getElementById('galleryCarousel');
       if (!carousel) return;
-      const width = carousel.clientWidth;
-      carousel.scrollBy({ left: width * dir, behavior: 'smooth' });
+      carousel.scrollBy({ left: carousel.clientWidth * dir, behavior: 'smooth' });
     }
 
     function selectSize(el, size) {
@@ -259,17 +235,13 @@
       btn.disabled = false;
       btn.style.background = '#1e1e1c';
       btn.style.color = 'white';
-      btn.style.borderColor = '#1e1e1c';
     }
 
     function addToCart(id, title, price, image) {
       if (!selectedSize) return;
-      
       let cart = JSON.parse(localStorage.getItem("thomas-cart") || "[]");
       const item = cart.find(x => x.id === id && x.size === selectedSize);
-      
       if (item) { item.qty++; } else { cart.push({ id, title, price, image, qty: 1, size: selectedSize }); }
-      
       localStorage.setItem("thomas-cart", JSON.stringify(cart));
       updateHeaderCounts();
       
@@ -282,6 +254,141 @@
       let cart = JSON.parse(localStorage.getItem("thomas-cart") || "[]");
       const countEl = document.querySelector('.header-actions .count');
       if (countEl) countEl.textContent = cart.reduce((s, x) => s + x.qty, 0);
+    }
+
+    // --- ЛОГИКА КОРЗИНЫ (ФОРМА) ---
+    function showDrawer(type){
+      $("#drawerTitle").textContent = type==="cart" ? "Корзина" : "Избранное";
+      
+      const validCart = cart.filter(x => products.find(p => p.id === x.id));
+      const validFavorites = favorites.filter(id => products.find(p => p.id === id));
+      if (validCart.length !== cart.length || validFavorites.length !== favorites.length) {
+        cart = validCart;
+        favorites = validFavorites;
+        save(); 
+      }
+
+      const items = type==="cart" ? cart.map(x=>({...products.find(p=>p.id===x.id), qty:x.qty})) : favorites.map(id=>products.find(p=>p.id===id));
+      
+      let content = "";
+      if(!items.length) {
+        content = '<div class="empty">' + (type==="cart" ? "Ваша корзина пока пуста." : "В избранном пока ничего нет.") + '</div>';
+      } else {
+        content = `<div class="drawer-carousel">` + items.map(p=>`
+          <div class="drawer-item">
+            <img src="${p.image}" alt="">
+            <div style="flex: 1;">
+              <strong>${p.title}</strong>
+              <small>${money(p.price)}${type==="cart" ? " · Количество: " + p.qty : ""}</small>
+              ${type==="favorites" ? `<small><button class="remove" data-add="${p.id}">В корзину +</button></small>` : ""}
+            </div>
+            <button class="remove" data-remove="${p.id}" data-type="${type}">Удалить</button>
+          </div>`).join("") + `</div>`;
+      }
+      
+      if(type==="cart" && items.length){ 
+        const total = items.reduce((s,p)=>s+p.price*p.qty,0); 
+        const itemsString = items.map(i=>`${i.title} (${i.qty} шт.)`).join(', ');
+        
+        content += `
+          <div class="drawer-total"><span>Итого</span><strong>${money(total)}</strong></div>
+          <div id="checkoutStep1"><button class="button-dark" style="width:100%" onclick="showCheckoutForm(${total})">Оформить заказ</button></div>
+          
+          <div id="checkoutStep2" style="display:none; margin-top: 20px;">
+            <p style="font-size: 11px; margin-bottom: 15px;">Введите ваши данные для связи:</p>
+            <input type="text" id="orderName" placeholder="Ваше имя" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid #ccc; font-family:inherit; font-size:12px;">
+            
+            <input type="tel" id="orderPhone" placeholder="+7 (___) ___-__-__" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ccc; font-family:inherit; font-size:12px;" oninput="formatPhone(this)">
+            
+            <div style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 15px;">
+              <input type="checkbox" id="agreeCheckbox" style="margin-top: 2px; cursor: pointer;" onchange="toggleSubmitBtn()">
+              <label for="agreeCheckbox" style="font-size: 10px; color: #555; line-height: 1.4; cursor: pointer;">
+                Я согласен на обработку персональных данных
+              </label>
+            </div>
+            
+            <button class="button-dark" style="width:100%; opacity: 0.5; cursor: not-allowed;" id="submitOrderBtn" disabled onclick="submitOrder(${total}, '${itemsString}')">Подтвердить заказ</button>
+            
+            <button style="width:100%; background:none; border:none; margin-top:15px; font-size:10px; text-decoration:underline; cursor:pointer;" onclick="document.getElementById('checkoutStep1').style.display='block'; document.getElementById('checkoutStep2').style.display='none';">Отмена</button>
+          </div>
+        `; 
+      }
+      
+      $("#drawerContent").innerHTML = content; 
+      $("#drawer").classList.add("open"); 
+      $("#backdrop").classList.add("show");
+    }
+    function closeDrawer(){$("#drawer").classList.remove("open");$("#backdrop").classList.remove("show")}
+    function showCheckoutForm(total) { document.getElementById('checkoutStep1').style.display = 'none'; document.getElementById('checkoutStep2').style.display = 'block'; }
+
+    function formatPhone(input) {
+      let value = input.value.replace(/\D/g, '');
+      if (value.startsWith('8')) value = '7' + value.slice(1);
+      if (!value.startsWith('7') && value.length > 0) value = '7' + value;
+      let formatted = '+7';
+      if (value.length > 1) formatted += ' (' + value.substring(1, 4);
+      if (value.length >= 5) formatted += ') ' + value.substring(4, 7);
+      if (value.length >= 8) formatted += '-' + value.substring(7, 9);
+      if (value.length >= 10) formatted += '-' + value.substring(9, 11);
+      input.value = formatted;
+    }
+
+    function toggleSubmitBtn() {
+      const checkbox = document.getElementById('agreeCheckbox');
+      const btn = document.getElementById('submitOrderBtn');
+      if (checkbox.checked) {
+        btn.disabled = false;
+        btn.style.opacity = '1';
+        btn.style.cursor = 'pointer';
+      } else {
+        btn.disabled = true;
+        btn.style.opacity = '0.5';
+        btn.style.cursor = 'not-allowed';
+      }
+    }
+
+    function submitOrder(total, itemsString) {
+      const name = document.getElementById('orderName').value.trim();
+      const phone = document.getElementById('orderPhone').value.trim();
+      const agree = document.getElementById('agreeCheckbox').checked;
+
+      if (!name || !phone) { toast("Пожалуйста, заполните имя и телефон"); return; }
+      if (!agree) { toast("Необходимо согласие на обработку данных"); return; }
+
+      const digits = phone.replace(/\D/g, '');
+      if (digits.length !== 11 || !digits.startsWith('7')) {
+        toast("Введите корректный номер телефона (например, +7 999 123-45-67)");
+        return;
+      }
+
+      const btn = document.getElementById('submitOrderBtn'); 
+      btn.textContent = "Отправка..."; btn.disabled = true;
+
+      const orderId = "TH-" + Math.floor(Math.random() * 90000 + 10000);
+      const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzY3P_88mip-rZratdhJSTv6sA5HhdUnj79RzrgS87h9WGGdV1OitekW6KkAEWrCq8L3A/exec"; 
+
+      const formData = new URLSearchParams();
+      formData.append('orderId', orderId);
+      formData.append('name', name);
+      formData.append('phone', phone);
+      formData.append('items', itemsString);
+      formData.append('total', total);
+
+      fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors', 
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        body: formData
+      })
+      .then(() => {
+        cart = []; save(); closeDrawer(); toast(`Спасибо, ${name}! Заказ ${orderId} принят.`);
+      })
+      .catch(error => {
+        console.error('Ошибка:', error);
+        toast("Произошла ошибка при отправке.");
+        btn.textContent = "Подтвердить заказ"; 
+        btn.disabled = false;
+      });
     }
 
     loadProduct();
