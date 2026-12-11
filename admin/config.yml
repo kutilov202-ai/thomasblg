@@ -49,6 +49,11 @@ collections:
     folder: "content/outerwear_jackets"
     create: true
     fields: *product_fields
+  - name: "outerwear_down"
+    label: "Верхняя одежда: Пуховики"
+    folder: "content/outerwear_down"
+    create: true
+    fields: *product_fields
 
   - name: "outerwear_coats"
     label: "Верхняя одежда: Шубы"
