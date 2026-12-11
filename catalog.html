@@ -71,8 +71,13 @@
     display: flex; 
     flex-direction: column; 
     box-shadow: 5px 0 20px rgba(0,0,0,0.1); 
+    /* Убираем скроллбар для самой шторки */
+    scrollbar-width: none; 
+    -ms-overflow-style: none; 
   }
+  .catalog-sidebar::-webkit-scrollbar { display: none; }
   .catalog-sidebar.open { left: 0; }
+  
   .sidebar-head { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
   .sidebar-head h3 { font-family: var(--serif); font-size: 24px; margin: 0; font-weight: 400; }
   .close-btn { border: 0; background: none; font-size: 26px; cursor: pointer; color: #171715; outline: none; }
@@ -84,7 +89,7 @@
     flex: 1; 
     scrollbar-width: none; 
     -ms-overflow-style: none; 
-    -webkit-overflow-scrolling: touch;
+    -webkit-overflow-scrolling: touch; /* Плавный скролл на iPhone */
   }
   .sidebar-content::-webkit-scrollbar { display: none; }
   
@@ -108,18 +113,16 @@
   .group-toggle span { font-size: 18px; font-weight: 300; transition: transform 0.3s; }
   .group-toggle.active span { transform: rotate(45deg); }
   
+  /* Скрываем ссылки по умолчанию */
   .group-links { 
     display: none; 
     flex-direction: column; 
     padding-bottom: 15px; 
     gap: 10px; 
-    max-height: 250px; 
-    overflow-y: auto; 
-    scrollbar-width: none;
-    -ms-overflow-style: none;
   }
-  .group-links::-webkit-scrollbar { display: none; }
-  .group-links.show { display: flex; }
+  .group-links.active { 
+    display: flex; 
+  }
   .group-links a { font-size: 11px; color: #666; text-decoration: none; padding-left: 15px; padding-top: 5px; padding-bottom: 5px;}
   .group-links a:hover { color: #000; }
 
@@ -128,7 +131,7 @@
     .nav{display:none}.brand{font-size:26px}.header-actions .icon-btn svg { width: 22px; height: 22px; }
     .products{grid-template-columns:repeat(2,1fr)}
     
-    /* Для мобильных, кнопка открытия каталога */
+    /* Кнопка для мобильной версии */
     .mobile-menu{display:block; border:0; background:none; padding:0; color: #171715 !important; cursor: pointer;}
   }
   @media(min-width: 851px) { .mobile-menu { display: none; } }
@@ -375,8 +378,8 @@ document.querySelectorAll('.group-toggle').forEach(btn => {
   btn.onclick = function() {
     this.classList.toggle('active');
     const links = this.nextElementSibling;
-    // Меняем класс show, а не стиль напрямую
-    links.classList.toggle('show'); 
+    // Добавляем/убираем класс active для отображения
+    links.classList.toggle('active');
   };
 });
 
