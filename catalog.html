@@ -60,20 +60,8 @@
   .catalog-sidebar-backdrop.show { opacity: 1; visibility: visible; }
   
   .catalog-sidebar { 
-    position: fixed; 
-    left: -100%; 
-    top: 0; 
-    height: 100%; 
-    width: min(320px, 85%); 
-    background: #fff; 
-    z-index: 101; 
-    transition: 0.3s ease-in-out; 
-    display: flex; 
-    flex-direction: column; 
-    box-shadow: 5px 0 20px rgba(0,0,0,0.1); 
-    /* Убираем скроллбар для самой шторки */
-    scrollbar-width: none; 
-    -ms-overflow-style: none; 
+    position: fixed; left: -100%; top: 0; height: 100%; width: min(320px, 85%); background: #fff; z-index: 101; transition: 0.3s ease-in-out; display: flex; flex-direction: column; box-shadow: 5px 0 20px rgba(0,0,0,0.1); 
+    scrollbar-width: none; -ms-overflow-style: none; 
   }
   .catalog-sidebar::-webkit-scrollbar { display: none; }
   .catalog-sidebar.open { left: 0; }
@@ -82,47 +70,16 @@
   .sidebar-head h3 { font-family: var(--serif); font-size: 24px; margin: 0; font-weight: 400; }
   .close-btn { border: 0; background: none; font-size: 26px; cursor: pointer; color: #171715; outline: none; }
   
-  /* Область с категориями (без ползунка) */
-  .sidebar-content { 
-    padding: 20px; 
-    overflow-y: auto; 
-    flex: 1; 
-    scrollbar-width: none; 
-    -ms-overflow-style: none; 
-    -webkit-overflow-scrolling: touch; /* Плавный скролл на iPhone */
-  }
+  .sidebar-content { padding: 20px; overflow-y: auto; flex: 1; scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; }
   .sidebar-content::-webkit-scrollbar { display: none; }
   
   .sidebar-group { border-bottom: 1px solid var(--line); margin-bottom: 5px; }
-  .group-toggle { 
-    width: 100%; 
-    text-align: left; 
-    background: none; 
-    border: none; 
-    padding: 15px 0; 
-    font-size: 13px; 
-    font-weight: 500; 
-    display: flex; 
-    justify-content: space-between; 
-    align-items: center; 
-    cursor: pointer; 
-    font-family: inherit; 
-    color: inherit; 
-    outline: none; 
-  }
+  .group-toggle { width: 100%; text-align: left; background: none; border: none; padding: 15px 0; font-size: 13px; font-weight: 500; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-family: inherit; color: inherit; outline: none; }
   .group-toggle span { font-size: 18px; font-weight: 300; transition: transform 0.3s; }
   .group-toggle.active span { transform: rotate(45deg); }
   
-  /* Скрываем ссылки по умолчанию */
-  .group-links { 
-    display: none; 
-    flex-direction: column; 
-    padding-bottom: 15px; 
-    gap: 10px; 
-  }
-  .group-links.active { 
-    display: flex; 
-  }
+  .group-links { display: none; flex-direction: column; padding-bottom: 15px; gap: 10px; }
+  .group-links.active { display: flex; }
   .group-links a { font-size: 11px; color: #666; text-decoration: none; padding-left: 15px; padding-top: 5px; padding-bottom: 5px;}
   .group-links a:hover { color: #000; }
 
@@ -131,7 +88,6 @@
     .nav{display:none}.brand{font-size:26px}.header-actions .icon-btn svg { width: 22px; height: 22px; }
     .products{grid-template-columns:repeat(2,1fr)}
     
-    /* Кнопка для мобильной версии */
     .mobile-menu{display:block; border:0; background:none; padding:0; color: #171715 !important; cursor: pointer;}
   }
   @media(min-width: 851px) { .mobile-menu { display: none; } }
@@ -144,7 +100,6 @@
 
 <header>
   <div class="header-inner">
-    <!-- Кнопка для мобильной версии -->
     <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">
       <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#171715" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
     </button>
@@ -187,6 +142,7 @@
       <div class="group-links">
         <a href="catalog.html?category=outerwear_jackets">Куртки</a>
         <a href="catalog.html?category=outerwear_coats">Шубы</a>
+        <a href="catalog.html?category=outerwear_down">Пуховики</a> <!-- НОВЫЙ КЛАСТЕР -->
       </div>
     </div>
 
@@ -256,7 +212,7 @@ const currentCategory = urlParams.get('category') || 'women_everyday';
 
 const titles = {
   'women_everyday': 'Одежда на каждый день', 'women_weekend': 'Одежда выходного дня', 'women_pants': 'Брюки', 'women_jeans': 'Джинсы', 'women_sport': 'Спорт',
-  'outerwear_jackets': 'Куртки', 'outerwear_coats': 'Шубы',
+  'outerwear_jackets': 'Куртки', 'outerwear_coats': 'Шубы', 'outerwear_down': 'Пуховики', // НОВЫЙ КЛАСТЕР
   'shoes_winter': 'Зимняя обувь', 'shoes_spring': 'Весна', 'shoes_summer': 'Лето', 'shoes_autumn': 'Осень',
   'bags_leather': 'Сумки из натуральной кожи', 'bags_textile': 'Текстиль', 'bags_suitcases': 'Чемоданы',
   'accessories': 'Аксессуары'
@@ -307,7 +263,18 @@ function toggleFavorite(id){ favorites = favorites.includes(id) ? favorites.filt
 
 function showDrawer(type){
   $("#drawerTitle").textContent = type==="cart" ? "Корзина" : "Избранное";
-  const items = type==="cart" ? cart.map(x=>({...products.find(p=>p.id===x.id), qty:x.qty})).filter(x=>x.id) : favorites.map(id=>products.find(p=>p.id===id)).filter(Boolean);
+  
+  // ФИЛЬТРАЦИЯ БИТЫХ ID
+  const validCart = cart.filter(x => products.find(p => p.id === x.id));
+  const validFavorites = favorites.filter(id => products.find(p => p.id === id));
+  if (validCart.length !== cart.length || validFavorites.length !== favorites.length) {
+    cart = validCart;
+    favorites = validFavorites;
+    save();
+  }
+
+  const items = type==="cart" ? cart.map(x=>({...products.find(p=>p.id===x.id), qty:x.qty})) : favorites.map(id=>products.find(p=>p.id===id));
+  
   let content = "";
   if(!items.length) content = '<div class="empty">' + (type==="cart" ? "Ваша корзина пока пуста." : "В избранном пока ничего нет.") + '</div>';
   else content = items.map(p=>`<div class="drawer-item"><img src="${p.image}" alt=""><div><strong>${p.title}</strong><small>${money(p.price)}${type==="cart"?" · Количество: "+p.qty:""}</small>${type==="favorites"?`<small><button class="remove" data-add="${p.id}">В корзину +</button></small>`:""}</div><button class="remove" data-remove="${p.id}" data-type="${type}">Удалить</button></div>`).join("");
@@ -377,9 +344,7 @@ backdrop.onclick = () => { sidebar.classList.remove('open'); backdrop.classList.
 document.querySelectorAll('.group-toggle').forEach(btn => {
   btn.onclick = function() {
     this.classList.toggle('active');
-    const links = this.nextElementSibling;
-    // Добавляем/убираем класс active для отображения
-    links.classList.toggle('active');
+    this.nextElementSibling.classList.toggle('active');
   };
 });
 
