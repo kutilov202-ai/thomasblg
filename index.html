@@ -40,7 +40,7 @@
     .button-light,.button-dark{display:inline-flex;align-items:center;justify-content:center;padding:15px 26px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;border:1px solid white;transition:.25s;text-align:center}
     .button-light{color:#fff}.button-light:hover{background:#fff;color:#222}.button-dark{background:#1e1e1c;color:white;border-color:#1e1e1c}.button-dark:hover{background:#fff;color:#1e1e1c}
     
-    /* Стильная анимированная кнопка */
+    /* --- АНИМИРОВАННАЯ КНОПКА (ВАРИАНТ 5) --- */
     .hero-btn-animated {
       position: relative;
       display: inline-flex;
@@ -49,35 +49,41 @@
       padding: 20px 40px;
       background: transparent;
       color: #fff;
-      border: 1px solid rgba(255,255,255,0.4);
+      border: 1px solid rgba(255,255,255,0.2);
       font-size: 11px;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       text-decoration: none;
       overflow: hidden;
-      transition: border-color 0.3s, box-shadow 0.3s;
       backdrop-filter: blur(5px);
       font-weight: 500;
+      transition: border-color 0.3s, background 0.3s;
+      margin-top: 10px;
     }
     .hero-btn-animated:hover {
-      border-color: rgba(255,255,255,0.8);
-      box-shadow: 0 0 20px rgba(255,255,255,0.1);
-    }
-    .hero-btn-animated::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -100%;
-      width: 100%;
-      height: 100%;
-      background: linear-gradient(90deg, transparent, rgba(158, 75, 70, 0.6), transparent);
-      transition: left 0.6s ease;
-      z-index: 0;
-    }
-    .hero-btn-animated:hover::before {
-      left: 100%;
+      background: rgba(255,255,255,0.05);
+      border-color: rgba(255,255,255,0.6);
     }
     
+    /* Постоянная анимация бегающей линии */
+    .hero-btn-animated::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0%;
+      height: 1px;
+      background: #fff;
+      transform: translateX(-50%);
+      animation: lineExpand 3s infinite ease-in-out;
+    }
+
+    @keyframes lineExpand {
+      0% { width: 0%; opacity: 0.5; }
+      50% { width: 100%; opacity: 1; }
+      100% { width: 0%; opacity: 0.5; }
+    }
+
     .section{padding:105px 5.2%;max-width:1600px;margin:auto}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:38px}
     .section-kicker{font-size:9px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}.section h2{font-family:var(--serif);font-size:clamp(31px,4vw,48px);font-weight:400;margin:12px 0 0}
     .text-link{font-size:9px;letter-spacing:.13em;text-transform:uppercase;border-bottom:1px solid #999;padding-bottom:7px; display: inline-flex; align-items: center; color: #171715 !important;}
@@ -207,6 +213,7 @@
         font-size: 10px;
         width: 100%;
         text-align: center;
+        margin-top: 30px; /* ОПУСКАЕМ КНОПКУ НИЖЕ НА МОБИЛЬНЫХ */
       }
     }
   </style>
@@ -298,7 +305,6 @@
         <h1 id="heroTitle">Стиль,<br>который остаётся.</h1>
         <p id="heroText">THOMAS — это больше, чем одежда. Это забота о вашей уверенности и красоте в каждом дне. Откройте для себя гардероб, который подчеркивает вашу уникальность.</p>
         
-        <!-- НОВАЯ АНИМИРОВАННАЯ КНОПКА -->
         <a href="#categories" class="hero-btn-animated">
           При заказе на сайте действует персональная скидка
         </a>
@@ -308,7 +314,6 @@
     <section class="section" id="bestsellers">
       <div class="section-head">
         <div><div class="section-kicker">Выбор THOMAS</div><h2>Новинки</h2></div>
-        <!-- УБРАНА КНОПКА "СМОТРЕТЬ КАТАЛОГ" -->
       </div>
       <div class="product-carousel" id="featuredProducts"></div>
     </section>
