@@ -172,7 +172,6 @@
       .hero-copy { top: 15%; transform: none; } 
 
       .carousel-btn { display: none; } 
-      /* Мобильная карусель (сохраняем пропорции) */
       .category-carousel .category-tile { flex: 0 0 85%; aspect-ratio: 3/4; }
     }
 
@@ -297,7 +296,7 @@
       <div class="editorial-copy">
         <div class="section-kicker">Философия бренда</div><h2 id="aboutTitle">Меньше,<br>но лучше.</h2>
         <p id="aboutText">THOMAS — это современный взгляд на гардероб. Мы выбираем чистые линии, тактильные материалы и универсальные вещи, которые становятся частью вашей личной истории.</p>
-        <a class="text-link" href="#contacts">Узнать больше <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        <a class="text-link" href="#contacts">Узнать больше <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M7 7H7M17 7V17"/></svg></a>
       </div>
     </section>
 
@@ -377,9 +376,11 @@ function updateCounts(){$("#cartCount").textContent=cart.reduce((s,x)=>s+x.qty,0
 
 function productCard(p){
   const liked=favorites.includes(p.id);
+  const imgSrc = p.image && p.image !== '/thomasblg/images/' ? p.image : 'https://via.placeholder.com/300x400?text=No+Image';
+  
   return `<article class="product-card">
     <div class="product-photo">
-      <img loading="lazy" src="${p.image}" alt="${p.title}">
+      <img loading="lazy" src="${imgSrc}" alt="${p.title}" onerror="this.src='https://via.placeholder.com/300x400?text=No+Image'">
       <div class="product-desc-overlay"><p>${p.description || 'Изысканный дизайн и премиальные материалы.'}</p></div>
       <button class="heart ${liked?"active":""}" data-fav="${p.id}" aria-label="В избранное">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
@@ -547,35 +548,47 @@ const carousel = document.getElementById('categoryCarousel');
 document.getElementById('carouselPrev').onclick = () => { carousel.scrollBy({ left: -300, behavior: 'smooth' }); };
 document.getElementById('carouselNext').onclick = () => { carousel.scrollBy({ left: 300, behavior: 'smooth' }); };
 
+// НОВЫЙ КОД ЗАГРУЗКИ (БЕЗ ЛИМИТОВ GITHUB API)
 async function loadCmsProducts(){
  const repo="kutilov202-ai/thomasblg", branch="main";
- const categories=["outerwear","women","accessories", "women_everyday", "women_weekend", "women_pants", "women_jeans", "women_sport", "outerwear_jackets", "outerwear_coats", "outerwear_down", "shoes_winter", "shoes_spring", "shoes_summer", "shoes_autumn", "bags_leather", "bags_textile", "bags_suitcases"];
  const newArrivals=[]; 
  
- for(const category of categories){
-   try{
-     const r=await fetch(`https://api.github.com/repos/${repo}/contents/content/${category}?ref=${branch}`);
-     if(!r.ok) continue;
-     const files=await r.json();
-     for(const f of files){
-       if(!f.name.endsWith(".md")) continue;
-       const raw=await fetch(f.download_url);
-       if(!raw.ok) continue;
-       const md=await raw.text();
-       const match=md.match(/^---\s*\n([\s\S]*?)\n---/);
-       if(!match) continue;
-       const fm=match[1];
-       const get=k=>{const m=fm.match(new RegExp("^"+k+":\\s*(.*)$","m"));return m?m[1].replace(/^['"]|['"]$/g,""):""};
-       const title=get("title"),price=Number(get("price")),description=get("description"),imagePath=get("image");
-       const isNew = get("is_new") === "true"; 
-       let finalImg = "";
-       if (imagePath) { const fileName = imagePath.split('/').pop(); finalImg = `/thomasblg/images/${fileName}`; }
-       if(title && price && isNew) {
-           newArrivals.push({id:`${category}-${f.name}`,title,price,category,description,image:finalImg});
-       }
+ try {
+   // 1. Загружаем список файлов из нового index.json
+   const indexRes = await fetch(`https://raw.githubusercontent.com/${repo}/${branch}/content/index.json?t=${Date.now()}`);
+   if (!indexRes.ok) throw new Error("Не удалось загрузить список файлов");
+   const allFiles = await indexRes.json();
+   
+   // 2. Загружаем каждый файл и ищем те, где is_new = true
+   for (const filePath of allFiles) {
+     if (!filePath.endsWith(".md")) continue;
+     if (!filePath.startsWith("content/women") && !filePath.startsWith("content/outerwear") && !filePath.startsWith("content/shoes") && !filePath.startsWith("content/bags") && !filePath.startsWith("content/accessories")) continue;
+
+     const rawRes = await fetch(`https://raw.githubusercontent.com/${repo}/${branch}/${filePath}?t=${Date.now()}`);
+     if (!rawRes.ok) continue;
+     const md = await rawRes.text();
+     
+     const match = md.match(/^---\s*\n([\s\S]*?)\n---/);
+     if (!match) continue;
+     
+     const fm = match[1];
+     const get = k => { const m = fm.match(new RegExp("^"+k+":\\s*(.*)$","m")); return m ? m[1].replace(/^['"]|['"]$/g, "") : ""; };
+     
+     const title=get("title"), price=Number(get("price")), description=get("description"), imagePath=get("image");
+     const isNew = get("is_new") === "true"; 
+     
+     let finalImg = "";
+     if (imagePath) { const fileName = imagePath.split('/').pop(); finalImg = `/thomasblg/images/${fileName}`; }
+     
+     if(title && price && isNew) {
+         const category = filePath.split('/')[1]; 
+         newArrivals.push({id:`${category}-${filePath.split('/').pop()}`, title, price, category, description, image:finalImg});
      }
-   }catch(err){console.warn("CMS unavailable",err)}
+   }
+ } catch(err) {
+   console.warn("Ошибка CMS:", err);
  }
+ 
  products = newArrivals;
  render();
 }
