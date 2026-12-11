@@ -12,6 +12,8 @@ collections:
     label: "Женская: На каждый день"
     folder: "content/women_everyday"
     create: true
+    identifier_field: title
+    slug: "{{slug}}"
     fields: &product_fields
       - { label: "Название", name: "title", widget: "string" }
       - { label: "Цена", name: "price", widget: "number" }
@@ -23,24 +25,32 @@ collections:
     label: "Женская: Выходного дня"
     folder: "content/women_weekend"
     create: true
+    identifier_field: title
+    slug: "{{slug}}"
     fields: *product_fields
 
   - name: "women_pants"
     label: "Женская: Брюки"
     folder: "content/women_pants"
     create: true
+    identifier_field: title
+    slug: "{{slug}}"
     fields: *product_fields
 
   - name: "women_jeans"
     label: "Женская: Джинсы"
     folder: "content/women_jeans"
     create: true
+    identifier_field: title
+    slug: "{{slug}}"
     fields: *product_fields
 
   - name: "women_sport"
     label: "Женская: Спорт"
     folder: "content/women_sport"
     create: true
+    identifier_field: title
+    slug: "{{slug}}"
     fields: *product_fields
 
   # ВЕРХНЯЯ ОДЕЖДА
@@ -48,17 +58,24 @@ collections:
     label: "Верхняя одежда: Куртки"
     folder: "content/outerwear_jackets"
     create: true
-    fields: *product_fields
-  - name: "outerwear_down"
-    label: "Верхняя одежда: Пуховики"
-    folder: "content/outerwear_down"
-    create: true
+    identifier_field: title
+    slug: "{{slug}}"
     fields: *product_fields
 
   - name: "outerwear_coats"
     label: "Верхняя одежда: Шубы"
     folder: "content/outerwear_coats"
     create: true
+    identifier_field: title
+    slug: "{{slug}}"
+    fields: *product_fields
+
+  - name: "outerwear_down"
+    label: "Верхняя одежда: Пуховики"
+    folder: "content/outerwear_down"
+    create: true
+    identifier_field: title
+    slug: "{{slug}}"
     fields: *product_fields
 
   # ОБУВЬ
@@ -66,24 +83,32 @@ collections:
     label: "Обувь: Зима"
     folder: "content/shoes_winter"
     create: true
+    identifier_field: title
+    slug: "{{slug}}"
     fields: *product_fields
 
   - name: "shoes_spring"
     label: "Обувь: Весна"
     folder: "content/shoes_spring"
     create: true
+    identifier_field: title
+    slug: "{{slug}}"
     fields: *product_fields
 
   - name: "shoes_summer"
     label: "Обувь: Лето"
     folder: "content/shoes_summer"
     create: true
+    identifier_field: title
+    slug: "{{slug}}"
     fields: *product_fields
 
   - name: "shoes_autumn"
     label: "Обувь: Осень"
     folder: "content/shoes_autumn"
     create: true
+    identifier_field: title
+    slug: "{{slug}}"
     fields: *product_fields
 
   # СУМКИ
@@ -91,18 +116,24 @@ collections:
     label: "Сумки: Натуральная кожа"
     folder: "content/bags_leather"
     create: true
+    identifier_field: title
+    slug: "{{slug}}"
     fields: *product_fields
 
   - name: "bags_textile"
     label: "Сумки: Текстиль"
     folder: "content/bags_textile"
     create: true
+    identifier_field: title
+    slug: "{{slug}}"
     fields: *product_fields
 
   - name: "bags_suitcases"
     label: "Сумки: Чемоданы"
     folder: "content/bags_suitcases"
     create: true
+    identifier_field: title
+    slug: "{{slug}}"
     fields: *product_fields
 
   # АКСЕССУАРЫ (без кластеров)
@@ -110,4 +141,6 @@ collections:
     label: "Аксессуары"
     folder: "content/accessories"
     create: true
+    identifier_field: title
+    slug: "{{slug}}"
     fields: *product_fields
