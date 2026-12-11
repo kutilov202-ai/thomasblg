@@ -114,12 +114,11 @@
     .footer-brand{font-family:var(--serif);font-size:28px;letter-spacing:.2em}.footer-col strong{display:block;font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:18px}
     .footer-col a,.footer-col p{display:block;font-size:10px;color:#686761;margin:0 0 12px}.copyright{max-width:1500px;margin:55px auto 0;border-top:1px solid var(--line);padding-top:20px;font-size:8px;color:#888;letter-spacing:.1em}
     
-    /* КОРЗИНА (ВЕРТИКАЛЬНЫЙ СПИСОК) */
+    /* КОРЗИНА */
     .drawer-backdrop{position:fixed;inset:0;background:#0006;z-index:40;opacity:0;visibility:hidden;transition:.25s}.drawer-backdrop.show{opacity:1;visibility:visible}
     .drawer{position:fixed;z-index:41;right:0;top:0;height:100%;width:min(440px,100%);background:#fff;transform:translateX(100%);transition:.3s;padding:28px;overflow:auto}.drawer.open{transform:translateX(0)}
     .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px}.drawer-head h3{font-family:var(--serif);font-size:27px;font-weight:400;margin:0}.close{border:0;background:none;font-size:23px; color: #171715 !important; outline: none;}
     
-    /* Вертикальный список товаров */
     .drawer-carousel { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; }
     
     .drawer-item {
@@ -145,17 +144,24 @@
       flex-shrink: 0;
     }
     
-    .drawer-item .remove-btn {
-      background: none; border: none; cursor: pointer; padding: 5px; outline: none;
-      color: #888; display: flex; align-items: center; justify-content: center;
+    /* Блок с количеством (+ / -) */
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
     }
-    .drawer-item .remove-btn:hover { color: #d00; }
-    .drawer-item .remove-btn svg { width: 20px; height: 20px; stroke: currentColor; }
+    .qty-btn {
+      width: 24px; height: 24px; border: 1px solid #ccc; background: none;
+      display: flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 14px; color: #171715; transition: 0.2s;
+    }
+    .qty-btn:hover { background: #f0f0f0; }
+    .qty-value { font-size: 12px; min-width: 15px; text-align: center; }
 
     .drawer-total{display:flex;justify-content:space-between;margin:24px 0;font-size:14px;font-weight:500}.drawer-note{font-size:10px;color:var(--muted);line-height:1.8}
     .empty{padding:40px 0;color:var(--muted);font-size:11px;text-align:center}
     
-    /* Красивая кнопка "Подтвердить заказ" */
     .checkout-btn {
       display: inline-flex; align-items: center; justify-content: center; width: 100%;
       padding: 16px; background: #1e1e1c; color: white; border: 1px solid #1e1e1c;
@@ -167,6 +173,7 @@
 
     .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#222;color:white;padding:13px 20px;font-size:10px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:.25s;z-index:60}.toast.show{opacity:1;transform:translate(-50%,0)}
 
+    /* Шторка каталога */
     .catalog-sidebar-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; opacity: 0; visibility: hidden; transition: 0.3s; }
     .catalog-sidebar-backdrop.show { opacity: 1; visibility: visible; }
     
@@ -191,6 +198,7 @@
     .group-links a { font-size: 11px; color: #666; text-decoration: none; padding-left: 15px; padding-top: 5px; padding-bottom: 5px;}
     .group-links a:hover { color: #000; }
 
+    /* --- МОБИЛЬНАЯ ВЕРСИЯ (ИСПРАВЛЕНА ЦЕНТРОВКА) --- */
     @media(max-width: 850px){
       .header-inner{height:70px;padding:0 4%;grid-template-columns:auto 1fr auto}
       .nav{display:none}.mobile-menu{display:block}.brand{font-size:26px}
@@ -199,9 +207,16 @@
       .editorial{grid-template-columns:1fr}.editorial img{min-height:430px;max-height:560px}.editorial-copy{padding:55px 8%}
       .hero{height:70vh;min-height:540px}
       
-      /* Мобильная центровка */
-      .hero-copy { left: 50%; top: 50%; transform: translate(-50%, -50%); align-items: center; text-align: center; width: 90%; }
-      .hero p { margin: 25px auto 0 auto; }
+      /* Возвращаем текст влево, но центрируем по вертикали */
+      .hero-copy { 
+        left: 6%; 
+        top: 50%; 
+        transform: translateY(-50%); 
+        align-items: flex-start; 
+        text-align: left; 
+        width: 90%; 
+      }
+      .hero p { margin: 25px 0 0 0; }
       
       .product-carousel .product-card { flex: 0 0 85%; aspect-ratio: 3/4; }
       .carousel-btn { display: none; } 
@@ -470,12 +485,15 @@ function showDrawer(type){
       <div class="drawer-item">
         <div class="drawer-item-info">
           <strong>${p.title}</strong>
-          <small>${money(p.price)}${type==="cart" ? " · Количество: " + p.qty : ""}</small>
+          <small>${money(p.price)}</small>
+          ${type==="cart" ? `
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="updateQty('${p.id}', -1)">-</button>
+            <span class="qty-value">${p.qty}</span>
+            <button class="qty-btn" onclick="updateQty('${p.id}', 1)">+</button>
+          </div>` : ""}
         </div>
         <img src="${p.image}" alt="">
-        <button class="remove-btn" data-remove="${p.id}" data-type="${type}" aria-label="Удалить">
-          <svg viewBox="0 0 24 24" fill="none" stroke-width="2"><path d="M3 6h18M19 6v14a2 2 0 01-2 2H7a2 2 0 01-2-2V6m3 0V4a2 2 0 012-2h4a2 2 0 012 2v2M10 11v6M14 11v6"/></svg>
-        </button>
       </div>`).join("") + `</div>`;
   }
   
@@ -516,6 +534,19 @@ function closeDrawer(){$("#drawer").classList.remove("open");$("#backdrop").clas
 function showCheckoutForm(total) {
   document.getElementById('checkoutStep1').style.display = 'none';
   document.getElementById('checkoutStep2').style.display = 'block';
+}
+
+function updateQty(id, change) {
+  const item = cart.find(x => x.id === id);
+  if (!item) return;
+  
+  item.qty += change;
+  if (item.qty <= 0) {
+    cart = cart.filter(x => x.id !== id);
+  }
+  
+  save();
+  showDrawer("cart"); // Обновляем корзину
 }
 
 function formatPhone(input) {
