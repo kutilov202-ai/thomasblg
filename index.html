@@ -28,10 +28,6 @@
     .icon-btn{position:relative; padding: 0 !important; border: none; background: none; outline: none;}
     .count{position:absolute;top:-6px;right:-10px;font-size:9px;min-width:16px;height:16px;border-radius:50%;background:#222;color:#fff;display:inline-flex;align-items:center;justify-content:center; border: 1px solid white; pointer-events: none;}
     
-    .menu-wrap{position:relative}.dropdown{display:none;position:absolute;top:42px;left:-18px;background:white;border:1px solid var(--line);min-width:220px;padding:18px 22px;box-shadow:0 14px 35px #0000000c;z-index:30;max-height: 80vh; overflow-y: auto;}
-    .dropdown.open{display:grid;gap:8px}.dropdown a{font-size:10px;letter-spacing:.1em;text-transform:uppercase; color: #171715 !important; padding: 4px 0;}
-    .dropdown a:hover { opacity: 0.6; }
-    .dropdown div.cat-header { padding: 5px 0; font-size: 9px; color: #999; text-transform: uppercase; margin-bottom: 5px; border-bottom: 1px solid #eee; margin-top: 10px; letter-spacing: .1em; }
     .mobile-menu{display:none;border:0;background:none;padding:0; color: #171715 !important;}
     
     .hero{position:relative;min-height:min(690px,76vw);height:calc(100vh - 112px);max-height:790px;background:#dedbd4;overflow:hidden}
@@ -117,14 +113,6 @@
       .hero{height:70vh;min-height:540px}
       .hero-copy { top: 15%; transform: none; } 
 
-      .nav.mobile-open { display: flex; flex-direction: column; position: absolute; top: 100%; left: 0; width: 100%; background: white; padding: 20px 25px; border-bottom: 1px solid var(--line); box-shadow: 0 10px 20px rgba(0,0,0,0.05); z-index: 100; align-items: flex-start; }
-      .nav.mobile-open .menu-wrap { width: 100%; display: flex; flex-direction: column; align-items: flex-start; }
-      .nav.mobile-open .nav a, .nav.mobile-open .nav button { padding: 15px 0; font-size: 14px; width: 100%; display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); }
-      .nav.mobile-open .dropdown { position: static; display: none; box-shadow: none; border: none; padding: 10px 0 10px 15px; width: 100%; max-height: none;}
-      .nav.mobile-open .dropdown.open { display: flex; flex-direction: column; gap: 12px; }
-      .nav.mobile-open .dropdown a { font-size: 12px; color: var(--muted); border-bottom: none; padding: 5px 0; }
-      .nav.mobile-open #catalogToggle[aria-expanded="true"] .icon-chevron { transform: rotate(180deg); }
-
       .carousel-btn { display: none; } 
       .category-carousel .category-tile { flex: 0 0 85%; } 
     }
@@ -138,7 +126,7 @@
       .hero h1{font-size:42px; margin: 15px 0;}.hero p{font-size:11px; margin-bottom: 20px;}
       .section{padding:65px 5%}.section-head{align-items:flex-start; flex-direction:column; gap:15px;}.section h2{font-size:34px}
       .product-grid{grid-template-columns:1fr; gap:30px;}.product-photo{aspect-ratio: 1/1.2;}
-      .category-grid{grid-template-columns:1fr; gap:10px}.category-tile{aspect-ratio:16/9}.category-tile span{font-size:24px; left:20px; bottom:20px}
+      .category-tile{aspect-ratio:16/9}.category-tile span{font-size:24px; left:20px; bottom:20px}
       .newsletter{display:block}.newsletter form{margin-top:25px}
       .footer-top{display:flex; flex-direction:column; gap:35px; text-align:center;}.footer-top>div:first-child{grid-column:1/-1}
       .footer-col a, .footer-col p { margin-bottom: 15px; }.copyright{text-align: center; margin-top: 40px; line-height: 1.6;}
@@ -155,38 +143,9 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#171715" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
       
+      <!-- Новая шапка с кнопкой "Каталог" -->
       <nav class="nav" aria-label="Главное меню">
-        <div class="menu-wrap">
-          <button id="catalogToggle" aria-expanded="false">
-            Каталог <svg class="icon-chevron" viewBox="0 0 24 24" fill="none" stroke="#171715" stroke-width="2"><path d="M6 9l6 6 6-6"/></svg>
-          </button>
-          <div class="dropdown" id="catalogDropdown">
-            <div class="cat-header">Одежда</div>
-            <a href="catalog.html?category=women_everyday">Одежда на каждый день</a>
-            <a href="catalog.html?category=women_weekend">Одежда выходного дня</a>
-            <a href="catalog.html?category=women_pants">Брюки</a>
-            <a href="catalog.html?category=women_jeans">Джинсы</a>
-            <a href="catalog.html?category=women_sport">Спорт</a>
-            
-            <div class="cat-header">Верхняя одежда</div>
-            <a href="catalog.html?category=outerwear_jackets">Куртки</a>
-            <a href="catalog.html?category=outerwear_coats">Шубы</a>
-
-            <div class="cat-header">Обувь</div>
-            <a href="catalog.html?category=shoes_winter">Зима</a>
-            <a href="catalog.html?category=shoes_spring">Весна</a>
-            <a href="catalog.html?category=shoes_summer">Лето</a>
-            <a href="catalog.html?category=shoes_autumn">Осень</a>
-
-            <div class="cat-header">Сумки</div>
-            <a href="catalog.html?category=bags_leather">Натуральная кожа</a>
-            <a href="catalog.html?category=bags_textile">Текстиль</a>
-            <a href="catalog.html?category=bags_suitcases">Чемоданы</a>
-
-            <div class="cat-header">Аксессуары</div>
-            <a href="catalog.html?category=accessories">Все аксессуары</a>
-          </div>
-        </div>
+        <a href="catalog.html">Каталог</a>
         <a href="#about">О бренде</a><a href="#contacts">Контакты</a>
       </nav>
 
@@ -236,7 +195,7 @@
       <div class="section-head"><div><div class="section-kicker">Найдите своё</div><h2>Категории</h2></div></div>
       <div class="carousel-container">
         <button class="carousel-btn prev" id="carouselPrev">&#10094;</button>
-          <div class="category-carousel" id="categoryCarousel">
+        <div class="category-carousel" id="categoryCarousel">
           <a class="category-tile" href="catalog.html?category=women_everyday">
             <img src="https://i.pinimg.com/originals/3b/e8/ef/3be8efb8b3b74c525cc7221c59a0e495.jpg" alt="Одежда на каждый день"><span>Одежда на каждый день</span>
           </a>
@@ -384,8 +343,6 @@ function submitOrder(total, itemsString) {
   btn.disabled = true;
 
   const orderId = "TH-" + Math.floor(Math.random() * 90000 + 10000);
-  
-  // ВАША НОВАЯ ССЫЛКА
   const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzY3P_88mip-rZratdhJSTv6sA5HhdUnj79RzrgS87h9WGGdV1OitekW6KkAEWrCq8L3A/exec"; 
 
   const formData = new URLSearchParams();
@@ -433,26 +390,9 @@ document.addEventListener("click",e=>{
   if(remove){const id=remove.dataset.remove;if(remove.dataset.type==="cart")cart=cart.filter(x=>x.id!==id);else favorites=favorites.filter(x=>x!==id);save();showDrawer(remove.dataset.type)}
 });
 
-$("#catalogToggle").addEventListener("click", function(e) {
-  e.preventDefault();
-  const isOpen = $("#catalogDropdown").classList.toggle("open");
-  this.setAttribute("aria-expanded", isOpen);
-});
-
-document.addEventListener("click",e=>{
-  if(!e.target.closest(".menu-wrap")){
-    $("#catalogDropdown").classList.remove("open");
-    $("#catalogToggle").setAttribute("aria-expanded", "false");
-  }
-});
-
 $("#mobileMenu").onclick = () => {
-  const nav = $(".nav");
-  nav.classList.toggle("mobile-open");
-  if(!nav.classList.contains("mobile-open")) {
-      $("#catalogDropdown").classList.remove("open");
-      $("#catalogToggle").setAttribute("aria-expanded", "false");
-  }
+  // На главной странице гамбургер просто ведет в каталог
+  window.location.href = 'catalog.html';
 };
 
 $("#cartButton").onclick=()=>showDrawer("cart");
