@@ -27,9 +27,16 @@
     
     /* Карусель фото */
     .product-gallery { display: flex; flex-direction: column; }
+    .gallery-wrapper { position: relative; }
     .gallery-carousel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 0; background: var(--warm); aspect-ratio: 3/4; }
     .gallery-carousel::-webkit-scrollbar { display: none; }
     .gallery-carousel img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
+
+    /* Стрелки для карусели в карточке */
+    .gallery-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 40px; height: 40px; background: rgba(255,255,255,0.8); border: 1px solid #ccc; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; z-index: 10; transition: 0.2s; font-size: 16px; color: #171715; }
+    .gallery-nav:hover { background: #fff; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+    .gallery-nav.prev { left: 15px; }
+    .gallery-nav.next { right: 15px; }
 
     /* Информация */
     .product-details { display: flex; flex-direction: column; }
@@ -98,6 +105,7 @@
       .product-page { grid-template-columns: 1fr; gap: 30px; margin: 20px auto; padding: 0 4%; }
       .gallery-carousel { aspect-ratio: 1/1.2; }
       .product-details h1 { font-size: 28px; }
+      .gallery-nav { display: none; } /* Скрываем на мобильных, там свайп */
     }
   </style>
 </head>
@@ -200,7 +208,11 @@
 
         document.getElementById('productPage').innerHTML = `
           <div class="product-gallery">
-            <div class="gallery-carousel">${galleryHtml}</div>
+            <div class="gallery-wrapper">
+              <div class="gallery-carousel" id="galleryCarousel">${galleryHtml}</div>
+              <button class="gallery-nav prev" onclick="scrollGallery(-1)">&#10094;</button>
+              <button class="gallery-nav next" onclick="scrollGallery(1)">&#10095;</button>
+            </div>
           </div>
           
           <div class="product-details">
@@ -229,6 +241,13 @@
       btn.classList.toggle('active');
       const content = btn.nextElementSibling;
       content.classList.toggle('open');
+    }
+
+    function scrollGallery(dir) {
+      const carousel = document.getElementById('galleryCarousel');
+      if (!carousel) return;
+      const width = carousel.clientWidth;
+      carousel.scrollBy({ left: width * dir, behavior: 'smooth' });
     }
 
     function selectSize(el, size) {
