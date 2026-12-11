@@ -40,6 +40,44 @@
     .button-light,.button-dark{display:inline-flex;align-items:center;justify-content:center;padding:15px 26px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;border:1px solid white;transition:.25s;text-align:center}
     .button-light{color:#fff}.button-light:hover{background:#fff;color:#222}.button-dark{background:#1e1e1c;color:white;border-color:#1e1e1c}.button-dark:hover{background:#fff;color:#1e1e1c}
     
+    /* Стильная анимированная кнопка */
+    .hero-btn-animated {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 40px;
+      background: transparent;
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      text-decoration: none;
+      overflow: hidden;
+      transition: border-color 0.3s, box-shadow 0.3s;
+      backdrop-filter: blur(5px);
+      font-weight: 500;
+    }
+    .hero-btn-animated:hover {
+      border-color: rgba(255,255,255,0.8);
+      box-shadow: 0 0 20px rgba(255,255,255,0.1);
+    }
+    .hero-btn-animated::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(158, 75, 70, 0.6), transparent);
+      transition: left 0.6s ease;
+      z-index: 0;
+    }
+    .hero-btn-animated:hover::before {
+      left: 100%;
+    }
+    
     .section{padding:105px 5.2%;max-width:1600px;margin:auto}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:38px}
     .section-kicker{font-size:9px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}.section h2{font-family:var(--serif);font-size:clamp(31px,4vw,48px);font-weight:400;margin:12px 0 0}
     .text-link{font-size:9px;letter-spacing:.13em;text-transform:uppercase;border-bottom:1px solid #999;padding-bottom:7px; display: inline-flex; align-items: center; color: #171715 !important;}
@@ -163,6 +201,13 @@
       .footer-top{display:flex; flex-direction:column; gap:35px; text-align:center;}.footer-top>div:first-child{grid-column:1/-1}
       .footer-col a, .footer-col p { margin-bottom: 15px; }.copyright{text-align: center; margin-top: 40px; line-height: 1.6;}
       .editorial img{min-height:360px}.manifesto{padding:75px 20px}.drawer{padding: 20px;}
+      
+      .hero-btn-animated {
+        padding: 16px 25px;
+        font-size: 10px;
+        width: 100%;
+        text-align: center;
+      }
     }
   </style>
 </head>
@@ -252,15 +297,19 @@
       <div class="hero-copy"><div class="eyebrow" id="heroEyebrow">Коллекция осень — зима 2026</div>
         <h1 id="heroTitle">Стиль,<br>который остаётся.</h1>
         <p id="heroText">THOMAS — это больше, чем одежда. Это забота о вашей уверенности и красоте в каждом дне. Откройте для себя гардероб, который подчеркивает вашу уникальность.</p>
-        <a class="button-light" href="#bestsellers" id="heroButton">Открыть коллекцию <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
+        
+        <!-- НОВАЯ АНИМИРОВАННАЯ КНОПКА -->
+        <a href="#categories" class="hero-btn-animated">
+          При заказе на сайте действует персональная скидка
+        </a>
       </div>
     </section>
 
     <section class="section" id="bestsellers">
       <div class="section-head">
         <div><div class="section-kicker">Выбор THOMAS</div><h2>Новинки</h2></div>
+        <!-- УБРАНА КНОПКА "СМОТРЕТЬ КАТАЛОГ" -->
       </div>
-      <!-- Теперь тут карусель -->
       <div class="product-carousel" id="featuredProducts"></div>
     </section>
 
@@ -269,7 +318,7 @@
       <div class="editorial-copy">
         <div class="section-kicker">Философия бренда</div><h2 id="aboutTitle">Меньше,<br>но лучше.</h2>
         <p id="aboutText">THOMAS — это современный взгляд на гардероб. Мы выбираем чистые линии, тактильные материалы и универсальные вещи, которые становятся частью вашей личной истории.</p>
-        <a class="text-link" href="#contacts">Узнать больше <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M7 7H7M17 7V17"/></svg></a>
+        <a class="text-link" href="#contacts">Узнать больше <svg class="icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 17L17 7M17 7H7M17 7V17"/></svg></a>
       </div>
     </section>
 
@@ -351,7 +400,6 @@ function productCard(p){
   const liked=favorites.includes(p.id);
   const imgSrc = p.image && p.image !== '/thomasblg/images/' ? p.image : 'https://via.placeholder.com/300x400?text=No+Image';
   
-  // Формируем правильный ID: категория + имя файла
   const fileId = p.id.split('-').slice(1).join('-'); 
   const fullId = encodeURIComponent(`${p.category}/${fileId}`);
 
