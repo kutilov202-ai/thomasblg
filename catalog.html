@@ -58,22 +58,69 @@
   /* Боковая шторка каталога */
   .catalog-sidebar-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; opacity: 0; visibility: hidden; transition: 0.3s; }
   .catalog-sidebar-backdrop.show { opacity: 1; visibility: visible; }
-  .catalog-sidebar { position: fixed; left: -100%; top: 0; height: 100%; width: min(320px, 85%); background: #fff; z-index: 101; transition: 0.3s ease-in-out; display: flex; flex-direction: column; box-shadow: 5px 0 20px rgba(0,0,0,0.1); }
+  
+  .catalog-sidebar { 
+    position: fixed; 
+    left: -100%; 
+    top: 0; 
+    height: 100%; 
+    width: min(320px, 85%); 
+    background: #fff; 
+    z-index: 101; 
+    transition: 0.3s ease-in-out; 
+    display: flex; 
+    flex-direction: column; 
+    box-shadow: 5px 0 20px rgba(0,0,0,0.1); 
+  }
   .catalog-sidebar.open { left: 0; }
   .sidebar-head { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
   .sidebar-head h3 { font-family: var(--serif); font-size: 24px; margin: 0; font-weight: 400; }
   .close-btn { border: 0; background: none; font-size: 26px; cursor: pointer; color: #171715; outline: none; }
   
   /* Область с категориями (без ползунка) */
-  .sidebar-content { padding: 20px; overflow-y: auto; flex: 1; scrollbar-width: none; -ms-overflow-style: none; }
+  .sidebar-content { 
+    padding: 20px; 
+    overflow-y: auto; 
+    flex: 1; 
+    scrollbar-width: none; 
+    -ms-overflow-style: none; 
+    -webkit-overflow-scrolling: touch;
+  }
   .sidebar-content::-webkit-scrollbar { display: none; }
   
   .sidebar-group { border-bottom: 1px solid var(--line); margin-bottom: 5px; }
-  .group-toggle { width: 100%; text-align: left; background: none; border: none; padding: 15px 0; font-size: 13px; font-weight: 500; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-family: inherit; color: inherit; outline: none; }
+  .group-toggle { 
+    width: 100%; 
+    text-align: left; 
+    background: none; 
+    border: none; 
+    padding: 15px 0; 
+    font-size: 13px; 
+    font-weight: 500; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    cursor: pointer; 
+    font-family: inherit; 
+    color: inherit; 
+    outline: none; 
+  }
   .group-toggle span { font-size: 18px; font-weight: 300; transition: transform 0.3s; }
   .group-toggle.active span { transform: rotate(45deg); }
-  .group-links { display: none; flex-direction: column; padding-bottom: 15px; gap: 10px; }
-  .group-links a { font-size: 11px; color: #666; text-decoration: none; padding-left: 15px; }
+  
+  .group-links { 
+    display: none; 
+    flex-direction: column; 
+    padding-bottom: 15px; 
+    gap: 10px; 
+    max-height: 250px; 
+    overflow-y: auto; 
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .group-links::-webkit-scrollbar { display: none; }
+  .group-links.show { display: flex; }
+  .group-links a { font-size: 11px; color: #666; text-decoration: none; padding-left: 15px; padding-top: 5px; padding-bottom: 5px;}
   .group-links a:hover { color: #000; }
 
   @media(max-width:850px){
@@ -81,9 +128,8 @@
     .nav{display:none}.brand{font-size:26px}.header-actions .icon-btn svg { width: 22px; height: 22px; }
     .products{grid-template-columns:repeat(2,1fr)}
     
-    .mobile-menu{display:block; border:0; background:none; padding:0; color: #171715 !important; cursor: pointer;}
     /* Для мобильных, кнопка открытия каталога */
-    #mobileMenu { display: block; }
+    .mobile-menu{display:block; border:0; background:none; padding:0; color: #171715 !important; cursor: pointer;}
   }
   @media(min-width: 851px) { .mobile-menu { display: none; } }
   @media(max-width:560px){
@@ -164,7 +210,7 @@
       </div>
     </div>
 
-    <!-- АКСЕССУАРЫ (Исправил порядок, чтобы совпадало с вашим списком) -->
+    <!-- АКСЕССУАРЫ -->
     <div class="sidebar-group">
       <button class="group-toggle">Аксессуары <span>+</span></button>
       <div class="group-links">
@@ -329,11 +375,8 @@ document.querySelectorAll('.group-toggle').forEach(btn => {
   btn.onclick = function() {
     this.classList.toggle('active');
     const links = this.nextElementSibling;
-    if (links.style.display === 'flex') {
-      links.style.display = 'none';
-    } else {
-      links.style.display = 'flex';
-    }
+    // Меняем класс show, а не стиль напрямую
+    links.classList.toggle('show'); 
   };
 });
 
