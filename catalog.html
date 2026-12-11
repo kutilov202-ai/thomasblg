@@ -251,32 +251,58 @@ function updateCounts() { $("#cartCount").textContent = cart.reduce((s, x) => s 
 function save() { localStorage.setItem("thomas-cart", JSON.stringify(cart)); localStorage.setItem("thomas-favorites", JSON.stringify(favorites)); updateCounts(); }
 function toast(message) { const t = $("#toast"); t.textContent = message; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2100); }
 
+// НОВЫЙ КОД ЗАГРУЗКИ (БЕЗ ЛИМИТОВ GITHUB API)
 async function load() {
-  const repo="kutilov202-ai/thomasblg", branch="main"; const loaded=[];
+  const repo = "kutilov202-ai/thomasblg";
+  const branch = "main";
+  const loaded = [];
+  
   try {
-    const r=await fetch(`https://api.github.com/repos/${repo}/contents/content/${currentCategory}?ref=${branch}`);
-    if(r.ok){
-      const files=await r.json();
-      for(const f of files){
-        if(!f.name.endsWith(".md"))continue;
-        const md=await (await fetch(f.download_url)).text();
-        const match=md.match(/^---\s*\n([\s\S]*?)\n---/);if(!match)continue;
-        const fm=match[1];const get=k=>{const m=fm.match(new RegExp("^"+k+":\\s*(.*)$","m"));return m?m[1].replace(/^['"]|['"]$/g,""):""};
-        const title=get("title"),price=Number(get("price")),image=get("image"),description=get("description");
-        let finalImg = ""; if (image) { const fileName = image.split('/').pop(); finalImg = `/thomasblg/images/${fileName}`; }
-        if(title&&price)loaded.push({id: f.name, title,price,image:finalImg, description});
+    // 1. Загружаем список файлов из нового index.json
+    const indexRes = await fetch(`https://raw.githubusercontent.com/${repo}/${branch}/content/index.json?t=${Date.now()}`);
+    if (!indexRes.ok) throw new Error("Не удалось загрузить список файлов");
+    const allFiles = await indexRes.json();
+    
+    // 2. Фильтруем файлы только для текущей категории (папки)
+    const categoryFiles = allFiles.filter(f => f.includes(`/${currentCategory}/`));
+
+    // 3. Загружаем каждый файл
+    for (const filePath of categoryFiles) {
+      const rawRes = await fetch(`https://raw.githubusercontent.com/${repo}/${branch}/${filePath}?t=${Date.now()}`);
+      if (!rawRes.ok) continue;
+      const md = await rawRes.text();
+      
+      const match = md.match(/^---\s*\n([\s\S]*?)\n---/);
+      if (!match) continue;
+      
+      const fm = match[1];
+      const get = k => { const m = fm.match(new RegExp("^"+k+":\\s*(.*)$","m")); return m ? m[1].replace(/^['"]|['"]$/g, "") : ""; };
+      
+      const title = get("title"), price = Number(get("price")), image = get("image"), description = get("description");
+      let finalImg = "";
+      if (image) { const fileName = image.split('/').pop(); finalImg = `/thomasblg/images/${fileName}`; }
+      
+      if (title && price) {
+        loaded.push({id: filePath.split('/').pop(), title, price, image: finalImg, description});
       }
     }
-  } catch(e){console.warn(e)}
-  products = loaded; render();
+  } catch(e) { 
+    console.error("Ошибка загрузки:", e); 
+  }
+  
+  products = loaded; 
+  render();
 }
 
 function render() {
   document.getElementById("products").innerHTML = products.map(p => {
     const liked = favorites.includes(p.id);
+    const imgSrc = p.image && p.image !== '/thomasblg/images/' ? p.image : 'https://via.placeholder.com/300x400?text=No+Image';
+    
     return `<article class="product-card">
       <div class="product-photo">
-        <img src="${p.image}" alt="${p.title}"><div class="product-desc-overlay"><p>${p.description || 'Изысканный дизайн и премиальные материалы.'}</p></div>
+        <img src="${imgSrc}" alt="${p.title}" onerror="this.src='https://via.placeholder.com/300x400?text=No+Image'">
+        <div class="product-desc-overlay"><p>${p.description || 'Изысканный дизайн и премиальные материалы.'}</p></div>
         <button class="heart ${liked?"active":""}" data-fav="${p.id}" aria-label="В избранное"><svg width="18" height="18" viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="#171715" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg></button>
       </div>
       <div class="product-info"><div class="product-name">${p.title}</div><div class="price">${money(p.price)}</div></div>
