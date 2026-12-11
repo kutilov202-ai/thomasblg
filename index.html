@@ -34,78 +34,35 @@
     .hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:brightness(.83)}
     .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0005,transparent 70%)}
     
-    /* Позиционируем блок слева, как было изначально */
     .hero-copy {
       position: absolute;
       z-index: 1;
       left: 9%;
       top: 50%;
-      transform: translateY(-52%);
+      transform: translateY(-42%);
       color: white;
       max-width: 490px;
       display: flex;
       flex-direction: column;
-      align-items: flex-start; /* Выравнивание по левому краю */
+      align-items: flex-start;
     }
 
     .eyebrow{font-size:9px;letter-spacing:.25em;text-transform:uppercase}
+    .hero h1 { font-family: var(--serif); font-weight: 400; font-size: clamp(42px, 6.2vw, 86px); line-height: 1.04; margin: 22px 0 25px 0; }
+    .hero p { font-size: 12px; line-height: 1.9; max-width: 330px; margin: 25px 0 0 0; }
     
-    .hero h1 {
-      font-family: var(--serif);
-      font-weight: 400;
-      font-size: clamp(42px, 6.2vw, 86px);
-      line-height: 1.04;
-      margin: 22px 0 32px 0; /* Отступ снизу до кнопки */
-    }
-    
-    .hero p {
-      font-size: 12px;
-      line-height: 1.9;
-      max-width: 330px;
-      margin: 32px 0 0 0; /* Отступ сверху от кнопки */
-    }
-    
-    /* --- АНИМИРОВАННАЯ КНОПКА --- */
     .hero-btn-animated {
-      position: relative;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      padding: 20px 40px;
-      background: transparent;
-      color: #fff;
-      border: 1px solid rgba(255,255,255,0.2);
-      font-size: 11px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      text-decoration: none;
-      overflow: hidden;
-      backdrop-filter: blur(5px);
-      font-weight: 500;
-      transition: border-color 0.3s, background 0.3s;
+      position: relative; display: inline-flex; align-items: center; justify-content: center;
+      padding: 20px 40px; background: transparent; color: #fff; border: 1px solid rgba(255,255,255,0.2);
+      font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; text-decoration: none;
+      overflow: hidden; backdrop-filter: blur(5px); font-weight: 500; transition: border-color 0.3s, background 0.3s;
     }
-    .hero-btn-animated:hover {
-      background: rgba(255,255,255,0.05);
-      border-color: rgba(255,255,255,0.6);
-    }
-    
+    .hero-btn-animated:hover { background: rgba(255,255,255,0.05); border-color: rgba(255,255,255,0.6); }
     .hero-btn-animated::after {
-      content: '';
-      position: absolute;
-      bottom: 0;
-      left: 50%;
-      width: 0%;
-      height: 1px;
-      background: #fff;
-      transform: translateX(-50%);
-      animation: lineExpand 3s infinite ease-in-out;
+      content: ''; position: absolute; bottom: 0; left: 50%; width: 0%; height: 1px;
+      background: #fff; transform: translateX(-50%); animation: lineExpand 3s infinite ease-in-out;
     }
-
-    @keyframes lineExpand {
-      0% { width: 0%; opacity: 0.5; }
-      50% { width: 100%; opacity: 1; }
-      100% { width: 0%; opacity: 0.5; }
-    }
+    @keyframes lineExpand { 0% { width: 0%; opacity: 0.5; } 50% { width: 100%; opacity: 1; } 100% { width: 0%; opacity: 0.5; } }
 
     .section{padding:105px 5.2%;max-width:1600px;margin:auto}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:38px}
     .section-kicker{font-size:9px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}.section h2{font-family:var(--serif);font-size:clamp(31px,4vw,48px);font-weight:400;margin:12px 0 0}
@@ -233,7 +190,7 @@
       .hero-btn-animated {
         padding: 16px 25px;
         font-size: 10px;
-        margin: 10px 0 0 0; /* Оставляем слева */
+        margin: 10px 0 0 0;
       }
     }
   </style>
@@ -323,13 +280,8 @@
       
       <div class="hero-copy">
         <div class="eyebrow" id="heroEyebrow">Коллекция осень — зима 2026</div>
-        
         <h1 id="heroTitle">Стиль,<br>который остаётся.</h1>
-        
-        <a href="#categories" class="hero-btn-animated">
-          При заказе на сайте действует персональная скидка
-        </a>
-        
+        <a href="#categories" class="hero-btn-animated">При заказе на сайте действует персональная скидка</a>
         <p id="heroText">THOMAS — это больше, чем одежда. Это забота о вашей уверенности и красоте в каждом дне. Откройте для себя гардероб, который подчеркивает вашу уникальность.</p>
       </div>
     </section>
@@ -495,11 +447,22 @@ function showDrawer(type){
     content += `
       <div class="drawer-total"><span>Итого</span><strong>${money(total)}</strong></div>
       <div id="checkoutStep1"><button class="button-dark" style="width:100%" onclick="showCheckoutForm(${total})">Оформить заказ</button></div>
+      
       <div id="checkoutStep2" style="display:none; margin-top: 20px;">
         <p style="font-size: 11px; margin-bottom: 15px;">Введите ваши данные для связи:</p>
         <input type="text" id="orderName" placeholder="Ваше имя" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid #ccc; font-family:inherit; font-size:12px;">
-        <input type="tel" id="orderPhone" placeholder="Ваш телефон" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ccc; font-family:inherit; font-size:12px;">
-        <button class="button-dark" style="width:100%" id="submitOrderBtn" onclick="submitOrder(${total}, '${itemsString}')">Подтвердить заказ</button>
+        
+        <input type="tel" id="orderPhone" placeholder="+7 (___) ___-__-__" style="width:100%; padding:12px; margin-bottom:15px; border:1px solid #ccc; font-family:inherit; font-size:12px;" oninput="formatPhone(this)">
+        
+        <div style="display: flex; align-items: flex-start; gap: 8px; margin-bottom: 15px;">
+          <input type="checkbox" id="agreeCheckbox" style="margin-top: 2px; cursor: pointer;" onchange="toggleSubmitBtn()">
+          <label for="agreeCheckbox" style="font-size: 10px; color: #555; line-height: 1.4; cursor: pointer;">
+            Я согласен на обработку персональных данных
+          </label>
+        </div>
+        
+        <button class="button-dark" style="width:100%; opacity: 0.5; cursor: not-allowed;" id="submitOrderBtn" disabled onclick="submitOrder(${total}, '${itemsString}')">Подтвердить заказ</button>
+        
         <button style="width:100%; background:none; border:none; margin-top:15px; font-size:10px; text-decoration:underline; cursor:pointer;" onclick="document.getElementById('checkoutStep1').style.display='block'; document.getElementById('checkoutStep2').style.display='none';">Отмена</button>
       </div>
     `; 
@@ -516,10 +479,46 @@ function showCheckoutForm(total) {
   document.getElementById('checkoutStep2').style.display = 'block';
 }
 
+// Вспомогательные функции для телефона и галочки
+function formatPhone(input) {
+  let value = input.value.replace(/\D/g, '');
+  if (value.startsWith('8')) value = '7' + value.slice(1);
+  if (!value.startsWith('7') && value.length > 0) value = '7' + value;
+  let formatted = '+7';
+  if (value.length > 1) formatted += ' (' + value.substring(1, 4);
+  if (value.length >= 5) formatted += ') ' + value.substring(4, 7);
+  if (value.length >= 8) formatted += '-' + value.substring(7, 9);
+  if (value.length >= 10) formatted += '-' + value.substring(9, 11);
+  input.value = formatted;
+}
+
+function toggleSubmitBtn() {
+  const checkbox = document.getElementById('agreeCheckbox');
+  const btn = document.getElementById('submitOrderBtn');
+  if (checkbox.checked) {
+    btn.disabled = false;
+    btn.style.opacity = '1';
+    btn.style.cursor = 'pointer';
+  } else {
+    btn.disabled = true;
+    btn.style.opacity = '0.5';
+    btn.style.cursor = 'not-allowed';
+  }
+}
+
 function submitOrder(total, itemsString) {
   const name = document.getElementById('orderName').value.trim();
   const phone = document.getElementById('orderPhone').value.trim();
+  const agree = document.getElementById('agreeCheckbox').checked;
+
   if (!name || !phone) { toast("Пожалуйста, заполните имя и телефон"); return; }
+  if (!agree) { toast("Необходимо согласие на обработку данных"); return; }
+
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length !== 11 || !digits.startsWith('7')) {
+    toast("Введите корректный номер телефона (например, +7 999 123-45-67)");
+    return;
+  }
 
   const btn = document.getElementById('submitOrderBtn'); 
   btn.textContent = "Отправка..."; 
@@ -542,9 +541,7 @@ function submitOrder(total, itemsString) {
     body: formData
   })
   .then(() => {
-    cart = []; 
-    save(); 
-    closeDrawer();
+    cart = []; save(); closeDrawer();
     toast(`Спасибо, ${name}! Заказ ${orderId} принят.`);
   })
   .catch(error => {
