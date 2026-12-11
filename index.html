@@ -142,7 +142,8 @@
       .hero-copy { top: 15%; transform: none; } 
 
       .carousel-btn { display: none; } 
-      .category-carousel .category-tile { flex: 0 0 85%; } 
+      /* Мобильная карусель (сохраняем пропорции) */
+      .category-carousel .category-tile { flex: 0 0 85%; aspect-ratio: 3/4; }
     }
 
     @media(max-width: 560px){
@@ -154,7 +155,7 @@
       .hero h1{font-size:42px; margin: 15px 0;}.hero p{font-size:11px; margin-bottom: 20px;}
       .section{padding:65px 5%}.section-head{align-items:flex-start; flex-direction:column; gap:15px;}.section h2{font-size:34px}
       .product-grid{grid-template-columns:1fr; gap:30px;}.product-photo{aspect-ratio: 1/1.2;}
-      .category-tile{aspect-ratio:16/9}.category-tile span{font-size:24px; left:20px; bottom:20px}
+      .category-tile{aspect-ratio:3/4;}.category-tile span{font-size:20px; left:15px; bottom:15px}
       .newsletter{display:block}.newsletter form{margin-top:25px}
       .footer-top{display:flex; flex-direction:column; gap:35px; text-align:center;}.footer-top>div:first-child{grid-column:1/-1}
       .footer-col a, .footer-col p { margin-bottom: 15px; }.copyright{text-align: center; margin-top: 40px; line-height: 1.6;}
@@ -204,6 +205,7 @@
         <div class="group-links">
           <a href="catalog.html?category=outerwear_jackets">Куртки</a>
           <a href="catalog.html?category=outerwear_coats">Шубы</a>
+          <a href="catalog.html?category=outerwear_down">Пуховики</a> <!-- НОВЫЙ КЛАСТЕР -->
         </div>
       </div>
       <div class="sidebar-group">
@@ -274,29 +276,30 @@
       <div class="carousel-container">
         <button class="carousel-btn prev" id="carouselPrev">&#10094;</button>
         <div class="category-carousel" id="categoryCarousel">
+          <!-- Ссылки обновлены -->
           <a class="category-tile" href="catalog.html?category=women_everyday">
             <img src="https://i.pinimg.com/originals/3b/e8/ef/3be8efb8b3b74c525cc7221c59a0e495.jpg" alt="Одежда на каждый день"><span>Одежда на каждый день</span>
           </a>
           <a class="category-tile" href="catalog.html?category=women_weekend">
-            <img src="https://i.pinimg.com/736x/6a/12/e2/6a12e2f2533c89fc1973886a6cd6bfcb.jpg" alt="Одежда выходного дня"><span>Одежда выходного дня</span>
+            <img src="https://elleuzbekistan.com/ru/dior-ss25/" alt="Одежда выходного дня"><span>Одежда выходного дня</span>
           </a>
           <a class="category-tile" href="catalog.html?category=women_pants">
-            <img src="https://i.pinimg.com/originals/4e/b9/7d/4eb97d3aa1cd59fe5655a0aceecf4a65.jpg" alt="Брюки"><span>Брюки</span>
+            <img src="https://ru.pinterest.com/yuki130110/фотосессия-брючный-костюм/" alt="Брюки"><span>Брюки</span>
           </a>
           <a class="category-tile" href="catalog.html?category=women_jeans">
-            <img src="https://i.pinimg.com/736x/6a/12/e2/6a12e2f2533c89fc1973886a6cd6bfcb.jpg" alt="Джинсы"><span>Джинсы</span>
+            <img src="https://sorya.ru/ideas/v-dzhinsakh" alt="Джинсы"><span>Джинсы</span>
           </a>
           <a class="category-tile" href="catalog.html?category=women_sport">
-            <img src="https://i.pinimg.com/originals/3b/e8/ef/3be8efb8b3b74c525cc7221c59a0e495.jpg" alt="Спорт"><span>Спорт</span>
+            <img src="https://cl.pinterest.com/pin/93731235991192552/" alt="Спорт"><span>Спорт</span>
           </a>
           <a class="category-tile" href="catalog.html?category=outerwear_jackets">
-            <img src="https://i.pinimg.com/originals/7e/89/92/7e89921bea9e309e2764d00aab4ef220.jpg" alt="Куртки"><span>Куртки</span>
+            <img src="https://vanity-mall.ru/women/odezhda/kurtki/8-zhenskaya-kurtka-chanel-temno-sinyaya" alt="Куртки"><span>Куртки</span>
           </a>
           <a class="category-tile" href="catalog.html?category=outerwear_coats">
             <img src="https://i.pinimg.com/736x/6a/12/e2/6a12e2f2533c89fc1973886a6cd6bfcb.jpg" alt="Шубы"><span>Шубы</span>
           </a>
           <a class="category-tile" href="catalog.html?category=shoes_winter">
-            <img src="https://i.pinimg.com/originals/4e/b9/7d/4eb97d3aa1cd59fe5655a0aceecf4a65.jpg" alt="Зимняя обувь"><span>Зимняя обувь</span>
+            <img src="https://www.magnific.com/ru/photos/зимняя-обувь-женщин" alt="Зимняя обувь"><span>Зимняя обувь</span>
           </a>
           <a class="category-tile" href="catalog.html?category=bags_leather">
             <img src="https://i.pinimg.com/originals/3b/e8/ef/3be8efb8b3b74c525cc7221c59a0e495.jpg" alt="Сумки из натуральной кожи"><span>Сумки из натуральной кожи</span>
@@ -376,7 +379,18 @@ function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=
 
 function showDrawer(type){
   $("#drawerTitle").textContent=type==="cart"?"Корзина":"Избранное";
-  const items=type==="cart"?cart.map(x=>({...products.find(p=>p.id===x.id),qty:x.qty})).filter(x=>x.id):favorites.map(id=>products.find(p=>p.id===id)).filter(Boolean);
+  
+  // ФИЛЬТРАЦИЯ БИТЫХ ID
+  const validCart = cart.filter(x => products.find(p => p.id === x.id));
+  const validFavorites = favorites.filter(id => products.find(p => p.id === id));
+  if (validCart.length !== cart.length || validFavorites.length !== favorites.length) {
+    cart = validCart;
+    favorites = validFavorites;
+    save();
+  }
+
+  const items = type==="cart" ? cart.map(x=>({...products.find(p=>p.id===x.id), qty:x.qty})) : favorites.map(id=>products.find(p=>p.id===id));
+  
   let content="";
   if(!items.length)content='<div class="empty">'+(type==="cart"?"Ваша корзина пока пуста.":"В избранном пока ничего нет.")+'</div>';
   else content=items.map(p=>`<div class="drawer-item"><img src="${p.image}" alt=""><div><strong>${p.title}</strong><small>${money(p.price)}${type==="cart"?" · Количество: "+p.qty:""}</small>${type==="favorites"?`<small><button class="remove" data-add="${p.id}">В корзину +</button></small>`:""}</div><button class="remove" data-remove="${p.id}" data-type="${type}">Удалить</button></div>`).join("");
@@ -387,9 +401,7 @@ function showDrawer(type){
     
     content += `
       <div class="drawer-total"><span>Итого</span><strong>${money(total)}</strong></div>
-      <div id="checkoutStep1">
-        <button class="button-dark" style="width:100%" onclick="showCheckoutForm(${total})">Оформить заказ</button>
-      </div>
+      <div id="checkoutStep1"><button class="button-dark" style="width:100%" onclick="showCheckoutForm(${total})">Оформить заказ</button></div>
       <div id="checkoutStep2" style="display:none; margin-top: 20px;">
         <p style="font-size: 11px; margin-bottom: 15px;">Введите ваши данные для связи:</p>
         <input type="text" id="orderName" placeholder="Ваше имя" style="width:100%; padding:12px; margin-bottom:10px; border:1px solid #ccc; font-family:inherit; font-size:12px;">
@@ -497,7 +509,7 @@ document.getElementById('carouselNext').onclick = () => { carousel.scrollBy({ le
 
 async function loadCmsProducts(){
  const repo="kutilov202-ai/thomasblg", branch="main";
- const categories=["outerwear","women","accessories", "women_everyday", "women_weekend", "women_pants", "women_jeans", "women_sport", "outerwear_jackets", "outerwear_coats", "shoes_winter", "shoes_spring", "shoes_summer", "shoes_autumn", "bags_leather", "bags_textile", "bags_suitcases"];
+ const categories=["outerwear","women","accessories", "women_everyday", "women_weekend", "women_pants", "women_jeans", "women_sport", "outerwear_jackets", "outerwear_coats", "outerwear_down", "shoes_winter", "shoes_spring", "shoes_summer", "shoes_autumn", "bags_leather", "bags_textile", "bags_suitcases"];
  const newArrivals=[]; 
  
  for(const category of categories){
