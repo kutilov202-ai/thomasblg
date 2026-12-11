@@ -373,9 +373,13 @@ function productCard(p){
   const liked=favorites.includes(p.id);
   const imgSrc = p.image && p.image !== '/thomasblg/images/' ? p.image : 'https://via.placeholder.com/300x400?text=No+Image';
   
+  // Формируем правильный ID: категория + имя файла
+  const fileId = p.id.split('-').slice(1).join('-'); 
+  const fullId = encodeURIComponent(`${p.category}/${fileId}`);
+
   return `<article class="product-card">
-   <div class="product-photo" onclick="window.location.href='product.html?id=${p.id}'">
-  <img loading="lazy" src="${imgSrc}" alt="${p.title}" onerror="this.src='https://via.placeholder.com/300x400?text=No+Image'">
+    <div class="product-photo" onclick="window.location.href='product.html?id=${fullId}'">
+      <img loading="lazy" src="${imgSrc}" alt="${p.title}" onerror="this.src='https://via.placeholder.com/300x400?text=No+Image'">
       <div class="product-desc-overlay"><p>${p.description || 'Изысканный дизайн и премиальные материалы.'}</p></div>
       <button class="heart ${liked?"active":""}" data-fav="${p.id}" aria-label="В избранное">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
