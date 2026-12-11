@@ -32,10 +32,46 @@
     .gallery-carousel img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
 
     /* Информация */
-    .product-details { display: flex; flex-direction: column; justify-content: center; }
+    .product-details { display: flex; flex-direction: column; }
     .product-details h1 { font-family: var(--serif); font-size: 36px; font-weight: 400; margin: 0 0 10px; line-height: 1.2; }
     .product-price { font-size: 22px; font-weight: 500; margin-bottom: 25px; }
-    .product-desc { font-size: 13px; line-height: 1.8; color: #555; margin-bottom: 30px; }
+    
+    /* АККОРДЕОН ОПИСАНИЯ */
+    .accordion-btn {
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      border-top: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      padding: 15px 0;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      outline: none;
+      margin-bottom: 20px;
+      color: var(--ink);
+    }
+    .accordion-btn span { font-size: 18px; font-weight: 300; transition: transform 0.3s; }
+    .accordion-btn.active span { transform: rotate(45deg); } /* Плюсик превращается в крестик */
+    
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.3s ease-out, margin-bottom 0.3s ease;
+      font-size: 13px;
+      line-height: 1.8;
+      color: #555;
+      margin-bottom: 0;
+    }
+    .accordion-content.open {
+      max-height: 500px;
+      margin-bottom: 25px;
+    }
     
     /* Таблица характеристик */
     .specs-table { width: 100%; border-collapse: collapse; margin-bottom: 30px; font-size: 12px; }
@@ -48,7 +84,6 @@
     .size-selector { margin-bottom: 25px; }
     .size-label { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; color: var(--muted); }
     .size-options { display: flex; gap: 10px; flex-wrap: wrap; }
-    /* ИСПРАВЛЕНИЕ: Кнопки размера теперь черные */
     .size-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 45px; height: 45px; border: 1px solid #ccc; background: none; cursor: pointer; font-family: inherit; font-size: 12px; transition: 0.2s; padding: 0 10px; color: #171715; -webkit-tap-highlight-color: transparent; }
     .size-btn:hover { border-color: #171715; }
     .size-btn.active { background: #171715; color: white; border-color: #171715; }
@@ -102,16 +137,12 @@
       const branch = "main";
 
       try {
-        // 1. Получаем список файлов
         const indexRes = await fetch(`https://raw.githubusercontent.com/${repo}/${branch}/content/index.json?t=${Date.now()}`);
         const allFiles = await indexRes.json();
         
-        // 2. Ищем путь к нашему товару
         const filePath = allFiles.find(f => f.endsWith(productId));
-        
         if (!filePath) throw new Error("Товар не найден в списке");
 
-        // 3. Загружаем сам файл
         const rawRes = await fetch(`https://raw.githubusercontent.com/${repo}/${branch}/${filePath}?t=${Date.now()}`);
         const md = await rawRes.text();
         
@@ -156,23 +187,31 @@
 
         // Фотографии для карусели
         let galleryHtml = `<img src="${img1 || 'https://via.placeholder.com/600x800?text=No+Image'}" alt="${title}">`;
-        if (img2) {
-          galleryHtml += `<img src="${img2}" alt="${title}">`;
+        if (img2) { galleryHtml += `<img src="${img2}" alt="${title}">`; }
+
+        // Блок описания (аккордеон)
+        let descHtml = "";
+        if (description) {
+          descHtml = `
+            <button class="accordion-btn" onclick="toggleAccordion(this)">
+              Описание товара <span>+</span>
+            </button>
+            <div class="accordion-content">
+              ${description}
+            </div>
+          `;
         }
 
         document.getElementById('productPage').innerHTML = `
           <div class="product-gallery">
-            <div class="gallery-carousel">
-              ${galleryHtml}
-            </div>
+            <div class="gallery-carousel">${galleryHtml}</div>
           </div>
           
           <div class="product-details">
             <h1>${title}</h1>
             <div class="product-price">${money(price)}</div>
             
-            <p class="product-desc">${description || 'Изысканный дизайн и премиальные материалы.'}</p>
-            
+            ${descHtml}
             ${specsHtml}
             ${sizesHtml}
             
@@ -188,6 +227,13 @@
         console.error(e);
         document.getElementById('productPage').innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:50px;">Ошибка загрузки. Возможно, товар удален.</p>';
       }
+    }
+
+    // Логика раскрытия описания
+    function toggleAccordion(btn) {
+      btn.classList.toggle('active');
+      const content = btn.nextElementSibling;
+      content.classList.toggle('open');
     }
 
     function selectSize(el, size) {
