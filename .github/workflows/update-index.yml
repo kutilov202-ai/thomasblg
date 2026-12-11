@@ -7,16 +7,18 @@ on:
     paths:
       - 'content/**'
 
+permissions:
+  contents: write
+
 jobs:
   update-index:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout code
-        uses: actions/checkout@v3
+        uses: actions/checkout@v4
 
       - name: Generate index.json
         run: |
-          # Ищем все .md файлы в папке content и создаем из них JSON массив
           find content -name "*.md" -type f | sort | jq -R -s -c 'split("\n") | map(select(length > 0))' > content/index.json
 
       - name: Commit and push changes
@@ -24,5 +26,4 @@ jobs:
           git config --global user.name "GitHub Action Bot"
           git config --global user.email "actions@github.com"
           git add content/index.json
-          # Проверяем, были ли изменения, и если да - сохраняем
           git diff --quiet && git diff --staged --quiet || (git commit -m "Auto-update index.json" && git push)
