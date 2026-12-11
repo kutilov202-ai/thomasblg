@@ -28,7 +28,7 @@
     .icon-btn{position:relative; padding: 0 !important; border: none; background: none; outline: none;}
     .count{position:absolute;top:-6px;right:-10px;font-size:9px;min-width:16px;height:16px;border-radius:50%;background:#222;color:#fff;display:inline-flex;align-items:center;justify-content:center; border: 1px solid white; pointer-events: none;}
     
-    .mobile-menu{display:none;border:0;background:none;padding:0; color: #171715 !important;}
+    .mobile-menu{display:none;border:0;background:none;padding:0; color: #171715 !important; cursor: pointer;}
     
     .hero{position:relative;min-height:min(690px,76vw);height:calc(100vh - 112px);max-height:790px;background:#dedbd4;overflow:hidden}
     .hero-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:brightness(.83)}
@@ -103,6 +103,34 @@
     
     .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#222;color:white;padding:13px 20px;font-size:10px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:.25s;z-index:60}.toast.show{opacity:1;transform:translate(-50%,0)}
 
+    /* Боковая шторка каталога */
+    .catalog-sidebar-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; opacity: 0; visibility: hidden; transition: 0.3s; }
+    .catalog-sidebar-backdrop.show { opacity: 1; visibility: visible; }
+    
+    .catalog-sidebar { 
+      position: fixed; left: -100%; top: 0; height: 100%; width: min(320px, 85%); background: #fff; z-index: 101; transition: 0.3s ease-in-out; display: flex; flex-direction: column; box-shadow: 5px 0 20px rgba(0,0,0,0.1); 
+      scrollbar-width: none; -ms-overflow-style: none; 
+    }
+    .catalog-sidebar::-webkit-scrollbar { display: none; }
+    .catalog-sidebar.open { left: 0; }
+    
+    .sidebar-head { display: flex; justify-content: space-between; align-items: center; padding: 20px; border-bottom: 1px solid var(--line); flex-shrink: 0; }
+    .sidebar-head h3 { font-family: var(--serif); font-size: 24px; margin: 0; font-weight: 400; }
+    .close-btn { border: 0; background: none; font-size: 26px; cursor: pointer; color: #171715; outline: none; }
+    
+    .sidebar-content { padding: 20px; overflow-y: auto; flex: 1; scrollbar-width: none; -ms-overflow-style: none; -webkit-overflow-scrolling: touch; }
+    .sidebar-content::-webkit-scrollbar { display: none; }
+    
+    .sidebar-group { border-bottom: 1px solid var(--line); margin-bottom: 5px; }
+    .group-toggle { width: 100%; text-align: left; background: none; border: none; padding: 15px 0; font-size: 13px; font-weight: 500; display: flex; justify-content: space-between; align-items: center; cursor: pointer; font-family: inherit; color: inherit; outline: none; }
+    .group-toggle span { font-size: 18px; font-weight: 300; transition: transform 0.3s; }
+    .group-toggle.active span { transform: rotate(45deg); }
+    
+    .group-links { display: none; flex-direction: column; padding-bottom: 15px; gap: 10px; }
+    .group-links.active { display: flex; }
+    .group-links a { font-size: 11px; color: #666; text-decoration: none; padding-left: 15px; padding-top: 5px; padding-bottom: 5px;}
+    .group-links a:hover { color: #000; }
+
     @media(max-width: 850px){
       .header-inner{height:70px;padding:0 4%;grid-template-columns:auto 1fr auto}
       .nav{display:none}.mobile-menu{display:block}.brand{font-size:26px}
@@ -143,9 +171,8 @@
         <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#171715" stroke-width="1.5"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
       </button>
       
-      <!-- Новая шапка с кнопкой "Каталог" -->
       <nav class="nav" aria-label="Главное меню">
-        <a href="catalog.html">Каталог</a>
+        <button id="openCatalogBtn" style="border:0; background:none; padding:8px 0; font-size:10px; letter-spacing:.12em; text-transform:uppercase; color: #171715 !important; outline: none; cursor: pointer;">Каталог</button>
         <a href="#about">О бренде</a><a href="#contacts">Контакты</a>
       </nav>
 
@@ -163,6 +190,57 @@
       </div>
     </div>
   </header>
+
+  <!-- Боковая шторка каталога -->
+  <div class="catalog-sidebar-backdrop" id="catalogSidebarBackdrop"></div>
+  <aside class="catalog-sidebar" id="catalogSidebar">
+    <div class="sidebar-head">
+      <h3>Каталог</h3>
+      <button id="closeCatalogBtn" class="close-btn">×</button>
+    </div>
+    <div class="sidebar-content">
+      <div class="sidebar-group">
+        <button class="group-toggle">Верхняя одежда <span>+</span></button>
+        <div class="group-links">
+          <a href="catalog.html?category=outerwear_jackets">Куртки</a>
+          <a href="catalog.html?category=outerwear_coats">Шубы</a>
+        </div>
+      </div>
+      <div class="sidebar-group">
+        <button class="group-toggle">Женская одежда <span>+</span></button>
+        <div class="group-links">
+          <a href="catalog.html?category=women_everyday">Одежда на каждый день</a>
+          <a href="catalog.html?category=women_weekend">Одежда выходного дня</a>
+          <a href="catalog.html?category=women_pants">Брюки</a>
+          <a href="catalog.html?category=women_jeans">Джинсы</a>
+          <a href="catalog.html?category=women_sport">Спорт</a>
+        </div>
+      </div>
+      <div class="sidebar-group">
+        <button class="group-toggle">Обувь <span>+</span></button>
+        <div class="group-links">
+          <a href="catalog.html?category=shoes_winter">Зимняя обувь</a>
+          <a href="catalog.html?category=shoes_spring">Весна</a>
+          <a href="catalog.html?category=shoes_summer">Лето</a>
+          <a href="catalog.html?category=shoes_autumn">Осень</a>
+        </div>
+      </div>
+      <div class="sidebar-group">
+        <button class="group-toggle">Аксессуары <span>+</span></button>
+        <div class="group-links">
+          <a href="catalog.html?category=accessories">Все аксессуары</a>
+        </div>
+      </div>
+      <div class="sidebar-group">
+        <button class="group-toggle">Сумки <span>+</span></button>
+        <div class="group-links">
+          <a href="catalog.html?category=bags_leather">Сумки из натуральной кожи</a>
+          <a href="catalog.html?category=bags_textile">Текстиль</a>
+          <a href="catalog.html?category=bags_suitcases">Чемоданы</a>
+        </div>
+      </div>
+    </div>
+  </aside>
 
   <main>
     <section class="hero">
@@ -372,6 +450,22 @@ function submitOrder(total, itemsString) {
   });
 }
 
+// Логика шторки на главной
+const sidebar = document.getElementById('catalogSidebar');
+const backdrop = document.getElementById('catalogSidebarBackdrop');
+
+document.getElementById('openCatalogBtn').onclick = () => { sidebar.classList.add('open'); backdrop.classList.add('show'); };
+document.getElementById('closeCatalogBtn').onclick = () => { sidebar.classList.remove('open'); backdrop.classList.remove('show'); };
+document.getElementById('mobileMenu').onclick = () => { sidebar.classList.add('open'); backdrop.classList.add('show'); };
+backdrop.onclick = () => { sidebar.classList.remove('open'); backdrop.classList.remove('show'); };
+
+document.querySelectorAll('.group-toggle').forEach(btn => {
+  btn.onclick = function() {
+    this.classList.toggle('active');
+    this.nextElementSibling.classList.toggle('active');
+  };
+});
+
 document.addEventListener("click",e=>{
   const fav=e.target.closest("[data-fav]"),add=e.target.closest("[data-add]"),remove=e.target.closest("[data-remove]");
   
@@ -389,11 +483,6 @@ document.addEventListener("click",e=>{
   if(add)addToCart(add.dataset.add);
   if(remove){const id=remove.dataset.remove;if(remove.dataset.type==="cart")cart=cart.filter(x=>x.id!==id);else favorites=favorites.filter(x=>x!==id);save();showDrawer(remove.dataset.type)}
 });
-
-$("#mobileMenu").onclick = () => {
-  // На главной странице гамбургер просто ведет в каталог
-  window.location.href = 'catalog.html';
-};
 
 $("#cartButton").onclick=()=>showDrawer("cart");
 $("#favoritesButton").onclick=()=>showDrawer("favorites");
