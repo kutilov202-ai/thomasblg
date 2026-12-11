@@ -57,7 +57,7 @@
       color: var(--ink);
     }
     .accordion-btn span { font-size: 18px; font-weight: 300; transition: transform 0.3s; }
-    .accordion-btn.active span { transform: rotate(45deg); } /* Плюсик превращается в крестик */
+    .accordion-btn.active span { transform: rotate(45deg); }
     
     .accordion-content {
       max-height: 0;
@@ -140,7 +140,7 @@
         const indexRes = await fetch(`https://raw.githubusercontent.com/${repo}/${branch}/content/index.json?t=${Date.now()}`);
         const allFiles = await indexRes.json();
         
-        const filePath = allFiles.find(f => f.endsWith(productId));
+        const filePath = allFiles.find(f => f === productId || f.endsWith(productId));
         if (!filePath) throw new Error("Товар не найден в списке");
 
         const rawRes = await fetch(`https://raw.githubusercontent.com/${repo}/${branch}/${filePath}?t=${Date.now()}`);
@@ -158,7 +158,6 @@
         if (get("image")) { img1 = `/thomasblg/images/${get("image").split('/').pop()}`; }
         if (get("image2")) { img2 = `/thomasblg/images/${get("image2").split('/').pop()}`; }
 
-        // Таблица характеристик
         let specsHtml = "";
         if (material || color || season || country || sku) {
           specsHtml = `
@@ -172,7 +171,6 @@
           `;
         }
 
-        // Кнопки размеров
         let sizesHtml = "";
         if (sizes.length > 0) {
           sizesHtml = `
@@ -185,11 +183,9 @@
           `;
         }
 
-        // Фотографии для карусели
         let galleryHtml = `<img src="${img1 || 'https://via.placeholder.com/600x800?text=No+Image'}" alt="${title}">`;
         if (img2) { galleryHtml += `<img src="${img2}" alt="${title}">`; }
 
-        // Блок описания (аккордеон)
         let descHtml = "";
         if (description) {
           descHtml = `
@@ -229,7 +225,6 @@
       }
     }
 
-    // Логика раскрытия описания
     function toggleAccordion(btn) {
       btn.classList.toggle('active');
       const content = btn.nextElementSibling;
