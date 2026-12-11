@@ -23,17 +23,16 @@
     .count{position:absolute;top:-6px;right:-10px;font-size:9px;min-width:16px;height:16px;border-radius:50%;background:#222;color:#fff;display:inline-flex;align-items:center;justify-content:center; border: 1px solid white; pointer-events: none;}
 
     /* Карточка товара */
-    .product-page { display: grid; grid-template-columns: 1.2fr 1fr; max-width: 1300px; margin: 50px auto; padding: 0 5%; gap: 50px; }
+    .product-page { display: grid; grid-template-columns: 1.1fr 1fr; max-width: 1300px; margin: 50px auto; padding: 0 5%; gap: 50px; }
     
-    /* Галерея */
-    .product-gallery { display: flex; flex-direction: column; gap: 15px; }
-    .main-image { width: 100%; aspect-ratio: 3/4; background: var(--warm); object-fit: cover; }
-    .thumbnails { display: flex; gap: 10px; }
-    .thumbnails img { width: 80px; height: 100px; object-fit: cover; cursor: pointer; opacity: 0.6; transition: 0.2s; background: var(--warm); }
-    .thumbnails img:hover, .thumbnails img.active { opacity: 1; border-bottom: 2px solid var(--ink); }
+    /* Карусель фото */
+    .product-gallery { display: flex; flex-direction: column; }
+    .gallery-carousel { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; gap: 0; background: var(--warm); aspect-ratio: 3/4; }
+    .gallery-carousel::-webkit-scrollbar { display: none; }
+    .gallery-carousel img { flex: 0 0 100%; width: 100%; height: 100%; object-fit: cover; scroll-snap-align: start; }
 
     /* Информация */
-    .product-details { display: flex; flex-direction: column; }
+    .product-details { display: flex; flex-direction: column; justify-content: center; }
     .product-details h1 { font-family: var(--serif); font-size: 36px; font-weight: 400; margin: 0 0 10px; line-height: 1.2; }
     .product-price { font-size: 22px; font-weight: 500; margin-bottom: 25px; }
     .product-desc { font-size: 13px; line-height: 1.8; color: #555; margin-bottom: 30px; }
@@ -49,7 +48,8 @@
     .size-selector { margin-bottom: 25px; }
     .size-label { display: block; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; margin-bottom: 10px; color: var(--muted); }
     .size-options { display: flex; gap: 10px; flex-wrap: wrap; }
-    .size-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 45px; height: 45px; border: 1px solid #ccc; background: none; cursor: pointer; font-family: inherit; font-size: 12px; transition: 0.2s; padding: 0 10px; }
+    /* ИСПРАВЛЕНИЕ: Кнопки размера теперь черные */
+    .size-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 45px; height: 45px; border: 1px solid #ccc; background: none; cursor: pointer; font-family: inherit; font-size: 12px; transition: 0.2s; padding: 0 10px; color: #171715; -webkit-tap-highlight-color: transparent; }
     .size-btn:hover { border-color: #171715; }
     .size-btn.active { background: #171715; color: white; border-color: #171715; }
     
@@ -57,14 +57,11 @@
     .add-cart-big:disabled { background: #ccc; border-color: #ccc; cursor: not-allowed; color: #777; }
     .add-cart-big:not(:disabled):hover { background: #fff; color: #1e1e1c; }
 
-    /* Адаптив */
     @media(max-width: 850px) {
       .header-inner{height:70px;padding:0 4%; grid-template-columns: auto 1fr auto;}
       .nav{display:none}.brand{font-size:26px}.header-actions .icon-btn svg { width: 22px; height: 22px; }
       .product-page { grid-template-columns: 1fr; gap: 30px; margin: 20px auto; padding: 0 4%; }
-      .product-gallery { flex-direction: column; }
-      .main-image { aspect-ratio: 1/1.2; }
-      .thumbnails { justify-content: center; }
+      .gallery-carousel { aspect-ratio: 1/1.2; }
       .product-details h1 { font-size: 28px; }
     }
   </style>
@@ -130,7 +127,7 @@
         if (get("image")) { img1 = `/thomasblg/images/${get("image").split('/').pop()}`; }
         if (get("image2")) { img2 = `/thomasblg/images/${get("image2").split('/').pop()}`; }
 
-        // 4. Формируем таблицу характеристик (только если есть данные)
+        // Таблица характеристик
         let specsHtml = "";
         if (material || color || season || country || sku) {
           specsHtml = `
@@ -144,7 +141,7 @@
           `;
         }
 
-        // 5. Формируем кнопки размеров
+        // Кнопки размеров
         let sizesHtml = "";
         if (sizes.length > 0) {
           sizesHtml = `
@@ -157,15 +154,16 @@
           `;
         }
 
-        // 6. Собираем страницу
-        const thumb2 = img2 ? `<img src="${img2}" onclick="swapImage(this, '${img2}')">` : '';
-        
+        // Фотографии для карусели
+        let galleryHtml = `<img src="${img1 || 'https://via.placeholder.com/600x800?text=No+Image'}" alt="${title}">`;
+        if (img2) {
+          galleryHtml += `<img src="${img2}" alt="${title}">`;
+        }
+
         document.getElementById('productPage').innerHTML = `
           <div class="product-gallery">
-            <img src="${img1 || 'https://via.placeholder.com/600x800?text=No+Image'}" class="main-image" id="mainImage" alt="${title}">
-            <div class="thumbnails">
-              <img src="${img1 || ''}" class="active" onclick="swapImage(this, '${img1}')">
-              ${thumb2}
+            <div class="gallery-carousel">
+              ${galleryHtml}
             </div>
           </div>
           
@@ -192,20 +190,11 @@
       }
     }
 
-    // Смена картинок
-    function swapImage(el, src) {
-      document.getElementById('mainImage').src = src;
-      document.querySelectorAll('.thumbnails img').forEach(img => img.classList.remove('active'));
-      el.classList.add('active');
-    }
-
-    // Выбор размера
     function selectSize(el, size) {
       document.querySelectorAll('.size-btn').forEach(btn => btn.classList.remove('active'));
       el.classList.add('active');
       selectedSize = size;
       
-      // Активируем кнопку "В корзину"
       const btn = document.getElementById('addToCartBtn');
       btn.disabled = false;
       btn.style.background = '#1e1e1c';
@@ -213,26 +202,20 @@
       btn.style.borderColor = '#1e1e1c';
     }
 
-    // Добавление в корзину
     function addToCart(id, title, price, image) {
-      if (!selectedSize) return; // Защита
+      if (!selectedSize) return;
       
       let cart = JSON.parse(localStorage.getItem("thomas-cart") || "[]");
       const item = cart.find(x => x.id === id && x.size === selectedSize);
       
-      if (item) {
-        item.qty++;
-      } else {
-        cart.push({ id, title, price, image, qty: 1, size: selectedSize });
-      }
+      if (item) { item.qty++; } else { cart.push({ id, title, price, image, qty: 1, size: selectedSize }); }
       
       localStorage.setItem("thomas-cart", JSON.stringify(cart));
       updateHeaderCounts();
       
       const btn = document.getElementById('addToCartBtn');
-      const originalText = btn.textContent;
       btn.textContent = "Добавлено ✓";
-      setTimeout(() => { btn.textContent = originalText; }, 2000);
+      setTimeout(() => { btn.textContent = "Добавить в корзину"; }, 2000);
     }
 
     function updateHeaderCounts() {
