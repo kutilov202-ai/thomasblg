@@ -495,15 +495,14 @@ async function loadCmsProducts(){
      const get = k => { const m = fm.match(new RegExp("^"+k+":\\s*(.*)$","m")); return m ? m[1].replace(/^['"]|['"]$/g, "") : ""; };
      
      const title=get("title"), price=Number(get("price")), description=get("description"), imagePath=get("image");
-     const stock = Number(get("stock")) || 0; 
      const isNew = get("is_new") === "true"; 
      
      let finalImg = "";
      if (imagePath) { const fileName = imagePath.split('/').pop(); finalImg = `/thomasblg/images/${fileName}`; }
      
-     if(title && price && isNew && stock > 0) {
+     if(title && price && isNew) {
          const category = filePath.split('/')[1]; 
-         newArrivals.push({id: filePath, title, price, category, description, image:finalImg, stock});
+         newArrivals.push({id: filePath, title, price, category, description, image:finalImg});
      }
    }
  } catch(err) { console.warn("Ошибка CMS:", err); }
