@@ -527,21 +527,31 @@ function render(){
   updateCounts();
 }
 
-function addToCart(id){const p=products.find(x=>x.id===id);if(!p)return;const item=cart.find(x=>x.id===id);if(item)item.qty++;else cart.push({id,qty:1});save();toast("Добавлено в корзину")}
+function addToCart(id){ 
+  const p = products.find(x=>x.id===id); 
+  if(!p) return; 
+  
+  let item = cart.find(x=>x.id===id); 
+  if(item) {
+    item.qty++;
+  } else {
+    // Сохраняем ВСЮ информацию о товаре сразу в корзину
+    cart.push({
+      id: p.id, 
+      title: p.title, 
+      price: p.price, 
+      image: p.image, 
+      qty: 1
+    }); 
+  }
+  save(); 
+  toast("Добавлено в корзину"); 
+}
 function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];save();render();if($("#drawer").classList.contains("open")&&$("#drawerTitle").textContent==="Избранное")showDrawer("favorites")}
 
 function showDrawer(type){
-  $("#drawerTitle").textContent = type==="cart" ? "Корзина" : "Избранное";
-  
-  const validCart = cart.filter(x => products.find(p => p.id === x.id));
-  const validFavorites = favorites.filter(id => products.find(p => p.id === id));
-  if (validCart.length !== cart.length || validFavorites.length !== favorites.length) {
-    cart = validCart;
-    favorites = validFavorites;
-    save(); 
-  }
 
-  const items = type==="cart" ? cart.map(x=>({...products.find(p=>p.id===x.id), qty:x.qty})) : favorites.map(id=>products.find(p=>p.id===id));
+  const items = type==="cart" ? cart : favorites.map(id => products.find(p => p.id === id)).filter(Boolean);
   
   let content = "";
   if(!items.length) {
