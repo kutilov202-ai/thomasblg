@@ -17,6 +17,7 @@ collections:
       - { label: "Название", name: "title", widget: "string" }
       - { label: "Артикул", name: "sku", widget: "string", required: false }
       - { label: "Цена", name: "price", widget: "number" }
+      - { label: "Количество на складе", name: "stock", widget: "number", default: 1 }
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Главное фото", name: "image", widget: "image" }
       - { label: "Второе фото (необязательно)", name: "image2", widget: "image", required: false }
@@ -146,3 +147,17 @@ collections:
     identifier_field: title
     slug: "{{slug}}"
     fields: *product_fields
+
+  # Добавлен раздел настроек главной страницы
+  - name: "settings"
+    label: "Настройки сайта"
+    files:
+      - name: "homepage"
+        label: "Главная страница"
+        file: "content/settings/homepage.yml"
+        fields:
+          - { label: "Бегущая строка", name: "announcement", widget: "string", required: false }
+          - { label: "Текст о бренде", name: "about_text", widget: "text", required: false }
+          - { label: "Email", name: "contact_email", widget: "string", required: false }
+          - { label: "Телефон", name: "contact_phone", widget: "string", required: false }
+          - { label: "Адрес", name: "contact_address", widget: "string", required: false }
