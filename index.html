@@ -448,8 +448,6 @@ let cart = JSON.parse(localStorage.getItem("thomas-cart") || "[]");
 let favorites = JSON.parse(localStorage.getItem("thomas-favorites") || "[]");
 const $ = s => document.querySelector(s);
 
-if (favorites.length > 0 && typeof favorites[0] === 'string') { favorites = []; localStorage.setItem("thomas-favorites", JSON.stringify([])); }
-
 function save() {
   localStorage.setItem("thomas-cart", JSON.stringify(cart));
   localStorage.setItem("thomas-favorites", JSON.stringify(favorites));
@@ -495,14 +493,15 @@ async function loadCmsProducts(){
      const get = k => { const m = fm.match(new RegExp("^"+k+":\\s*(.*)$","m")); return m ? m[1].replace(/^['"]|['"]$/g, "") : ""; };
      
      const title=get("title"), price=Number(get("price")), description=get("description"), imagePath=get("image");
+     const stock = Number(get("stock")) || 0; 
      const isNew = get("is_new") === "true"; 
      
      let finalImg = "";
      if (imagePath) { const fileName = imagePath.split('/').pop(); finalImg = `/thomasblg/images/${fileName}`; }
      
-     if(title && price && isNew) {
+     if(title && price && isNew && stock > 0) {
          const category = filePath.split('/')[1]; 
-         newArrivals.push({id: filePath, title, price, category, description, image:finalImg});
+         newArrivals.push({id: filePath, title, price, category, description, image:finalImg, stock});
      }
    }
  } catch(err) { console.warn("Ошибка CMS:", err); }
@@ -547,7 +546,13 @@ function addToCart(id){
   if(item) {
     item.qty++;
   } else {
-    cart.push({ id: p.id, title: p.title, price: p.price, image: p.image, qty: 1 }); 
+    cart.push({
+      id: p.id, 
+      title: p.title, 
+      price: p.price, 
+      image: p.image, 
+      qty: 1
+    }); 
   }
   save(); 
   animateIcon('cartButton');
@@ -556,7 +561,11 @@ function addToCart(id){
 
 function toggleFavorite(id, title, price, image, category){
   const index = favorites.findIndex(f => f.id === id);
-  if (index > -1) { favorites.splice(index, 1); } else { favorites.push({ id, title, price, image, category }); }
+  if (index > -1) {
+    favorites.splice(index, 1); 
+  } else {
+    favorites.push({ id, title, price, image, category }); 
+  }
   save(); 
   render(); 
   animateIcon('favoritesButton');
