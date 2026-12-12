@@ -17,7 +17,7 @@ collections:
       - { label: "Название", name: "title", widget: "string" }
       - { label: "Артикул", name: "sku", widget: "string", required: false }
       - { label: "Цена", name: "price", widget: "number" }
-      - { label: "Количество на складе", name: "stock", widget: "number", default: 10 } # <--- ДОБАВЛЕНО ПОЛЕ
+      - { label: "Количество на складе", name: "stock", widget: "number", default: 1 }
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Главное фото", name: "image", widget: "image" }
       - { label: "Второе фото (необязательно)", name: "image2", widget: "image", required: false }
@@ -27,10 +27,6 @@ collections:
       - { label: "Страна производства", name: "country", widget: "string", required: false }
       - { label: "Размеры (через запятую)", name: "sizes", widget: "string", required: false }
       - { label: "Добавить в Новинки", name: "is_new", widget: "boolean", default: false }
-
-  # ... (остальные категории women_weekend, women_pants и т.д. оставляете без изменений, они используют *product_fields) ...
-  
-  # Не забудьте вставить остальные коллекции из вашего старого файла!
 
   - name: "women_weekend"
     label: "Женская: Выходного дня"
