@@ -10,5 +10,5 @@ color: Бежевый
 season: Осень-зима
 country: Китай
 sizes: 42, 44, 46
-is_new: false
+is_new: true
 ---
