@@ -1,5 +1,5 @@
 ---
-title: serge
+title: Парка
 sku: '435'
 price: 354435
 stock: 2
