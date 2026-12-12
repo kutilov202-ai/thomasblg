@@ -818,12 +818,12 @@ render();
 loadCmsProducts(); 
 loadSiteSettings();
 
-// Принудительно перечитываем корзину из localStorage и обновляем счетчик
+// Принудительное обновление счетчика с задержкой в 1 секунду
 setTimeout(() => {
   cart = JSON.parse(localStorage.getItem("thomas-cart") || "[]");
   favorites = JSON.parse(localStorage.getItem("thomas-favorites") || "[]");
   updateCounts();
-}, 100);
+}, 1000);
   
 </script>
 </body>
