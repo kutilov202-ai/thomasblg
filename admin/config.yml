@@ -17,7 +17,6 @@ collections:
       - { label: "Название", name: "title", widget: "string" }
       - { label: "Артикул", name: "sku", widget: "string", required: false }
       - { label: "Цена", name: "price", widget: "number" }
-      - { label: "Остаток (шт.)", name: "stock", widget: "number", default: 0 }
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Главное фото", name: "image", widget: "image" }
       - { label: "Второе фото (необязательно)", name: "image2", widget: "image", required: false }
