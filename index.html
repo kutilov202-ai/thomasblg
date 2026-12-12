@@ -9,7 +9,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    /* ВСТАВЬТЕ СЮДА ВАШ БЛОК СТИЛЕЙ ИЗ СТАРОГО ФАЙЛА (он не менялся) */
     :root{--ink:#171715;--muted:#77756f;--line:#e9e7e2;--paper:#fff;--warm:#f5f3ef;--serif:"Playfair Display",Georgia,serif;--sans:"Manrope",Arial,sans-serif}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300}button,a{font:inherit;color:inherit}button{cursor:pointer}a{text-decoration:none}
     .icon-arrow { width: 11px; height: 11px; margin-left: 6px; margin-bottom: 1px; }
@@ -433,15 +432,15 @@ async function loadCmsProducts(){
      const get = k => { const m = fm.match(new RegExp("^"+k+":\\s*(.*)$","m")); return m ? m[1].replace(/^['"]|['"]$/g, "") : ""; };
      
      const title=get("title"), price=Number(get("price")), description=get("description"), imagePath=get("image");
+     const stock = Number(get("stock")) || 0;
      const isNew = get("is_new") === "true"; 
      
      let finalImg = "";
      if (imagePath) { const fileName = imagePath.split('/').pop(); finalImg = `/thomasblg/images/${fileName}`; }
      
-     // Убрали проверку stock > 0, чтобы новинки появлялись сразу
-     if(title && price && isNew) {
+     if(title && price && isNew && stock > 0) {
          const category = filePath.split('/')[1]; 
-         newArrivals.push({id: filePath, title, price, category, description, image:finalImg});
+         newArrivals.push({id: filePath, title, price, category, description, image:finalImg, stock});
      }
    }
  } catch(err) { console.warn("Ошибка CMS:", err); }
@@ -482,6 +481,11 @@ function addToCart(id){
   const p = products.find(x=>x.id===id); 
   if(!p) return; 
   
+  if (p.stock <= 0) {
+    toast("Этого товара нет в наличии");
+    return;
+  }
+
   let item = cart.find(x=>x.id===id); 
   if(item) {
     item.qty++;
@@ -569,7 +573,17 @@ function updateQty(id, change) {
   const item = cart.find(x => x.id === id);
   if (!item) return;
   item.qty += change;
-  if (item.qty <= 0) { cart = cart.filter(x => x.id !== id); }
+  
+  if (item.qty <= 0) { 
+    cart = cart.filter(x => x.id !== id); 
+    if (cart.length === 0) {
+      $("#drawerContent").innerHTML = '<div class="empty">Ваша корзина пока пуста.</div>';
+      $("#drawer").classList.add("open"); 
+      $("#backdrop").classList.add("show");
+      return; 
+    }
+  }
+  
   save();
   showDrawer("cart"); 
 }
