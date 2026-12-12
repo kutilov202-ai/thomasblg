@@ -151,6 +151,8 @@
     let favorites = JSON.parse(localStorage.getItem("thomas-favorites") || "[]");
     let products = []; 
 
+    if (favorites.length > 0 && typeof favorites[0] === 'string') { favorites = []; localStorage.setItem("thomas-favorites", JSON.stringify([])); }
+
     function save() {
       localStorage.setItem("thomas-cart", JSON.stringify(cart));
       localStorage.setItem("thomas-favorites", JSON.stringify(favorites));
