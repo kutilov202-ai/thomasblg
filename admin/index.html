@@ -7,30 +7,35 @@
   <title>Редактор контента</title>
 </head>
 <body>
-  <!-- Загружаем саму Svetia (Decap CMS) -->
+  <!-- 1. Загружаем саму Svetia (Decap CMS) -->
   <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
 
-  <!-- Наш скрипт для добавления кнопки Excel -->
+  <!-- 2. Скрипт для интеграции кнопки Excel -->
   <script>
-    // Ждем, пока Svetia загрузится
     window.addEventListener('load', function() {
+      // Ждем, пока Svetia полностью загрузит свой интерфейс
       setTimeout(function() {
-        // Ищем верхнюю панель Svetia
+        // Ищем верхнюю панель (тулбар) Svetia
         const toolbar = document.querySelector('header'); 
+        
         if (toolbar) {
           // Создаем кнопку
           const exportBtn = document.createElement('a');
+          
+          // ВСТАВЬТЕ СЮДА ВАШУ ССЫЛКУ ИЗ GOOGLE SCRIPT (с ?action=excel на конце!)
           exportBtn.href = "https://script.google.com/macros/s/https://script.google.com/macros/s/AKfycbzY3P_88mip-rZratdhJSTv6sA5HhdUnj79RzrgS87h9WGGdV1OitekW6KkAEWrCq8L3A/exec/exec?action=excel";
+          
           exportBtn.target = "_blank";
           exportBtn.innerHTML = "Скачать Excel";
           
-          // Стилизуем кнопку под дизайн Svetia
+          // Стилизуем кнопку так, чтобы она выглядела как родная кнопка Svetia
           exportBtn.style.cssText = `
             background: #ffffff;
             color: #171715;
             border: 1px solid #171715;
             padding: 8px 16px;
             font-size: 12px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             font-weight: 500;
             text-decoration: none;
             border-radius: 4px;
@@ -39,15 +44,18 @@
             align-items: center;
             cursor: pointer;
             transition: 0.2s;
+            height: 36px; /* Высота под стандартные кнопки */
+            box-sizing: border-box;
           `;
           
+          // Эффект при наведении
           exportBtn.onmouseover = () => exportBtn.style.background = '#f0f0f0';
           exportBtn.onmouseout = () => exportBtn.style.background = '#ffffff';
 
-          // Вставляем кнопку в панель
+          // Вставляем кнопку в конец панели (справа)
           toolbar.appendChild(exportBtn);
         }
-      }, 1500); // Ждем 1.5 секунды, чтобы Svetia успела прогрузиться
+      }, 1500); // Ждем 1.5 секунды, чтобы Svetia успела отрисоваться
     });
   </script>
 </body>
