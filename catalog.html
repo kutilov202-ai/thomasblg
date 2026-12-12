@@ -6,7 +6,6 @@
 <style>
   :root{--ink:#171715;--muted:#77756f;--line:#e9e7e2;--paper:#fff;--warm:#f5f3ef;--serif:"Playfair Display",Georgia,serif;--sans:"Manrope",Arial,sans-serif}
   *{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-weight:300}
-  
   header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
   .header-inner{height:82px;max-width:1600px;margin:auto;padding:0 5.2%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
   .nav{display:flex;gap:27px;align-items:center}.nav a{text-decoration:none;color:#171715 !important;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
@@ -17,15 +16,12 @@
   .header-actions .icon-btn svg { width: 28px; height: 28px; pointer-events: none; stroke: #171715 !important;}
   .icon-btn.bounce { animation: iconBounce 0.4s ease; }
   @keyframes iconBounce { 0% { transform: scale(1); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
-  
   .nav button { border:0; background:none; padding:8px 0; font-size:10px; letter-spacing:.12em; text-transform:uppercase; display:flex; align-items:center; gap:6px; color: #171715 !important; outline: none; cursor: pointer;}
   .nav button:hover { opacity:.55; }
-
   .page-title{padding:80px 5.2% 40px;max-width:1600px;margin:auto;text-align:center;}
   .page-title h1{font-family:var(--serif);font-size:48px;font-weight:400;margin:0}
   .products{max-width:1600px;margin:auto;padding:20px 5.2% 100px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:36px 18px}
   .product-card{min-width:0}
-  
   .product-photo { position: relative; aspect-ratio: 3/4; background: var(--warm); overflow: hidden; cursor: pointer; transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease; -webkit-tap-highlight-color: transparent; user-select: none; transform: translateZ(0); }
   .product-photo img { width: 100%; height: 100%; object-fit: cover; transition: transform .65s cubic-bezier(.2,.7,.2,1); pointer-events: none; }
   @media (hover: hover) and (pointer: fine) { .product-photo:hover { transform: perspective(1000px) rotateX(2deg) rotateY(-2deg) scale(1.02); box-shadow: 0 10px 25px rgba(0,0,0,0.1); } }
@@ -37,35 +33,26 @@
   .product-name{font-size:11px;letter-spacing:.035em}.price{font-size:11px;white-space:nowrap}
   .add-cart{ margin-top:15px; width:100%; border:1px solid #171715 !important; background:var(--paper); color:#171715 !important; -webkit-text-fill-color: #171715; padding:14px; font-size:10px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; transition:all 0.2s ease; cursor:pointer; font-family:inherit; -webkit-appearance: none; appearance: none; outline: none; border-radius: 0; }
   .add-cart:hover{background:#171715; color:white !important; -webkit-text-fill-color: white;}
-
   .drawer-backdrop{position:fixed;inset:0;background:#0006;z-index:40;opacity:0;visibility:hidden;transition:.25s}.drawer-backdrop.show{opacity:1;visibility:visible}
   .drawer{position:fixed;z-index:41;right:0;top:0;height:100%;width:min(440px,100%);background:#fff;transform:translateX(100%);transition:.3s;padding:28px;overflow:auto}.drawer.open{transform:translateX(0)}
   .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px}.drawer-head h3{font-family:var(--serif);font-size:27px;font-weight:400;margin:0}.close{border:0;background:none;font-size:23px;cursor:pointer; color: #171715 !important; outline: none;}
-  
   .drawer-carousel { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; }
   .drawer-item { display: flex; flex-direction: row; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--line); gap: 15px; }
   .drawer-item:last-child { border-bottom: none; }
-
   .drawer-item-info { flex: 1; display: flex; flex-direction: column; gap: 5px; }
   .drawer-item-info strong { font-size: 13px; font-weight: 500; line-height: 1.3; }
   .drawer-item-info small { font-size: 11px; color: var(--muted); }
-  
   .drawer-item img { width: 70px; height: 90px; object-fit: cover; background: var(--warm); flex-shrink: 0; }
-  
   .qty-controls { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
   .qty-btn { width: 24px; height: 24px; border: 1px solid #ccc; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; color: #171715; transition: 0.2s; }
   .qty-btn:hover { background: #f0f0f0; }
   .qty-value { font-size: 12px; min-width: 15px; text-align: center; }
-
   .drawer-total{display:flex;justify-content:space-between;margin:24px 0;font-size:14px;font-weight:500}.drawer-note{font-size:10px;color:var(--muted);line-height:1.8}
   .empty{padding:40px 0;color:var(--muted);font-size:11px;text-align:center}
-  
   .checkout-btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 16px; background: #1e1e1c; color: white; border: 1px solid #1e1e1c; font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: all 0.25s ease; font-family: inherit; }
   .checkout-btn:hover { background: #fff; color: #1e1e1c; }
   .checkout-btn:disabled { background: #ccc; border-color: #ccc; cursor: not-allowed; color: #777; }
-
   .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#222;color:white;padding:13px 20px;font-size:10px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:.25s;z-index:60}.toast.show{opacity:1;transform:translate(-50%,0)}
-
   .catalog-sidebar-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 100; opacity: 0; visibility: hidden; transition: 0.3s; }
   .catalog-sidebar-backdrop.show { opacity: 1; visibility: visible; }
   .catalog-sidebar { position: fixed; left: -100%; top: 0; height: 100%; width: min(320px, 85%); background: #fff; z-index: 101; transition: 0.3s ease-in-out; display: flex; flex-direction: column; box-shadow: 5px 0 20px rgba(0,0,0,0.1); scrollbar-width: none; -ms-overflow-style: none; }
@@ -84,7 +71,6 @@
   .group-links.active { display: flex; }
   .group-links a { font-size: 11px; color: #666; text-decoration: none; padding-left: 15px; padding-top: 5px; padding-bottom: 5px;}
   .group-links a:hover { color: #000; }
-
   #successOrderModal { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 300; opacity: 0; visibility: hidden; transition: 0.3s; }
   #successOrderModal.show { opacity: 1; visibility: visible; }
   .success-modal-content { background: #fff; width: 90%; max-width: 400px; padding: 40px; position: relative; transform: translateY(20px); transition: 0.3s; text-align: center; }
@@ -93,7 +79,6 @@
   .success-modal-content p { font-size: 14px; color: #555; margin-bottom: 10px; }
   .success-modal-content .order-id { font-size: 20px; font-weight: bold; color: #171715; margin: 20px 0; letter-spacing: 2px;}
   .modal-close { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 24px; cursor: pointer; color: #171715; }
-
   @media(max-width:850px){
     .header-inner{height:70px;padding:0 4%; grid-template-columns: auto 1fr auto;}
     .nav{display:none}.brand{font-size:26px}.header-actions .icon-btn svg { width: 22px; height: 22px; }
@@ -107,7 +92,6 @@
   }
 </style>
 </head><body>
-
 <header>
   <div class="header-inner">
     <button class="mobile-menu" id="mobileMenu" aria-label="Открыть меню">
@@ -129,7 +113,6 @@
     </div>
   </div>
 </header>
-
 <div class="catalog-sidebar-backdrop" id="catalogSidebarBackdrop"></div>
 <aside class="catalog-sidebar" id="catalogSidebar">
   <div class="sidebar-head">
@@ -180,17 +163,14 @@
     </div>
   </div>
 </aside>
-
 <div class="page-title"><h1 id="pageTitle">Каталог</h1></div>
 <div class="products" id="products"></div>
-
 <div class="drawer-backdrop" id="backdrop"></div>
 <aside class="drawer" id="drawer" aria-label="Панель покупок">
   <div class="drawer-head"><h3 id="drawerTitle">Корзина</h3><button class="close" id="closeDrawer" aria-label="Закрыть">×</button></div>
   <div id="drawerContent"></div>
 </aside>
 <div class="toast" id="toast"></div>
-
 <div id="successOrderModal">
   <div class="success-modal-content">
     <button class="modal-close" onclick="closeSuccessModal()">×</button>
@@ -200,13 +180,14 @@
     <p style="font-size: 12px; color: #777;">Сделайте скриншот этого экрана, чтобы сохранить номер заказа.</p>
   </div>
 </div>
-
 <script>
 const money = n => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
 let products = [];
 let cart = JSON.parse(localStorage.getItem("thomas-cart") || "[]");
 let favorites = JSON.parse(localStorage.getItem("thomas-favorites") || "[]");
 const $ = s => document.querySelector(s);
+
+if (favorites.length > 0 && typeof favorites[0] === 'string') { favorites = []; localStorage.setItem("thomas-favorites", JSON.stringify([])); }
 
 function save() {
   localStorage.setItem("thomas-cart", JSON.stringify(cart));
@@ -267,7 +248,8 @@ async function load() {
       let finalImg = "";
       if (image) { const fileName = image.split('/').pop(); finalImg = `/thomasblg/images/${fileName}`; }
       
-      if (title && price && stock > 0) {
+      // Убрали проверку stock > 0, чтобы новые товары появлялись сразу
+      if (title && price) {
         loaded.push({id: filePath, title, price, image: finalImg, description, sizes, stock});
       }
     }
