@@ -326,7 +326,7 @@ function showDrawer(type){
   
   
 
-const items = type==="cart" ? cart : favorites.map(id => products.find(p => p.id === id)).filter(Boolean);
+const items = type==="cart" ? cart : favorites.map(id=>products.find(p=>p.id===id)).filter(Boolean);
   
   let content = "";
   if(!items.length) {
@@ -469,8 +469,8 @@ document.addEventListener("click", e => {
   if(fav) toggleFavorite(fav.dataset.fav); if(add) addToCart(add.dataset.add);
   if(remove) { const id = remove.dataset.remove; if(remove.dataset.type==="cart") cart = cart.filter(x=>x.id!==id); else favorites = favorites.filter(x=>x!==id); save(); showDrawer(remove.dataset.type); }
 });
-$("#cartButton").onclick = () => { window.location.href = 'index.html?openCart=true'; }; 
-$("#favoritesButton").onclick = () => { window.location.href = 'index.html?openFavorites=true'; };
+$("#cartButton").onclick = () => showDrawer("cart");
+$("#favoritesButton").onclick = () => showDrawer("favorites");
 
 load();
 </script></body></html>
