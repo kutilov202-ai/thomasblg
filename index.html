@@ -26,13 +26,8 @@
     .header-actions{display:flex;justify-content:flex-end;gap:24px;align-items:center}
     .header-actions .icon-btn svg { width: 28px; height: 28px; pointer-events: none; stroke: #171715 !important;}
     .icon-btn{position:relative; padding: 0 !important; border: none; background: none; outline: none; transition: transform 0.2s;}
-    /* Анимация подпрыгивания для иконки */
     .icon-btn.bounce { animation: iconBounce 0.4s ease; }
-    @keyframes iconBounce {
-      0% { transform: scale(1); }
-      50% { transform: scale(1.3); }
-      100% { transform: scale(1); }
-    }
+    @keyframes iconBounce { 0% { transform: scale(1); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
     
     .mobile-menu{display:none;border:0;background:none;padding:0; color: #171715 !important; cursor: pointer;}
     
@@ -130,7 +125,6 @@
     .footer-brand{font-family:var(--serif);font-size:28px;letter-spacing:.2em}.footer-col strong{display:block;font-size:9px;letter-spacing:.15em;text-transform:uppercase;margin-bottom:18px}
     .footer-col a,.footer-col p{display:block;font-size:10px;color:#686761;margin:0 0 12px}.copyright{max-width:1500px;margin:55px auto 0;border-top:1px solid var(--line);padding-top:20px;font-size:8px;color:#888;letter-spacing:.1em}
     
-    /* МОДАЛЬНЫЕ ОКНА (Оплата/Доставка) */
     .modal-overlay {
       position: fixed; inset: 0; background: rgba(0,0,0,0.5);
       display: flex; align-items: center; justify-content: center;
@@ -138,8 +132,8 @@
     }
     .modal-overlay.show { opacity: 1; visibility: visible; }
     .modal-content {
-      background: rgba(255, 255, 255, 0.95); /* Полупрозрачный фон */
-      backdrop-filter: blur(10px); /* Эффект размытия */
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(10px);
       width: 90%; max-width: 500px; padding: 40px;
       position: relative; transform: translateY(20px); transition: 0.3s;
     }
@@ -151,7 +145,6 @@
     .modal-content h3 { font-family: var(--serif); font-size: 24px; margin-top: 0; margin-bottom: 20px; }
     .modal-content p { font-size: 13px; line-height: 1.8; color: #555; margin-bottom: 15px; }
 
-    /* ОКНО УСПЕШНОГО ЗАКАЗА */
     #successOrderModal {
       position: fixed; inset: 0; background: rgba(0,0,0,0.7);
       display: flex; align-items: center; justify-content: center;
@@ -306,7 +299,6 @@
       <a class="brand" href="index.html" aria-label="THOMAS — главная">THOMAS<small>CONTEMPORARY WARDROBE</small></a>
       
       <div class="header-actions">
-        <!-- Убраны цифры из иконок -->
         <button class="icon-btn" id="favoritesButton" aria-label="Избранное">
           <svg viewBox="0 0 24 24" fill="none" stroke="#171715" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </button>
@@ -483,7 +475,6 @@
     <div class="copyright">© 2026 THOMAS. ALL RIGHTS RESERVED.</div>
   </footer>
 
-  <!-- МОДАЛЬНЫЕ ОКНА (ПОЛУПРОЗРАЧНЫЕ) -->
   <div class="modal-overlay" id="modal-payment">
     <div class="modal-content">
       <button class="modal-close" onclick="closeModal('payment')">×</button>
@@ -504,7 +495,6 @@
     </div>
   </div>
 
-  <!-- ОКНО УСПЕШНОГО ЗАКАЗА -->
   <div id="successOrderModal">
     <div class="success-modal-content">
       <button class="modal-close" onclick="closeSuccessModal()">×</button>
@@ -523,36 +513,26 @@
   <div class="toast" id="toast"></div>
 
 <script>
-// Инициализация переменных
 const money = n => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
 let products = [];
 let cart = JSON.parse(localStorage.getItem("thomas-cart") || "[]");
 let favorites = JSON.parse(localStorage.getItem("thomas-favorites") || "[]");
 const $ = s => document.querySelector(s);
 
-// Обновление данных (без вывода цифр)
-function updateData() {
-  // Больше не обновляем цифры, так как их нет
-}
-
-// Сохранение
 function save() {
   localStorage.setItem("thomas-cart", JSON.stringify(cart));
   localStorage.setItem("thomas-favorites", JSON.stringify(favorites));
-  updateData();
 }
 
-// Анимация подпрыгивания
 function animateIcon(iconId) {
   const icon = document.getElementById(iconId);
   if (!icon) return;
   icon.classList.remove('bounce');
-  void icon.offsetWidth; // Триггер перерисовки
+  void icon.offsetWidth; 
   icon.classList.add('bounce');
   setTimeout(() => icon.classList.remove('bounce'), 400);
 }
 
-// Уведомление
 function toast(message) {
   const t = $("#toast");
   t.textContent = message;
@@ -560,7 +540,6 @@ function toast(message) {
   setTimeout(() => t.classList.remove("show"), 2100);
 }
 
-// Загрузка товаров
 async function loadCmsProducts(){
  const repo="kutilov202-ai/thomasblg", branch="main";
  const newArrivals=[]; 
@@ -603,7 +582,6 @@ async function loadCmsProducts(){
  render();
 }
 
-// Отрисовка
 function render(){
   const featured = $("#featuredProducts");
   if (products.length === 0) {
@@ -614,13 +592,13 @@ function render(){
 }
 
 function productCard(p){
-  const liked=favorites.includes(p.id);
+  const liked = favorites.some(f => f.id === p.id);
   const imgSrc = p.image && p.image !== '/thomasblg/images/' ? p.image : 'https://via.placeholder.com/300x400?text=No+Image';
   
   return `<article class="product-card">
     <div class="product-photo" onclick="window.location.href='product.html?id=${encodeURIComponent(p.id)}'">
       <img loading="lazy" src="${imgSrc}" alt="${p.title}" onerror="this.src='https://via.placeholder.com/300x400?text=No+Image'">
-      <button class="heart ${liked?"active":""}" data-fav="${p.id}" aria-label="В избранное" onclick="event.stopPropagation(); toggleFavorite('${p.id}')">
+      <button class="heart ${liked?"active":""}" data-fav="${p.id}" aria-label="В избранное" onclick="event.stopPropagation(); toggleFavorite('${p.id}', '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.image}', '${p.category}')">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
       </button>
     </div>
@@ -632,7 +610,6 @@ function productCard(p){
   </article>`
 }
 
-// Добавление в корзину
 function addToCart(id){ 
   const p = products.find(x=>x.id===id); 
   if(!p) return; 
@@ -654,20 +631,24 @@ function addToCart(id){
   toast("Добавлено в корзину"); 
 }
 
-// Переключение избранного
-function toggleFavorite(id){ 
-  favorites = favorites.includes(id) ? favorites.filter(x=>x!==id) : [...favorites, id]; 
+// ФУНКЦИЯ ДОБАВЛЕНИЯ В ИЗБРАННОЕ (ПРИНИМАЕТ ПОЛНЫЕ ДАННЫЕ)
+function toggleFavorite(id, title, price, image, category){
+  const index = favorites.findIndex(f => f.id === id);
+  if (index > -1) {
+    favorites.splice(index, 1); // Удаляем из избранного
+  } else {
+    favorites.push({ id, title, price, image, category }); // Добавляем полный объект
+  }
   save(); 
   render(); 
   animateIcon('favoritesButton');
   if($("#drawer").classList.contains("open") && $("#drawerTitle").textContent==="Избранное") showDrawer("favorites"); 
 }
 
-// Корзина / Избранное
 function showDrawer(type){
   $("#drawerTitle").textContent = type==="cart" ? "Корзина" : "Избранное";
   
-  const items = type==="cart" ? cart : favorites.map(id=>products.find(p=>p.id===id)).filter(Boolean);
+  const items = type==="cart" ? cart : favorites;
   
   let content = "";
   if(!items.length) {
@@ -685,7 +666,7 @@ function showDrawer(type){
             <button class="qty-btn" onclick="updateQty('${p.id}', 1)">+</button>
           </div>` : `
           <div style="margin-top: 8px;">
-            <button class="remove" data-add="${p.id}" style="display:inline-block; border:none; background:#f0f0f0; cursor:pointer; padding:6px 12px; font-size:10px; text-transform:uppercase; letter-spacing:0.05em; border-radius:2px;">В корзину</button>
+            <button class="remove" onclick="addToCartFromFavorites('${p.id}', '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.image}')" style="display:inline-block; border:none; background:#f0f0f0; cursor:pointer; padding:6px 12px; font-size:10px; text-transform:uppercase; letter-spacing:0.05em; border-radius:2px;">В корзину</button>
           </div>
           `}
         </div>
@@ -724,6 +705,23 @@ function showDrawer(type){
   $("#drawerContent").innerHTML = content; 
   $("#drawer").classList.add("open"); 
   $("#backdrop").classList.add("show");
+}
+
+// Перенос из избранного в корзину
+function addToCartFromFavorites(id, title, price, image) {
+    let item = cart.find(x => x.id === id);
+    if (item) {
+        item.qty++;
+    } else {
+        cart.push({ id, title, price, image, qty: 1 });
+    }
+    save();
+    animateIcon('cartButton');
+    toast("Товар добавлен в корзину");
+    // Удаляем из избранного
+    favorites = favorites.filter(f => f.id !== id);
+    save();
+    showDrawer("favorites"); // Обновляем окно избранного
 }
 
 function closeDrawer() { $("#drawer").classList.remove("open"); $("#backdrop").classList.remove("show"); }
@@ -796,7 +794,6 @@ function submitOrder(total, itemsString) {
   })
   .then(() => {
     cart = []; save(); closeDrawer();
-    // Показываем модальное окно успешного заказа
     document.getElementById('successOrderId').textContent = orderId;
     document.getElementById('successOrderModal').classList.add('show');
   })
@@ -808,12 +805,10 @@ function submitOrder(total, itemsString) {
   });
 }
 
-// Закрытие окна успешного заказа
 function closeSuccessModal() {
   document.getElementById('successOrderModal').classList.remove('show');
 }
 
-// Модальные окна
 function openModal(type) {
   event.preventDefault(); 
   document.getElementById(`modal-${type}`).classList.add('show');
@@ -822,7 +817,6 @@ function closeModal(type) {
   document.getElementById(`modal-${type}`).classList.remove('show');
 }
 
-// Меню каталога
 const sidebar = document.getElementById('catalogSidebar');
 const backdrop = document.getElementById('catalogSidebarBackdrop');
 
@@ -841,16 +835,22 @@ document.querySelectorAll('.group-toggle').forEach(btn => {
 document.addEventListener("click",e=>{
   const fav=e.target.closest("[data-fav]"),add=e.target.closest("[data-add]"),remove=e.target.closest("[data-remove]");
   
-  if(fav) toggleFavorite(fav.dataset.fav);
+  if(fav) {
+    // Если кликнули на сердечко, передаем данные товара
+    const id = fav.dataset.fav;
+    const product = products.find(p => p.id === id);
+    if (product) {
+      toggleFavorite(product.id, product.title, product.price, product.image, product.category);
+    }
+  }
   if(add) addToCart(add.dataset.add);
-  if(remove){const id=remove.dataset.remove;if(remove.dataset.type==="cart")cart=cart.filter(x=>x.id!==id);else favorites=favorites.filter(x=>x!==id);save();showDrawer(remove.dataset.type)}
+  if(remove){const id=remove.dataset.remove;if(remove.dataset.type==="cart")cart=cart.filter(x=>x.id!==id);else favorites=favorites.filter(x=>x.id!==id);save();showDrawer(remove.dataset.type)}
 });
 
 $("#cartButton").onclick=()=>showDrawer("cart");
 $("#favoritesButton").onclick=()=>showDrawer("favorites");
 $("#closeDrawer").onclick=closeDrawer;
 $("#backdrop").onclick=closeDrawer;
-$("#newsletterForm").onsubmit=e=>{e.preventDefault();toast("Спасибо! Форма подписки готова к подключению.");e.target.reset()};
 
 const carousel = document.getElementById('categoryCarousel');
 document.getElementById('carouselPrev').onclick = () => { carousel.scrollBy({ left: -300, behavior: 'smooth' }); };
@@ -886,11 +886,9 @@ async function loadSiteSettings(){
   } catch(e) { console.warn("Site settings unavailable", e); }
 }
 
-// Запуск
 render(); 
 loadCmsProducts(); 
 loadSiteSettings();
-updateData();
 </script>
 </body>
 </html>
