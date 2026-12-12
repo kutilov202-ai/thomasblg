@@ -805,7 +805,14 @@ async function loadSiteSettings(){
     if(val("contact_address")) document.getElementById("contactAddress").textContent = val("contact_address");
   } catch(e) { console.warn("Site settings unavailable", e); }
 }
-  
+// Автооткрытие корзины, если пришли с другой страницы
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('openCart') === 'true') {
+  setTimeout(() => showDrawer("cart"), 500);
+}
+if (urlParams.get('openFavorites') === 'true') {
+  setTimeout(() => showDrawer("favorites"), 500);
+}
 render(); 
 loadCmsProducts(); 
 loadSiteSettings();
