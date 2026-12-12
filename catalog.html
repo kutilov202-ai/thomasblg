@@ -248,7 +248,6 @@ async function load() {
       let finalImg = "";
       if (image) { const fileName = image.split('/').pop(); finalImg = `/thomasblg/images/${fileName}`; }
       
-      // Убрали проверку stock > 0, чтобы новые товары появлялись сразу
       if (title && price) {
         loaded.push({id: filePath, title, price, image: finalImg, description, sizes, stock});
       }
@@ -263,16 +262,20 @@ function render() {
   document.getElementById("products").innerHTML = products.map(p => {
     const liked = favorites.some(f => f.id === p.id);
     const imgSrc = p.image && p.image !== '/thomasblg/images/' ? p.image : 'https://via.placeholder.com/300x400?text=No+Image';
+    const isOutOfStock = p.stock <= 0;
     
-    return `<article class="product-card">
-      <div class="product-photo" onclick="window.location.href='product.html?id=${encodeURIComponent(p.id)}'">
+    return `<article class="product-card" style="${isOutOfStock ? 'opacity: 0.6;' : ''}">
+      <div class="product-photo" ${!isOutOfStock ? `onclick="window.location.href='product.html?id=${encodeURIComponent(p.id)}'"` : ''}>
         <img src="${imgSrc}" alt="${p.title}" onerror="this.src='https://via.placeholder.com/300x400?text=No+Image'">
+        ${isOutOfStock ? '<div style="position:absolute;inset:0;background:rgba(255,255,255,0.7);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:14px;letter-spacing:2px;color:#171715;">НЕТ В НАЛИЧИИ</div>' : ''}
         <button class="heart ${liked?"active":""}" data-fav="${p.id}" aria-label="В избранное" onclick="event.stopPropagation(); toggleFavorite('${p.id}', '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.image}', '${p.category || ''}')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="#171715" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </button>
       </div>
       <div class="product-info"><div class="product-name">${p.title}</div><div class="price">${money(p.price)}</div></div>
-      <button class="add-cart" data-add="${p.id}">Добавить в корзину +</button>
+      <button class="add-cart" data-add="${p.id}" ${isOutOfStock ? 'disabled style="background:#ccc;border-color:#ccc;cursor:not-allowed;color:#fff;"' : ''}>
+        ${isOutOfStock ? 'Нет в наличии' : 'Добавить в корзину +'}
+      </button>
     </article>`;
   }).join("") || "<p>Товаров пока нет.</p>";
 }
@@ -281,6 +284,11 @@ function addToCart(id){
   const p = products.find(x=>x.id===id); 
   if(!p) return; 
   
+  if (p.stock <= 0) {
+    toast("Этого товара нет в наличии");
+    return;
+  }
+
   if (p.sizes && p.sizes.length > 0) {
     window.location.href = `product.html?id=${encodeURIComponent(p.id)}`;
     return;
@@ -367,7 +375,17 @@ function updateQty(id, change) {
   const item = cart.find(x => x.id === id);
   if (!item) return;
   item.qty += change;
-  if (item.qty <= 0) { cart = cart.filter(x => x.id !== id); }
+  
+  if (item.qty <= 0) { 
+    cart = cart.filter(x => x.id !== id); 
+    if (cart.length === 0) {
+      $("#drawerContent").innerHTML = '<div class="empty">Ваша корзина пока пуста.</div>';
+      $("#drawer").classList.add("open"); 
+      $("#backdrop").classList.add("show");
+      return; 
+    }
+  }
+  
   save();
   showDrawer("cart"); 
 }
