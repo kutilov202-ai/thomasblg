@@ -10,6 +10,6 @@ material: ''
 color: ''
 season: ''
 country: ''
-sizes: ''
+sizes: S, M, L
 is_new: false
 ---
