@@ -16,7 +16,6 @@
   .icon-btn{position:relative; padding: 0; border:none; background:none; cursor:pointer; display:flex; align-items:center; outline: none; transition: transform 0.2s;}
   .header-actions .icon-btn svg { width: 28px; height: 28px; pointer-events: none; stroke: #171715 !important;}
   
-  /* Анимация подпрыгивания */
   .icon-btn.bounce { animation: iconBounce 0.4s ease; }
   @keyframes iconBounce { 0% { transform: scale(1); } 50% { transform: scale(1.3); } 100% { transform: scale(1); } }
   
@@ -40,7 +39,6 @@
   .add-cart{ margin-top:15px; width:100%; border:1px solid #171715 !important; background:var(--paper); color:#171715 !important; -webkit-text-fill-color: #171715; padding:14px; font-size:10px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; transition:all 0.2s ease; cursor:pointer; font-family:inherit; -webkit-appearance: none; appearance: none; outline: none; border-radius: 0; }
   .add-cart:hover{background:#171715; color:white !important; -webkit-text-fill-color: white;}
 
-  /* Корзина и модалки */
   .drawer-backdrop{position:fixed;inset:0;background:#0006;z-index:40;opacity:0;visibility:hidden;transition:.25s}.drawer-backdrop.show{opacity:1;visibility:visible}
   .drawer{position:fixed;z-index:41;right:0;top:0;height:100%;width:min(440px,100%);background:#fff;transform:translateX(100%);transition:.3s;padding:28px;overflow:auto}.drawer.open{transform:translateX(0)}
   .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px}.drawer-head h3{font-family:var(--serif);font-size:27px;font-weight:400;margin:0}.close{border:0;background:none;font-size:23px;cursor:pointer; color: #171715 !important; outline: none;}
@@ -94,7 +92,6 @@
   .group-links a { font-size: 11px; color: #666; text-decoration: none; padding-left: 15px; padding-top: 5px; padding-bottom: 5px;}
   .group-links a:hover { color: #000; }
 
-  /* Окно успешного заказа */
   #successOrderModal { position: fixed; inset: 0; background: rgba(0,0,0,0.7); display: flex; align-items: center; justify-content: center; z-index: 300; opacity: 0; visibility: hidden; transition: 0.3s; }
   #successOrderModal.show { opacity: 1; visibility: visible; }
   .success-modal-content { background: #fff; width: 90%; max-width: 400px; padding: 40px; position: relative; transform: translateY(20px); transition: 0.3s; text-align: center; }
@@ -133,7 +130,6 @@
     <a class="brand" href="index.html">THOMAS<small>CONTEMPORARY WARDROBE</small></a>
     
     <div class="header-actions">
-      <!-- Убраны цифры -->
       <button class="icon-btn" id="favoritesButton" aria-label="Избранное">
         <svg viewBox="0 0 24 24" fill="none" stroke="#171715" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
       </button>
@@ -205,7 +201,6 @@
 </aside>
 <div class="toast" id="toast"></div>
 
-<!-- Окно успешного заказа -->
 <div id="successOrderModal">
   <div class="success-modal-content">
     <button class="modal-close" onclick="closeSuccessModal()">×</button>
@@ -297,13 +292,13 @@ async function load() {
 
 function render() {
   document.getElementById("products").innerHTML = products.map(p => {
-    const liked = favorites.includes(p.id);
+    const liked = favorites.some(f => f.id === p.id);
     const imgSrc = p.image && p.image !== '/thomasblg/images/' ? p.image : 'https://via.placeholder.com/300x400?text=No+Image';
     
     return `<article class="product-card">
       <div class="product-photo" onclick="window.location.href='product.html?id=${encodeURIComponent(p.id)}'">
         <img src="${imgSrc}" alt="${p.title}" onerror="this.src='https://via.placeholder.com/300x400?text=No+Image'">
-        <button class="heart ${liked?"active":""}" data-fav="${p.id}" aria-label="В избранное" onclick="event.stopPropagation(); toggleFavorite('${p.id}')">
+        <button class="heart ${liked?"active":""}" data-fav="${p.id}" aria-label="В избранное" onclick="event.stopPropagation(); toggleFavorite('${p.id}', '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.image}', '${p.category || ''}')">
           <svg width="18" height="18" viewBox="0 0 24 24" fill="${liked ? 'currentColor' : 'none'}" stroke="#171715" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
         </button>
       </div>
@@ -334,8 +329,13 @@ function addToCart(id){
   toast("Добавлено в корзину"); 
 }
 
-function toggleFavorite(id){ 
-  favorites = favorites.includes(id) ? favorites.filter(x=>x!==id) : [...favorites, id]; 
+function toggleFavorite(id, title, price, image, category){ 
+  const index = favorites.findIndex(f => f.id === id);
+  if (index > -1) {
+    favorites.splice(index, 1); 
+  } else {
+    favorites.push({ id, title, price, image, category }); 
+  }
   save(); 
   render(); 
   animateIcon('favoritesButton');
@@ -345,7 +345,7 @@ function toggleFavorite(id){
 function showDrawer(type){
   $("#drawerTitle").textContent = type==="cart" ? "Корзина" : "Избранное";
   
-  const items = type==="cart" ? cart : favorites.map(id=>products.find(p=>p.id===id)).filter(Boolean);
+  const items = type==="cart" ? cart : favorites;
   
   let content = "";
   if(!items.length) {
@@ -363,7 +363,7 @@ function showDrawer(type){
             <button class="qty-btn" onclick="updateQty('${p.id}', 1)">+</button>
           </div>` : `
           <div style="margin-top: 8px;">
-            <button class="remove" data-add="${p.id}" style="display:inline-block; border:none; background:#f0f0f0; cursor:pointer; padding:6px 12px; font-size:10px; text-transform:uppercase; letter-spacing:0.05em; border-radius:2px;">В корзину</button>
+            <button class="remove" onclick="addToCartFromFavorites('${p.id}', '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.image}')" style="display:inline-block; border:none; background:#f0f0f0; cursor:pointer; padding:6px 12px; font-size:10px; text-transform:uppercase; letter-spacing:0.05em; border-radius:2px;">В корзину</button>
           </div>
           `}
         </div>
@@ -390,6 +390,21 @@ function showDrawer(type){
       </div>`; 
   }
   $("#drawerContent").innerHTML = content; $("#drawer").classList.add("open"); $("#backdrop").classList.add("show");
+}
+
+function addToCartFromFavorites(id, title, price, image) {
+    let item = cart.find(x => x.id === id);
+    if (item) {
+        item.qty++;
+    } else {
+        cart.push({ id, title, price, image, qty: 1 });
+    }
+    save();
+    animateIcon('cartButton');
+    toast("Товар добавлен в корзину");
+    favorites = favorites.filter(f => f.id !== id);
+    save();
+    showDrawer("favorites"); 
 }
 
 function closeDrawer() { $("#drawer").classList.remove("open"); $("#backdrop").classList.remove("show"); }
@@ -462,7 +477,6 @@ function submitOrder(total, itemsString) {
   })
   .then(() => {
     cart = []; save(); closeDrawer();
-    // Показываем модальное окно успеха
     document.getElementById('successOrderId').textContent = orderId;
     document.getElementById('successOrderModal').classList.add('show');
   })
@@ -492,8 +506,13 @@ document.querySelectorAll('.group-toggle').forEach(btn => {
 
 document.addEventListener("click", e => {
   const fav = e.target.closest("[data-fav]"); const add = e.target.closest("[data-add]"); const remove = e.target.closest("[data-remove]");
-  if(fav) toggleFavorite(fav.dataset.fav); if(add) addToCart(add.dataset.add);
-  if(remove) { const id = remove.dataset.remove; if(remove.dataset.type==="cart") cart = cart.filter(x=>x.id!==id); else favorites = favorites.filter(x=>x!==id); save(); showDrawer(remove.dataset.type); }
+  if(fav) {
+    const id = fav.dataset.fav;
+    const product = products.find(p => p.id === id);
+    if (product) toggleFavorite(product.id, product.title, product.price, product.image, product.category || '');
+  }
+  if(add) addToCart(add.dataset.add);
+  if(remove) { const id = remove.dataset.remove; if(remove.dataset.type==="cart") cart = cart.filter(x=>x.id!==id); else favorites = favorites.filter(x=>x.id!==id); save(); showDrawer(remove.dataset.type); }
 });
 
 $("#cartButton").onclick = () => showDrawer("cart");
