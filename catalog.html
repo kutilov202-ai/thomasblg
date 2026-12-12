@@ -31,8 +31,11 @@
   .heart.active svg { stroke: #9e4b46 !important; fill: #9e4b46 !important; }
   .product-info{padding:14px 2px 0;display:flex;justify-content:space-between;gap:10px}
   .product-name{font-size:11px;letter-spacing:.035em}.price{font-size:11px;white-space:nowrap}
-  .add-cart{ margin-top:15px; width:100%; border:1px solid #171715 !important; background:var(--paper); color:#171715 !important; -webkit-text-fill-color: #171715; padding:14px; font-size:10px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; transition:all 0.2s ease; cursor:pointer; font-family:inherit; -webkit-appearance: none; appearance: none; outline: none; border-radius: 0; }
-  .add-cart:hover{background:#171715; color:white !important; -webkit-text-fill-color: white;}
+  
+  /* ИСПРАВЛЕНА КНОПКА (черный фон, белый текст, без плюса) */
+  .add-cart{ margin-top:15px; width:100%; border:1px solid #171715 !important; background:#171715; color:#fff !important; padding:14px; font-size:10px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; transition:all 0.2s ease; cursor:pointer; font-family:inherit; -webkit-appearance: none; appearance: none; outline: none; border-radius: 0; }
+  .add-cart:hover{background:#fff; color:#171715 !important;}
+
   .drawer-backdrop{position:fixed;inset:0;background:#0006;z-index:40;opacity:0;visibility:hidden;transition:.25s}.drawer-backdrop.show{opacity:1;visibility:visible}
   .drawer{position:fixed;z-index:41;right:0;top:0;height:100%;width:min(440px,100%);background:#fff;transform:translateX(100%);transition:.3s;padding:28px;overflow:auto}.drawer.open{transform:translateX(0)}
   .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px}.drawer-head h3{font-family:var(--serif);font-size:27px;font-weight:400;margin:0}.close{border:0;background:none;font-size:23px;cursor:pointer; color: #171715 !important; outline: none;}
@@ -176,7 +179,7 @@
     <button class="modal-close" onclick="closeSuccessModal()">×</button>
     <h3>Заказ оформлен!</h3>
     <p>Спасибо за ваш заказ. Наш менеджер свяжется с вами в ближайшее время.</p>
-    <div class="order-id" id="successOrderId">TH-00000</div>
+    <div class="order-id" id="successOrderId">Т-00</div>
     <p style="font-size: 12px; color: #777;">Сделайте скриншот этого экрана, чтобы сохранить номер заказа.</p>
   </div>
 </div>
@@ -274,7 +277,7 @@ function render() {
       </div>
       <div class="product-info"><div class="product-name">${p.title}</div><div class="price">${money(p.price)}</div></div>
       <button class="add-cart" data-add="${p.id}" ${isOutOfStock ? 'disabled style="background:#ccc;border-color:#ccc;cursor:not-allowed;color:#fff;"' : ''}>
-        ${isOutOfStock ? 'Нет в наличии' : 'Добавить в корзину +'}
+        ${isOutOfStock ? 'Нет в наличии' : 'ДОБАВИТЬ В КОРЗИНУ'}
       </button>
     </article>`;
   }).join("") || "<p>Товаров пока нет.</p>";
@@ -308,11 +311,45 @@ function toggleFavorite(id, title, price, image, category){
   if($("#drawer").classList.contains("open") && $("#drawerTitle").textContent==="Избранное") showDrawer("favorites"); 
 }
 
-function showDrawer(type){
+async function showDrawer(type){
   $("#drawerTitle").textContent = type==="cart" ? "Корзина" : "Избранное";
-  const items = type==="cart" ? cart : favorites;
-  
+  let items = type==="cart" ? cart : favorites;
+
+  if (type === "cart" && items.length > 0) {
+    $("#drawerContent").innerHTML = '<div class="empty">Проверка актуальности товаров...</div>';
+    
+    let updatedCart = [];
+    for (let item of items) {
+      try {
+        const rawRes = await fetch(`https://raw.githubusercontent.com/kutilov202-ai/thomasblg/main/${item.id}?t=${Date.now()}`);
+        if (rawRes.ok) {
+          const md = await rawRes.text();
+          const stockMatch = md.match(/^stock:\s*(\d+)/m);
+          const stock = stockMatch ? parseInt(stockMatch[1]) : 0;
+          
+          if (stock > 0) {
+            if (item.qty > stock) {
+              item.qty = stock; 
+            }
+            updatedCart.push(item);
+          }
+        }
+      } catch (e) {
+        console.warn("Ошибка проверки товара", item.id, e);
+        updatedCart.push(item); 
+      }
+    }
+    
+    if (updatedCart.length !== items.length) {
+      cart = updatedCart;
+      save();
+      toast("Некоторые товары закончились и были удалены из корзины");
+    }
+  }
+
+  items = type==="cart" ? cart : favorites;
   let content = "";
+  
   if(!items.length) {
     content = '<div class="empty">' + (type==="cart" ? "Ваша корзина пока пуста." : "В избранном пока ничего нет.") + '</div>';
   } else {
@@ -327,8 +364,11 @@ function showDrawer(type){
             <span class="qty-value">${p.qty}</span>
             <button class="qty-btn" onclick="updateQty('${p.id}', 1)">+</button>
           </div>` : `
-          <div style="margin-top: 8px;">
+          <div style="margin-top: 8px; display: flex; gap: 8px; align-items: center;">
             <button class="remove" onclick="addToCartFromFavorites('${p.id}', '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.image}')" style="display:inline-block; border:none; background:#f0f0f0; cursor:pointer; padding:6px 12px; font-size:10px; text-transform:uppercase; letter-spacing:0.05em; border-radius:2px;">В корзину</button>
+            <button onclick="toggleFavorite('${p.id}', '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.image}', '${p.category || ''}')" style="display:flex; align-items:center; justify-content:center; border:none; background:#f0f0f0; cursor:pointer; padding:6px; border-radius:2px; color:#171715;" title="Удалить из избранного">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+            </button>
           </div>
           `}
         </div>
@@ -353,8 +393,22 @@ function showDrawer(type){
         <button class="checkout-btn" id="submitOrderBtn" disabled onclick="submitOrder(${total}, '${itemsString}')">Подтвердить заказ</button>
         <button style="width:100%; background:none; border:none; margin-top:15px; font-size:10px; text-decoration:underline; cursor:pointer;" onclick="document.getElementById('checkoutStep1').style.display='block'; document.getElementById('checkoutStep2').style.display='none';">Отмена</button>
       </div>`; 
+      
+      content += `<button onclick="clearCart()" style="width:100%; background:none; border:none; margin-top:20px; font-size:10px; color:#888; text-decoration:underline; cursor:pointer;">Очистить корзину полностью</button>`;
   }
-  $("#drawerContent").innerHTML = content; $("#drawer").classList.add("open"); $("#backdrop").classList.add("show");
+  
+  $("#drawerContent").innerHTML = content; 
+  $("#drawer").classList.add("open"); 
+  $("#backdrop").classList.add("show");
+}
+
+function clearCart() {
+  if(confirm("Вы уверены, что хотите полностью очистить корзину?")) {
+    cart = [];
+    save();
+    showDrawer("cart");
+    toast("Корзина очищена");
+  }
 }
 
 function addToCartFromFavorites(id, title, price, image) {
@@ -374,6 +428,15 @@ function showCheckoutForm(total) { document.getElementById('checkoutStep1').styl
 function updateQty(id, change) {
   const item = cart.find(x => x.id === id);
   if (!item) return;
+  
+  if (change > 0) {
+    const product = products.find(p => p.id === id);
+    if (product && item.qty >= product.stock) {
+      toast("Больше нет в наличии");
+      return;
+    }
+  }
+
   item.qty += change;
   
   if (item.qty <= 0) { 
@@ -421,7 +484,9 @@ function submitOrder(total, itemsString) {
 
   const btn = document.getElementById('submitOrderBtn'); 
   btn.textContent = "Отправка..."; btn.disabled = true;
-  const orderId = "TH-" + Math.floor(Math.random() * 90000 + 10000);
+  
+  // Формат Т-хх
+  const orderId = "Т-" + Math.floor(Math.random() * 90 + 10);
   const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzY3P_88mip-rZratdhJSTv6sA5HhdUnj79RzrgS87h9WGGdV1OitekW6KkAEWrCq8L3A/exec"; 
 
   const formData = new URLSearchParams();
