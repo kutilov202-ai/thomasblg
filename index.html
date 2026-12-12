@@ -489,9 +489,6 @@
 const money = n => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
 let products = [];
 let cart = JSON.parse(localStorage.getItem("thomas-cart") || "[]");
-// Принудительно перечитываем корзину из localStorage при загрузке
-cart = JSON.parse(localStorage.getItem("thomas-cart") || "[]");
-favorites = JSON.parse(localStorage.getItem("thomas-favorites") || "[]");
 let favorites = JSON.parse(localStorage.getItem("thomas-favorites") || "[]");
 const $ = s => document.querySelector(s);
 const save = () => {localStorage.setItem("thomas-cart",JSON.stringify(cart));localStorage.setItem("thomas-favorites",JSON.stringify(favorites));updateCounts()};
@@ -538,7 +535,6 @@ function addToCart(id){
   if(item) {
     item.qty++;
   } else {
-    // Сохраняем ВСЮ информацию о товаре сразу в корзину
     cart.push({
       id: p.id, 
       title: p.title, 
@@ -697,7 +693,7 @@ function submitOrder(total, itemsString) {
 }
 
 function openModal(type) {
-  event.preventDefault(); // Предотвращаем скролл вверх
+  event.preventDefault(); 
   document.getElementById(`modal-${type}`).classList.add('show');
 }
 function closeModal(type) {
@@ -808,17 +804,19 @@ async function loadSiteSettings(){
     if(val("contact_address")) document.getElementById("contactAddress").textContent = val("contact_address");
   } catch(e) { console.warn("Site settings unavailable", e); }
 }
-// Автооткрытие корзины, если пришли с другой страницы
+
+// Проверка параметров URL для автоматического открытия корзины или избранного
 const urlParams = new URLSearchParams(window.location.search);
 if (urlParams.get('openCart') === 'true') {
-  setTimeout(() => showDrawer("cart"), 500);
+  setTimeout(() => showDrawer("cart"), 500); 
 }
 if (urlParams.get('openFavorites') === 'true') {
   setTimeout(() => showDrawer("favorites"), 500);
 }
-updateCounts();
+
 render(); 
 loadCmsProducts(); 
 loadSiteSettings();
 </script>
-</body></html>
+</body>
+</html>
