@@ -489,6 +489,9 @@
 const money = n => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
 let products = [];
 let cart = JSON.parse(localStorage.getItem("thomas-cart") || "[]");
+// Принудительно перечитываем корзину из localStorage при загрузке
+cart = JSON.parse(localStorage.getItem("thomas-cart") || "[]");
+favorites = JSON.parse(localStorage.getItem("thomas-favorites") || "[]");
 let favorites = JSON.parse(localStorage.getItem("thomas-favorites") || "[]");
 const $ = s => document.querySelector(s);
 const save = () => {localStorage.setItem("thomas-cart",JSON.stringify(cart));localStorage.setItem("thomas-favorites",JSON.stringify(favorites));updateCounts()};
@@ -813,6 +816,7 @@ if (urlParams.get('openCart') === 'true') {
 if (urlParams.get('openFavorites') === 'true') {
   setTimeout(() => showDrawer("favorites"), 500);
 }
+updateCounts();
 render(); 
 loadCmsProducts(); 
 loadSiteSettings();
