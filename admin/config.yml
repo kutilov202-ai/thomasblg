@@ -17,7 +17,6 @@ collections:
       - { label: "Название", name: "title", widget: "string" }
       - { label: "Артикул", name: "sku", widget: "string", required: false }
       - { label: "Цена", name: "price", widget: "number" }
-      - { label: "Количество на складе", name: "stock", widget: "number", default: 1 }
       - { label: "Описание", name: "description", widget: "text", required: false }
       - { label: "Главное фото", name: "image", widget: "image" }
       - { label: "Второе фото (необязательно)", name: "image2", widget: "image", required: false }
@@ -148,7 +147,6 @@ collections:
     slug: "{{slug}}"
     fields: *product_fields
 
-  # Добавлен раздел настроек главной страницы
   - name: "settings"
     label: "Настройки сайта"
     files:
