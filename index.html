@@ -817,6 +817,13 @@ if (urlParams.get('openFavorites') === 'true') {
 render(); 
 loadCmsProducts(); 
 loadSiteSettings();
+
+// Принудительное обновление счетчика после загрузки страницы
+// Это гарантирует, что цифра появится даже если данные загрузились с задержкой
+setTimeout(() => {
+  updateCounts();
+}, 100);
+  
 </script>
 </body>
 </html>
