@@ -551,7 +551,7 @@ function toggleFavorite(id){favorites=favorites.includes(id)?favorites.filter(x=
 
 function showDrawer(type){
 
-  const items = type==="cart" ? cart : favorites.map(id => products.find(p => p.id === id)).filter(Boolean);
+  const items = type==="cart" ? cart : favorites.map(id=>products.find(p=>p.id===id)).filter(Boolean);
   
   let content = "";
   if(!items.length) {
