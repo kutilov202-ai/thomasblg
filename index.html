@@ -818,9 +818,10 @@ render();
 loadCmsProducts(); 
 loadSiteSettings();
 
-// Принудительное обновление счетчика после загрузки страницы
-// Это гарантирует, что цифра появится даже если данные загрузились с задержкой
+// Принудительно перечитываем корзину из localStorage и обновляем счетчик
 setTimeout(() => {
+  cart = JSON.parse(localStorage.getItem("thomas-cart") || "[]");
+  favorites = JSON.parse(localStorage.getItem("thomas-favorites") || "[]");
   updateCounts();
 }, 100);
   
