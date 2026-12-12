@@ -2,7 +2,7 @@
 <html lang="ru">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no">
   <title>THOMAS — Товар</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,21 +62,26 @@
     .add-cart-big:disabled { background: #ccc; border-color: #ccc; cursor: not-allowed; color: #777; }
     .add-cart-big:not(:disabled):hover { background: #fff; color: #1e1e1c; }
 
-    /* Стили корзины (дублируем для шторки) */
+    /* Стили корзины */
     .drawer-backdrop{position:fixed;inset:0;background:#0006;z-index:40;opacity:0;visibility:hidden;transition:.25s}.drawer-backdrop.show{opacity:1;visibility:visible}
     .drawer{position:fixed;z-index:41;right:0;top:0;height:100%;width:min(440px,100%);background:#fff;transform:translateX(100%);transition:.3s;padding:28px;overflow:auto}.drawer.open{transform:translateX(0)}
     .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px}.drawer-head h3{font-family:var(--serif);font-size:27px;font-weight:400;margin:0}.close{border:0;background:none;font-size:23px; color: #171715 !important; outline: none;}
-    .drawer-carousel { display: flex; gap: 15px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; padding-bottom: 10px; scrollbar-width: none; -ms-overflow-style: none; margin-top: 15px; }
-    .drawer-carousel::-webkit-scrollbar { display: none; }
-    .drawer-item { display: flex; flex-direction: column; min-width: 140px; max-width: 140px; border-bottom: none; padding: 10px; background: #f9f9f9; scroll-snap-align: start; }
-    .drawer-item img { width: 100%; height: 160px; object-fit: cover; margin-bottom: 10px; background: var(--warm);}
-    .drawer-item strong { font-size: 11px; display: block; margin-bottom: 5px; font-weight: 500;}
-    .drawer-item small { font-size: 9px; color: var(--muted); display: block; margin-bottom: 5px;}
-    .drawer-item .remove { margin-top: auto; border:0; background:none; color:#888; font-size:10px; text-align: left; padding: 5px 0; cursor:pointer; outline: none;}
-    .drawer-total{display:flex;justify-content:space-between;margin:24px 0;font-size:12px}.drawer-note{font-size:10px;color:var(--muted);line-height:1.8}
+    .drawer-carousel { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; }
+    .drawer-item { display: flex; flex-direction: row; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--line); gap: 15px; }
+    .drawer-item:last-child { border-bottom: none; }
+    .drawer-item-info { flex: 1; display: flex; flex-direction: column; gap: 5px; }
+    .drawer-item-info strong { font-size: 13px; font-weight: 500; line-height: 1.3; }
+    .drawer-item-info small { font-size: 11px; color: var(--muted); }
+    .drawer-item img { width: 70px; height: 90px; object-fit: cover; background: var(--warm); flex-shrink: 0; }
+    .qty-controls { display: flex; align-items: center; gap: 8px; margin-top: 8px; }
+    .qty-btn { width: 24px; height: 24px; border: 1px solid #ccc; background: none; display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 14px; color: #171715; transition: 0.2s; }
+    .qty-btn:hover { background: #f0f0f0; }
+    .qty-value { font-size: 12px; min-width: 15px; text-align: center; }
+    .drawer-total{display:flex;justify-content:space-between;margin:24px 0;font-size:14px;font-weight:500}.drawer-note{font-size:10px;color:var(--muted);line-height:1.8}
     .empty{padding:40px 0;color:var(--muted);font-size:11px;text-align:center}
-    .button-dark{display:inline-flex;align-items:center;justify-content:center;padding:15px 26px;font-size:9px;letter-spacing:.16em;text-transform:uppercase;border:1px solid #1e1e1c;background:#1e1e1c;color:white;cursor:pointer;transition:.25s}
-    .button-dark:hover{background:#fff;color:#1e1e1c}
+    .checkout-btn { display: inline-flex; align-items: center; justify-content: center; width: 100%; padding: 16px; background: #1e1e1c; color: white; border: 1px solid #1e1e1c; font-size: 11px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; transition: all 0.25s ease; font-family: inherit; }
+    .checkout-btn:hover { background: #fff; color: #1e1e1c; }
+    .checkout-btn:disabled { background: #ccc; border-color: #ccc; cursor: not-allowed; color: #777; }
     .toast{position:fixed;bottom:25px;left:50%;transform:translate(-50%,20px);background:#222;color:white;padding:13px 20px;font-size:10px;letter-spacing:.06em;opacity:0;pointer-events:none;transition:.25s;z-index:60}.toast.show{opacity:1;transform:translate(-50%,0)}
 
     @media(max-width: 850px) {
@@ -98,18 +103,27 @@
       </nav>
       <a class="brand" href="index.html">THOMAS<small>CONTEMPORARY WARDROBE</small></a>
       <div class="header-actions">
-        <button class="icon-btn" onclick="window.location.href='index.html'" aria-label="Назад">
+        <button class="icon-btn" id="backButton" onclick="window.location.href='index.html'" aria-label="Назад">
            <svg viewBox="0 0 24 24" fill="none" stroke="#171715" stroke-width="1.5"><path d="M19 12H5M12 19l-7-7 7-7"/></svg>
+        </button>
+        
+        <!-- Добавлены кнопки корзины и избранного -->
+        <button class="icon-btn" id="favoritesButton" aria-label="Избранное">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#171715" stroke-width="1.5"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+          <span class="count" id="favCount">0</span>
+        </button>
+        <button class="icon-btn" id="cartButton" aria-label="Корзина">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#171715" stroke-width="1.5"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+          <span class="count" id="cartCount">0</span>
         </button>
       </div>
     </div>
   </header>
 
   <main class="product-page" id="productPage">
-    <!-- Данные вставит скрипт -->
+    <!-- Сюда скрипт вставит данные -->
   </main>
 
-  <!-- Корзина (скрытая) -->
   <div class="drawer-backdrop" id="backdrop"></div>
   <aside class="drawer" id="drawer" aria-label="Панель покупок">
     <div class="drawer-head"><h3 id="drawerTitle">Корзина</h3><button class="close" id="closeDrawer" aria-label="Закрыть">×</button></div>
@@ -117,13 +131,23 @@
   </aside>
   <div class="toast" id="toast"></div>
 
-  <script>
+<script>
     const money = n => new Intl.NumberFormat("ru-RU").format(n) + " ₽";
     const urlParams = new URLSearchParams(window.location.search);
     const productId = urlParams.get('id');
     let selectedSize = null;
 
-    // Загрузка данных товара
+    let cart = JSON.parse(localStorage.getItem("thomas-cart") || "[]");
+    let favorites = JSON.parse(localStorage.getItem("thomas-favorites") || "[]");
+    let products = []; // В этом файле используется для поиска товаров в корзине
+
+    function updateCounts() { 
+      document.getElementById("cartCount").textContent = cart.reduce((s, x) => s + x.qty, 0); 
+      document.getElementById("favCount").textContent = favorites.length; 
+    }
+    function save() { localStorage.setItem("thomas-cart", JSON.stringify(cart)); localStorage.setItem("thomas-favorites", JSON.stringify(favorites)); updateCounts(); }
+    function toast(message) { const t = document.getElementById("toast"); t.textContent = message; t.classList.add("show"); setTimeout(() => t.classList.remove("show"), 2100); }
+
     async function loadProduct() {
       if (!productId) {
         document.getElementById('productPage').innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:50px;">Товар не найден.</p>';
@@ -205,10 +229,21 @@
             ${descHtml}
             ${specsHtml}
             ${sizesHtml}
-            <button class="add-cart-big" id="addToCartBtn" disabled onclick="addToCart('${productId}', '${title.replace(/'/g, "\\'")}', ${price}, '${img1}')">Добавить в корзину</button>
+            <button class="add-cart-big" id="addToCartBtn" disabled onclick="addToCart('${filePath}', '${title.replace(/'/g, "\\'")}', ${price}, '${img1}', '${get("sizes") ? get("sizes").split(',')[0].trim() : ''}')">Добавить в корзину</button>
           </div>
         `;
-        updateHeaderCounts();
+
+        // Сохраняем текущий товар в массив products для корзины
+        products.push({
+            id: filePath,
+            title: title,
+            price: price,
+            image: img1,
+            sizes: sizes
+        });
+
+        updateCounts();
+
       } catch (e) {
         console.error(e);
         document.getElementById('productPage').innerHTML = '<p style="grid-column:1/-1; text-align:center; padding:50px;">Ошибка загрузки.</p>';
@@ -235,40 +270,47 @@
       btn.disabled = false;
       btn.style.background = '#1e1e1c';
       btn.style.color = 'white';
+      
+      // Обновляем кнопку, чтобы передать выбранный размер
+      const currentId = btn.getAttribute('onclick').match(/'([^']+)'/g)[0].replace(/'/g, '');
+      btn.setAttribute('onclick', `addToCart('${currentId}', '${btn.getAttribute('onclick').match(/'([^']+)'/g)[1].replace(/'/g, '')}', ${btn.getAttribute('onclick').match(/, (\d+),/)[1]}, '${btn.getAttribute('onclick').match(/'([^']+)'/g)[2].replace(/'/g, '')}', '${size}')`);
     }
 
-    function addToCart(id, title, price, image) {
-      if (!selectedSize) return;
-      let cart = JSON.parse(localStorage.getItem("thomas-cart") || "[]");
-      const item = cart.find(x => x.id === id && x.size === selectedSize);
-      if (item) { item.qty++; } else { cart.push({ id, title, price, image, qty: 1, size: selectedSize }); }
-      localStorage.setItem("thomas-cart", JSON.stringify(cart));
-      updateHeaderCounts();
+    function addToCart(id, title, price, image, size) {
+      // Проверка, что размер выбран (если у товара есть размеры)
+      if (!size) { toast("Пожалуйста, выберите размер"); return; }
+
+      let item = cart.find(x => x.id === id && x.size === size);
+      
+      if (item) { 
+        item.qty++; 
+      } else { 
+        cart.push({ id, title, price, image, qty: 1, size: size }); 
+      }
+      
+      save();
+      
+      // Проверяем, есть ли товар в избранном и убираем его (опционально)
+      // favorites = favorites.filter(x => x !== id);
       
       const btn = document.getElementById('addToCartBtn');
       btn.textContent = "Добавлено ✓";
       setTimeout(() => { btn.textContent = "Добавить в корзину"; }, 2000);
     }
 
-    function updateHeaderCounts() {
-      let cart = JSON.parse(localStorage.getItem("thomas-cart") || "[]");
-      const countEl = document.querySelector('.header-actions .count');
-      if (countEl) countEl.textContent = cart.reduce((s, x) => s + x.qty, 0);
-    }
-
     // --- ЛОГИКА КОРЗИНЫ (ФОРМА) ---
     function showDrawer(type){
-      $("#drawerTitle").textContent = type==="cart" ? "Корзина" : "Избранное";
+      document.getElementById("drawerTitle").textContent = type==="cart" ? "Корзина" : "Избранное";
       
-      const validCart = cart.filter(x => products.find(p => p.id === x.id));
-      const validFavorites = favorites.filter(id => products.find(p => p.id === id));
+      const validCart = cart.filter(x => x.title);
+      const validFavorites = favorites.filter(x => products.find(p => p.id === x));
       if (validCart.length !== cart.length || validFavorites.length !== favorites.length) {
         cart = validCart;
         favorites = validFavorites;
         save(); 
       }
 
-      const items = type==="cart" ? cart.map(x=>({...products.find(p=>p.id===x.id), qty:x.qty})) : favorites.map(id=>products.find(p=>p.id===id));
+      const items = type==="cart" ? cart : favorites.map(id=>products.find(p=>p.id===id));
       
       let content = "";
       if(!items.length) {
@@ -276,23 +318,31 @@
       } else {
         content = `<div class="drawer-carousel">` + items.map(p=>`
           <div class="drawer-item">
-            <img src="${p.image}" alt="">
-            <div style="flex: 1;">
+            <div class="drawer-item-info">
               <strong>${p.title}</strong>
-              <small>${money(p.price)}${type==="cart" ? " · Количество: " + p.qty : ""}</small>
-              ${type==="favorites" ? `<small><button class="remove" data-add="${p.id}">В корзину +</button></small>` : ""}
+              <small>${money(p.price)}${type==="cart" ? " · Размер: " + p.size : ""}</small>
+              ${type==="cart" ? `
+              <div class="qty-controls">
+                <button class="qty-btn" onclick="updateQty('${p.id}', '${p.size}', -1)">-</button>
+                <span class="qty-value">${p.qty}</span>
+                <button class="qty-btn" onclick="updateQty('${p.id}', '${p.size}', 1)">+</button>
+              </div>` : `
+              <div style="margin-top: 8px;">
+                <button class="remove" onclick="addToCart('${p.id}', '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.image}', '${p.sizes && p.sizes.length > 0 ? p.sizes[0] : ''}')" style="display:inline-block; border:none; background:#f0f0f0; cursor:pointer; padding:6px 12px; font-size:10px; text-transform:uppercase; letter-spacing:0.05em; border-radius:2px;">В корзину</button>
+              </div>
+              `}
             </div>
-            <button class="remove" data-remove="${p.id}" data-type="${type}">Удалить</button>
+            <img src="${p.image}" alt="">
           </div>`).join("") + `</div>`;
       }
       
       if(type==="cart" && items.length){ 
         const total = items.reduce((s,p)=>s+p.price*p.qty,0); 
-        const itemsString = items.map(i=>`${i.title} (${i.qty} шт.)`).join(', ');
+        const itemsString = items.map(i=>`${i.title} (${i.qty} шт., размер ${i.size || 'без размера'})`).join(', ');
         
         content += `
           <div class="drawer-total"><span>Итого</span><strong>${money(total)}</strong></div>
-          <div id="checkoutStep1"><button class="button-dark" style="width:100%" onclick="showCheckoutForm(${total})">Оформить заказ</button></div>
+          <div id="checkoutStep1"><button class="checkout-btn" onclick="showCheckoutForm(${total})">Оформить заказ</button></div>
           
           <div id="checkoutStep2" style="display:none; margin-top: 20px;">
             <p style="font-size: 11px; margin-bottom: 15px;">Введите ваши данные для связи:</p>
@@ -307,19 +357,41 @@
               </label>
             </div>
             
-            <button class="button-dark" style="width:100%; opacity: 0.5; cursor: not-allowed;" id="submitOrderBtn" disabled onclick="submitOrder(${total}, '${itemsString}')">Подтвердить заказ</button>
+            <button class="checkout-btn" id="submitOrderBtn" disabled onclick="submitOrder(${total}, '${itemsString}')">Подтвердить заказ</button>
             
             <button style="width:100%; background:none; border:none; margin-top:15px; font-size:10px; text-decoration:underline; cursor:pointer;" onclick="document.getElementById('checkoutStep1').style.display='block'; document.getElementById('checkoutStep2').style.display='none';">Отмена</button>
           </div>
         `; 
       }
       
-      $("#drawerContent").innerHTML = content; 
-      $("#drawer").classList.add("open"); 
-      $("#backdrop").classList.add("show");
+      document.getElementById("drawerContent").innerHTML = content; 
+      document.getElementById("drawer").classList.add("open"); 
+      document.getElementById("backdrop").classList.add("show");
     }
-    function closeDrawer(){$("#drawer").classList.remove("open");$("#backdrop").classList.remove("show")}
+    
+    function closeDrawer(){document.getElementById("drawer").classList.remove("open"); document.getElementById("backdrop").classList.remove("show")}
     function showCheckoutForm(total) { document.getElementById('checkoutStep1').style.display = 'none'; document.getElementById('checkoutStep2').style.display = 'block'; }
+
+    function updateQty(id, size, change) {
+      let item = cart.find(x => x.id === id && x.size === size);
+      
+      if (!item) {
+          // Если товара с таким размером нет, но мы пытаемся убавить - ничего не делаем
+          if (change < 0) return;
+          // Если товара нет и мы прибавляем - добавляем
+          const product = products.find(p => p.id === id);
+          if (!product) return;
+          cart.push({ id: id, title: product.title, price: product.price, image: product.image, qty: 1, size: size });
+      } else {
+          item.qty += change;
+          if (item.qty <= 0) {
+            cart = cart.filter(x => !(x.id === id && x.size === size));
+          }
+      }
+      
+      save();
+      showDrawer("cart"); 
+    }
 
     function formatPhone(input) {
       let value = input.value.replace(/\D/g, '');
@@ -336,15 +408,8 @@
     function toggleSubmitBtn() {
       const checkbox = document.getElementById('agreeCheckbox');
       const btn = document.getElementById('submitOrderBtn');
-      if (checkbox.checked) {
-        btn.disabled = false;
-        btn.style.opacity = '1';
-        btn.style.cursor = 'pointer';
-      } else {
-        btn.disabled = true;
-        btn.style.opacity = '0.5';
-        btn.style.cursor = 'not-allowed';
-      }
+      if (checkbox.checked) btn.disabled = false;
+      else btn.disabled = true;
     }
 
     function submitOrder(total, itemsString) {
@@ -391,7 +456,15 @@
       });
     }
 
+    // Обработчики кнопок в шапке
+    document.getElementById('cartButton').onclick = () => showDrawer("cart");
+    document.getElementById('favoritesButton').onclick = () => showDrawer("favorites");
+    document.getElementById('closeDrawer').onclick = closeDrawer;
+    document.getElementById('backdrop').onclick = closeDrawer;
+
+    // Инициализация
     loadProduct();
+    updateCounts();
   </script>
 </body>
 </html>
