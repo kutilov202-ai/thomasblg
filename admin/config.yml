@@ -1,57 +1,162 @@
-<!doctype html>
-<html>
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="robots" content="noindex" />
-  <title>Редактор контента</title>
-</head>
-<body>
-  <!-- Загружаем саму Svetia (Decap CMS) -->
-  <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+backend:
+  name: github
+  repo: kutilov202-ai/thomasblg
+  branch: main
 
-  <!-- Наш скрипт для добавления кнопки Excel -->
-  <script>
-    // Ждем, пока Svetia загрузится
-    window.addEventListener('load', function() {
-      setTimeout(function() {
-        // Ищем верхнюю панель Svetia
-        const toolbar = document.querySelector('header'); 
-        if (toolbar) {
-          // Создаем кнопку
-          const exportBtn = document.createElement('a');
-          
-          // ВСТАВЬТЕ СЮДА ВАШУ ССЫЛКУ ИЗ ШАГА 1 (с ?action=excel на конце)
-          exportBtn.href = "https://script.google.com/macros/s/https://script.google.com/macros/s/AKfycbzY3P_88mip-rZratdhJSTv6sA5HhdUnj79RzrgS87h9WGGdV1OitekW6KkAEWrCq8L3A/exec/exec?action=excel";
-          
-          exportBtn.target = "_blank";
-          exportBtn.innerHTML = "Скачать Excel";
-          
-          // Стилизуем кнопку под дизайн Svetia
-          exportBtn.style.cssText = `
-            background: #ffffff;
-            color: #171715;
-            border: 1px solid #171715;
-            padding: 8px 16px;
-            font-size: 12px;
-            font-weight: 500;
-            text-decoration: none;
-            border-radius: 4px;
-            margin-right: 15px;
-            display: inline-flex;
-            align-items: center;
-            cursor: pointer;
-            transition: 0.2s;
-          `;
-          
-          exportBtn.onmouseover = () => exportBtn.style.background = '#f0f0f0';
-          exportBtn.onmouseout = () => exportBtn.style.background = '#ffffff';
+media_folder: "images"
+public_folder: "/thomasblg/images"
 
-          // Вставляем кнопку в панель
-          toolbar.appendChild(exportBtn);
-        }
-      }, 1500); // Ждем 1.5 секунды, чтобы Svetia успела прогрузиться
-    });
-  </script>
-</body>
-</html>
+collections:
+  - name: "women_everyday"
+    label: "Женская: На каждый день"
+    folder: "content/women_everyday"
+    create: true
+    identifier_field: title
+    slug: "{{slug}}"
+    fields: &product_fields
+      - { label: "Название", name: "title", widget: "string" }
+      - { label: "Артикул", name: "sku", widget: "string", required: false }
+      - { label: "Цена", name: "price", widget: "number" }
+      - { label: "Количество на складе", name: "stock", widget: "number", default: 1 }
+      - { label: "Описание", name: "description", widget: "text", required: false }
+      - { label: "Главное фото", name: "image", widget: "image" }
+      - { label: "Второе фото (необязательно)", name: "image2", widget: "image", required: false }
+      - { label: "Материал", name: "material", widget: "string", required: false }
+      - { label: "Цвет", name: "color", widget: "string", required: false }
+      - { label: "Сезон", name: "season", widget: "string", required: false }
+      - { label: "Страна производства", name: "country", widget: "string", required: false }
+      - { label: "Размеры (через запятую)", name: "sizes", widget: "string", required: false }
+      - { label: "Добавить в Новинки", name: "is_new", widget: "boolean", default: false }
+
+  - name: "women_weekend"
+    label: "Женская: Выходного дня"
+    folder: "content/women_weekend"
+    create: true
+    identifier_field: title
+    slug: "{{slug}}"
+    fields: *product_fields
+
+  - name: "women_pants"
+    label: "Женская: Брюки"
+    folder: "content/women_pants"
+    create: true
+    identifier_field: title
+    slug: "{{slug}}"
+    fields: *product_fields
+
+  - name: "women_jeans"
+    label: "Женская: Джинсы"
+    folder: "content/women_jeans"
+    create: true
+    identifier_field: title
+    slug: "{{slug}}"
+    fields: *product_fields
+
+  - name: "women_sport"
+    label: "Женская: Спорт"
+    folder: "content/women_sport"
+    create: true
+    identifier_field: title
+    slug: "{{slug}}"
+    fields: *product_fields
+
+  - name: "outerwear_jackets"
+    label: "Верхняя одежда: Куртки"
+    folder: "content/outerwear_jackets"
+    create: true
+    identifier_field: title
+    slug: "{{slug}}"
+    fields: *product_fields
+
+  - name: "outerwear_coats"
+    label: "Верхняя одежда: Шубы"
+    folder: "content/outerwear_coats"
+    create: true
+    identifier_field: title
+    slug: "{{slug}}"
+    fields: *product_fields
+
+  - name: "outerwear_down"
+    label: "Верхняя одежда: Пуховики"
+    folder: "content/outerwear_down"
+    create: true
+    identifier_field: title
+    slug: "{{slug}}"
+    fields: *product_fields
+
+  - name: "shoes_winter"
+    label: "Обувь: Зима"
+    folder: "content/shoes_winter"
+    create: true
+    identifier_field: title
+    slug: "{{slug}}"
+    fields: *product_fields
+
+  - name: "shoes_spring"
+    label: "Обувь: Весна"
+    folder: "content/shoes_spring"
+    create: true
+    identifier_field: title
+    slug: "{{slug}}"
+    fields: *product_fields
+
+  - name: "shoes_summer"
+    label: "Обувь: Лето"
+    folder: "content/shoes_summer"
+    create: true
+    identifier_field: title
+    slug: "{{slug}}"
+    fields: *product_fields
+
+  - name: "shoes_autumn"
+    label: "Обувь: Осень"
+    folder: "content/shoes_autumn"
+    create: true
+    identifier_field: title
+    slug: "{{slug}}"
+    fields: *product_fields
+
+  - name: "bags_leather"
+    label: "Сумки: Натуральная кожа"
+    folder: "content/bags_leather"
+    create: true
+    identifier_field: title
+    slug: "{{slug}}"
+    fields: *product_fields
+
+  - name: "bags_textile"
+    label: "Сумки: Текстиль"
+    folder: "content/bags_textile"
+    create: true
+    identifier_field: title
+    slug: "{{slug}}"
+    fields: *product_fields
+
+  - name: "bags_suitcases"
+    label: "Сумки: Чемоданы"
+    folder: "content/bags_suitcases"
+    create: true
+    identifier_field: title
+    slug: "{{slug}}"
+    fields: *product_fields
+
+  - name: "accessories"
+    label: "Аксессуары"
+    folder: "content/accessories"
+    create: true
+    identifier_field: title
+    slug: "{{slug}}"
+    fields: *product_fields
+
+  - name: "settings"
+    label: "Настройки сайта"
+    files:
+      - name: "homepage"
+        label: "Главная страница"
+        file: "content/settings/homepage.yml"
+        fields:
+          - { label: "Бегущая строка", name: "announcement", widget: "string", required: false }
+          - { label: "Текст о бренде", name: "about_text", widget: "text", required: false }
+          - { label: "Email", name: "contact_email", widget: "string", required: false }
+          - { label: "Телефон", name: "contact_phone", widget: "string", required: false }
+          - { label: "Адрес", name: "contact_address", widget: "string", required: false }
