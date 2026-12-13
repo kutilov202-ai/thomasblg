@@ -510,7 +510,7 @@ function addToCart(id){
   if(item) {
     item.qty++;
   } else {
-    cart.push({ id: p.id, title: p.title, price: p.price, image: p.image, qty: 1 }); 
+    cart.push({ id: p.id, title: p.title, price: p.price, image: p.image, qty: 1, sku: p.sku }); 
   }
   save(); 
   animateIcon('cartButton');
