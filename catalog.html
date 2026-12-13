@@ -101,6 +101,16 @@
     .products{grid-template-columns:1fr; gap:30px;}.page-title h1{font-size:34px}
     .product-photo{aspect-ratio: 1/1.2;}
   }
+  /* Принудительно делаем кнопку черной на мобильных */
+  .add-cart, 
+  .add-cart:link, 
+  .add-cart:visited, 
+  .add-cart:hover, 
+  .add-cart:active {
+    color: #171715 !important; 
+    -webkit-text-fill-color: #171715 !important;
+    text-decoration: none !important;
+  }
 </style>
 </head><body>
 <header>
