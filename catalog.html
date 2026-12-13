@@ -396,7 +396,7 @@ async function showDrawer(type){
   
   if(type==="cart" && items.length){ 
     const total = items.reduce((s,p)=>s+p.price*p.qty,0); 
-    const itemsString = items.map(i=>`${i.title} (${i.qty} шт.)`).join(', ');
+    const itemsString = items.map(i=>`${i.title} [Арт: ${i.sku || 'Б/А'}] (${i.qty} шт.)`).join(', ');
     content += `
       <div class="drawer-total"><span>Итого</span><strong>${money(total)}</strong></div>
       <div id="checkoutStep1"><button class="checkout-btn" onclick="showCheckoutForm(${total})">Оформить заказ</button></div>
