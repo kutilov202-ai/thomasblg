@@ -316,7 +316,7 @@ function addToCart(id){
   }
 
   let item = cart.find(x=>x.id===id); 
-  if(item) { item.qty++; } else { cart.push({ id: p.id, title: p.title, price: p.price, image: p.image, qty: 1 }); }
+  if(item) { item.qty++; } else { cart.push({ id: p.id, title: p.title, price: p.price, image: p.image, qty: 1, sku: p.sku }); }
   save(); 
   animateIcon('cartButton');
   toast("Добавлено в корзину"); 
