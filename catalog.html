@@ -46,7 +46,7 @@
     .drawer-backdrop{position:fixed;inset:0;background:#0006;z-index:40;opacity:0;visibility:hidden;transition:.25s}.drawer-backdrop.show{opacity:1;visibility:visible}
     .drawer{position:fixed;z-index:41;right:0;top:0;height:100%;width:min(440px,100%);background:#fff;transform:translateX(100%);transition:.3s;padding:28px;overflow:auto}.drawer.open{transform:translateX(0)}
     .drawer-head{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding-bottom:20px}.drawer-head h3{font-family:var(--serif);font-size:27px;font-weight:400;margin:0}.close{border:0;background:none;font-size:23px;cursor:pointer; color: #171715 !important; outline: none;}
-    .drawer-carousel { display: flex; flex-direction: column; gap: 15px; margin-top: 15px; }
+    .drawer-carousel { display: flex; flex-direction: column; gap:15px; margin-top:15px; }
     .drawer-item { display: flex; flex-direction: row; justify-content: space-between; align-items: center; padding: 15px 0; border-bottom: 1px solid var(--line); gap: 15px; }
     .drawer-item:last-child { border-bottom: none; }
     .drawer-item-info { flex: 1; display: flex; flex-direction: column; gap: 5px; }
@@ -376,7 +376,7 @@ async function showDrawer(type){
             <button class="qty-btn" onclick="updateQty('${p.id}', 1)">+</button>
           </div>` : `
           <div style="margin-top: 8px; display: flex; gap: 8px; align-items: center;">
-            <button class="remove" onclick="addToCartFromFavorites('${p.id}', '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.image}')" style="display:inline-block; border:none; background:#f0f0f0; cursor:pointer; padding:6px 12px; font-size:10px; text-transform:uppercase; letter-spacing:0.05em; border-radius:2px;">В корзину</button>
+            <button class="remove" onclick="addToCartFromFavorites('${p.id}', '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.image}')" style="display:inline-block; border:none; background:#f0f0f0; cursor:pointer; padding:6px 12px; font-size:10px; text-transform:uppercase; letter-spacing:0.05em; border-radius:2px; color:#171715;">В корзину</button>
             <button onclick="toggleFavorite('${p.id}', '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.image}', '${p.category || ''}')" style="display:flex; align-items:center; justify-content:center; border:none; background:#f0f0f0; cursor:pointer; padding:6px; border-radius:2px; color:#171715;" title="Удалить из избранного">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
             </button>
