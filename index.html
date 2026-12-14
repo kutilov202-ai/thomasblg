@@ -6,7 +6,7 @@
   <meta property="og:description" content="Стиль, который остаётся. Откройте для себя современную одежду и эстетику вне времени.">
   <meta property="og:image" content="https://raw.githubusercontent.com/kutilov202-ai/thomasblg/main/images/thomas-wordmark.svg">
   <meta property="og:url" content="https://kutilov202-ai.github.io/thomasblg/">
-  
+
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1.0, user-scalable=no">
   <meta name="description" content="THOMAS — современная одежда и эстетика вне времени.">
@@ -345,6 +345,10 @@
         <strong>Помощь</strong>
         <a href="javascript:void(0)" onclick="openModal('payment')">Оплата</a>
         <a href="javascript:void(0)" onclick="openModal('delivery')">Доставка</a>
+        <a href="javascript:void(0)" onclick="openModal('pd_consent')">Согласие на обработку ПД</a>
+        <a href="javascript:void(0)" onclick="openModal('pd_policy')">Политика обработки ПД</a>
+        <a href="javascript:void(0)" onclick="openModal('pd_distribution')">Согласие на распространение ПД</a>
+        <a href="javascript:void(0)" onclick="openModal('cookies')">Информация о Cookie</a>
       </div>
       <div class="footer-col">
         <strong>Контакты</strong>
@@ -355,6 +359,7 @@
     </div>
     <div class="copyright">© 2026 THOMAS. ALL RIGHTS RESERVED.</div>
   </footer>
+
   <div class="modal-overlay" id="modal-payment">
     <div class="modal-content">
       <button class="modal-close" onclick="closeModal('payment')">×</button>
@@ -373,6 +378,43 @@
       <p><strong>WhatsApp/Telegram:</strong> по номеру выше</p>
     </div>
   </div>
+
+  <!-- НОВЫЕ МОДАЛЬНЫЕ ОКНА ДЛЯ ДОКУМЕНТОВ -->
+  <div class="modal-overlay" id="modal-pd_consent">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('pd_consent')">×</button>
+      <h3>Согласие на обработку персональных данных</h3>
+      <p>Оформляя заказ на сайте THOMAS, я даю согласие на обработку моих персональных данных (имя, номер телефона) с целью выполнения и доставки моего заказа.</p>
+      <p>Я подтверждаю, что данные предоставлены мной добровольно, и согласен(а) на их использование в соответствии с Политикой обработки персональных данных.</p>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modal-pd_policy">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('pd_policy')">×</button>
+      <h3>Политика обработки персональных данных</h3>
+      <p>1. Общие положения. Настоящая политика определяет порядок обработки персональных данных пользователей сайта THOMAS.</p>
+      <p>2. Состав данных. Мы собираем только те данные, которые вы указываете при оформлении заказа (имя, телефон).</p>
+      <p>3. Цели обработки. Данные используются исключительно для связи с вами по поводу заказа и его доставки.</p>
+      <p>4. Удаление данных. Вы можете запросить удаление своих данных, связавшись с нами по указанным на сайте контактам.</p>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modal-pd_distribution">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('pd_distribution')">×</button>
+      <h3>Согласие на распространение персональных данных</h3>
+      <p>Я подтверждаю, что не возражаю против распространения (передачи) моих персональных данных третьим лицам (службам доставки, курьерским службам) исключительно в целях выполнения моего заказа.</p>
+      <p>Мои данные не будут переданы никаким иным лицам без моего дополнительного согласия.</p>
+    </div>
+  </div>
+  <div class="modal-overlay" id="modal-cookies">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeModal('cookies')">×</button>
+      <h3>Информация о Cookie-файлах</h3>
+      <p>Наш сайт использует Cookie-файлы для сохранения товаров в вашей корзине и избранном, а также для корректной работы всех функций сайта.</p>
+      <p>Продолжая использовать сайт, вы соглашаетесь с использованием Cookie. Вы можете отключить Cookie в настройках вашего браузера, но это может повлиять на работу сайта.</p>
+    </div>
+  </div>
+
   <div id="successOrderModal">
     <div class="success-modal-content">
       <button class="modal-close" onclick="closeSuccessModal()">×</button>
@@ -581,7 +623,7 @@ async function showDrawer(type){
             <button class="qty-btn" onclick="updateQty('${p.id}', 1)">+</button>
           </div>` : `
           <div style="margin-top: 8px; display: flex; gap: 8px; align-items: center;">
-            <button class="remove" onclick="addToCartFromFavorites('${p.id}', '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.image}')" style="display:inline-block; border:none; background:#f0f0f0; cursor:pointer; padding:6px 12px; font-size:10px; text-transform:uppercase; letter-spacing:0.05em; border-radius:2px;">В корзину</button>
+            <button class="remove" onclick="addToCartFromFavorites('${p.id}', '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.image}')" style="display:inline-block; border:none; background:#f0f0f0; cursor:pointer; padding:6px 12px; font-size:10px; text-transform:uppercase; letter-spacing:0.05em; border-radius:2px; color:#171715;">В корзину</button>
             <button onclick="toggleFavorite('${p.id}', '${p.title.replace(/'/g, "\\'")}', ${p.price}, '${p.image}', '${p.category || ''}')" style="display:flex; align-items:center; justify-content:center; border:none; background:#f0f0f0; cursor:pointer; padding:6px; border-radius:2px; color:#171715;" title="Удалить из избранного">
               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
             </button>
